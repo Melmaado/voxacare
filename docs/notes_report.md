@@ -116,3 +116,17 @@ After: 10 tables (migrations/001_schema.sql), applied by src/migrate.py
 - load_patient() rebuilds the same PatientFile from joins: agent, API and
   front did not change. Non-regression: agent questions give the same
   answers, with database ids.
+
+**Correction (05/12/2026), commit 8e61dcc:** bug found by re-reading the code. In
+Retriever.__init__, the chunks were tokenized without the stopword list, so the
+"Stopwords removed" row above filtered the question but not the corpus. Fixed (corpus
+and question now use the same list) and re-run once. Baseline unchanged (control).
+
+| Config | dev BM25 MRR | dev hybrid MRR | test BM25 hit@4 | test BM25 MRR | test hybrid MRR |
+|--------|--------------|----------------|-----------------|---------------|-----------------|
+| Baseline | 0.40 | 0.75 | 0.86 | 0.62 | 0.90 |
+| Stopwords removed (fixed) | 0.56 | 0.75 | 1.00 | 0.57 | 0.86 |
+
+The test drop of hybrid MRR was overstated by the bug (0.79 → 0.86, baseline 0.90):
+less than one question at n=7, no difference can be claimed. Decision unchanged:
+not deployed, since dev showed no gain for hybrid.
