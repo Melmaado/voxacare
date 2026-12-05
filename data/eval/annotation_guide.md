@@ -40,8 +40,9 @@ pending her validation.
 - dose, route: only if said explicitly, otherwise null.
 - A field left out is not scored. A field set to null is scored: the model must leave it empty.
 - Write a field as null only when the dictation contains something the model could
-  wrongly turn into a value (an implicit time, a drug without a dose). For medication
-  entries, always write drug, dose, route and time.
+  wrongly turn into a value (an implicit time, a drug without a dose, an unnamed
+  treatment such as "son traitement" → drug null). For medication entries, always
+  write drug, dose, route and time.
 
 ## Domain (one per entry)
 Priority rules: anything during a meal, including coughing or choking → eating_swallowing;
