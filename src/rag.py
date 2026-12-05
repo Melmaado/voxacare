@@ -102,7 +102,7 @@ class Retriever:
         self.drop = FRENCH_STOPWORDS if stopwords else frozenset()
         self.chunks = split(load_pages())
         self.store = build_index(self.chunks)
-        self.bm25 = BM25Okapi([tokenize(c.page_content) for c in self.chunks])
+        self.bm25 = BM25Okapi([tokenize(c.page_content, self.drop) for c in self.chunks])
 
     def dense(self, question: str, k: int) -> list[Document]:
         return self.store.similarity_search(question, k=k)
