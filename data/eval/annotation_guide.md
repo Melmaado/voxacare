@@ -31,10 +31,15 @@ grid of an occupational therapist (psychiatry); pending her validation.
   name carry the tag brand_name.
 - dose, route: only if said explicitly, otherwise null.
 - A field set to null means the model must not fill it. A field left out is not scored.
+- Write a field as null only when the dictation contains something the model could
+  wrongly turn into a value (an implicit time, a drug without a dose). For medication
+  entries, always write drug, dose, route and time.
 
 ## Domain (one per entry)
 Priority rules: anything during a meal, including coughing or choking → eating_swallowing;
 pain, vital signs, wounds, medication → physical_health; nothing fits → other.
+- A refusal takes the domain of what is refused (a dressing → physical_health,
+  a meal → eating_swallowing); refusals are found through their type.
 
 - collaboration: how the patient accepts and takes part in care and requests from staff.
 - behaviour: agitation, aggressiveness, unusual or inappropriate conduct.
@@ -45,6 +50,7 @@ pain, vital signs, wounds, medication → physical_health; nothing fits → othe
 - organisation: planning and sequencing a task, being on time, remembering the steps.
 - initiating_interactions: the patient starts contact on their own.
 - activity_participation: taking part in activities and workshops, doing a task alone.
-- sociability: how the patient responds to and takes part in contact started by others.
+- sociability: how the patient responds to and takes part in contact started by others;
+  also any contact where it is not said who started it.
 - physical_health: pain, vital signs, wounds, somatic symptoms, medication.
 - other: nothing above fits.
