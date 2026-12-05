@@ -40,6 +40,33 @@ const TYPES = {
   incident: "Incident", instruction: "Consigne",
 };
 const STATUSES = { done: "Fait", planned: "Prévu", not_done: "Non fait" };
+// Ward names come from the database in English; shown in French when known.
+const WARDS = { psychiatry: "Psychiatrie", cardiology: "Cardiologie", general: "Médecine générale" };
+
+// File filters: each one is a test on an entry.
+const FILTERS = {
+  all: ["Tout", () => true],
+  incident: ["Incidents", (e) => e.type === "incident"],
+  not_done: ["Non faits", (e) => e.status === "not_done"],
+  refusal: ["Refus", (e) => e.type === "refusal"],
+  planned: ["Prévus", (e) => e.status === "planned"],
+  medication: ["Médicaments", (e) => e.type === "medication" || Boolean(e.drug)],
+};
+
+// ---------- Icons (inline SVG, stroke follows the text colour) ----------
+const ICON_PATHS = {
+  handover: '<path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/>',
+  dictate: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+  file: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  ask: '<path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>',
+  alert: '<path d="M12 3L2 20h20z"/><path d="M12 10v4"/><path d="M12 17.5v.01"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
+  doc: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/>',
+};
+const icon = (name) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICON_PATHS[name] || ""}</svg>`;
+document.querySelectorAll("[data-icon]").forEach((el) => (el.outerHTML = icon(el.dataset.icon)));
 
 // ---------- Helpers ----------
 const $ = (sel) => document.querySelector(sel);
@@ -63,10 +90,11 @@ function domainOptions(selected) {
   }</optgroup>`).join("");
 }
 
+const plural = (k, one, many) => `${k} ${k > 1 ? many : one}`;
+
 // Counts shown as badges: what the team must see first when opening a file.
 function alertBadges(p) {
   const n = (f) => p.entries.filter(f).length;
-  const plural = (k, one, many) => `${k} ${k > 1 ? many : one}`;
   const open = p.instructions.filter((i) => i.status === "open").length;
   const incidents = n((e) => e.type === "incident");
   const notDone = n((e) => e.status === "not_done");
@@ -84,6 +112,20 @@ function entryClasses(e) {
 }
 
 const idNumber = (s) => Number(String(s || "").replace(/\D/g, "")) || 0;
+const initials = (name) => String(name || "?").replace(/[^A-Za-zÀ-ÿ ]/g, "").split(/\s+/).filter(Boolean)
+  .map((w) => w[0]).join("").slice(0, 2).toUpperCase() || "?";
+const ward = (w) => WARDS[w] || w;
+
+// Dates: ISO in the API, "aujourd'hui", "hier" or "3 déc." on screen.
+const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+function daysAgo(n) { const d = new Date(); d.setDate(d.getDate() - n); return isoDay(d); }
+function niceDate(iso) {
+  if (!iso) return "";
+  if (iso === daysAgo(0)) return "aujourd'hui";
+  if (iso === daysAgo(1)) return "hier";
+  const d = new Date(`${iso}T00:00:00`);
+  return isNaN(d) ? iso : d.toLocaleDateString("fr-BE", { day: "numeric", month: "short" });
+}
 
 async function api(path, body) {
   const init = body === undefined ? {} : {
@@ -94,7 +136,9 @@ async function api(path, body) {
   if (!response.ok) {
     let detail = data && data.detail;
     if (Array.isArray(detail)) detail = detail.map((d) => d.msg).join(" ; ");
-    throw new Error(detail || `Erreur ${response.status}`);
+    const error = new Error(detail || `Erreur ${response.status}`);
+    error.status = response.status;
+    throw error;
   }
   return data;
 }
@@ -112,7 +156,10 @@ function store(key, value) { try { sessionStorage.setItem(key, value); } catch (
 function recall(key) { try { return sessionStorage.getItem(key); } catch (e) { return null; } }
 
 // ---------- State ----------
-const state = { patientId: null, patient: null, events: [], dictation: "", view: "domain" };
+const state = {
+  patientId: null, patient: null, events: [], dictation: "",
+  view: "domain", filter: "all", search: "", days: 2, dictations: {},
+};
 
 // ---------- Who is dictating ----------
 const authorInput = $("#author");
@@ -123,6 +170,12 @@ authorInput.addEventListener("input", () => store("author", authorInput.value));
 professionSelect.addEventListener("change", () => store("profession", professionSelect.value));
 
 // ---------- Home ----------
+function lastActivity(p) {
+  const last = [...p.entries].sort(newestFirst)[0];
+  return last ? `Dernière transmission ${niceDate(last.date)} · ${esc(last.author)}, ${esc(PROFESSIONS[last.profession] || last.profession)}`
+              : "Aucune transmission pour l'instant";
+}
+
 async function showHome() {
   state.patientId = null;
   $("#view-patient").classList.add("hidden");
@@ -139,14 +192,21 @@ async function showHome() {
       return;
     }
     grid.innerHTML = files.map((p) => `
-        <button class="patient-card" data-id="${esc(p.patient_id)}">
-          <div class="name">${esc(p.pseudonym)}</div>
-          <div class="meta">${esc(p.age)} ans · ${esc(p.ward)} · chambre ${esc(p.room)}</div>
+        <button class="patient-card fade-in" data-id="${esc(p.patient_id)}">
+          <div class="card-top">
+            <div class="avatar">${esc(initials(p.pseudonym))}</div>
+            <div>
+              <div class="name">${esc(p.pseudonym)}</div>
+              <div class="meta">${esc(p.age)} ans · chambre ${esc(p.room)}</div>
+            </div>
+            <span class="chip ward">${esc(ward(p.ward))}</span>
+          </div>
           <div class="reason">${esc(p.reason_for_stay)}</div>
           <div class="badges">
             ${alertBadges(p)}
-            <span class="chip grey">${p.entries.length} entrée${p.entries.length > 1 ? "s" : ""}</span>
+            <span class="chip grey">${plural(p.entries.length, "entrée", "entrées")}</span>
           </div>
+          <div class="last muted small">${icon("clock")}${lastActivity(p)}</div>
         </button>`).join("");
     grid.querySelectorAll(".patient-card").forEach((card) =>
       card.addEventListener("click", () => openPatient(card.dataset.id)));
@@ -157,28 +217,30 @@ async function showHome() {
 
 // ---------- Patient ----------
 async function openPatient(patientId) {
-  state.patientId = patientId;
-  state.events = [];
-  state.dictation = "";
+  Object.assign(state, { patientId, events: [], dictation: "", filter: "all", search: "", dictations: {} });
   $("#view-home").classList.add("hidden");
   $("#view-patient").classList.remove("hidden");
   $("#dictation").value = "";
+  $("#search").value = "";
   $("#review").classList.add("hidden");
   $("#qa").innerHTML = "";
   ["#dictate-status", "#save-status", "#ask-status"].forEach((s) => ($(s).innerHTML = ""));
-  showTab("dictate");
   await refreshPatient();
+  // A file with entries opens on the handover; an empty one on the dictation.
+  showTab(state.patient && state.patient.entries.length ? "handover" : "dictate");
 }
 
 async function refreshPatient() {
   try {
     const p = await api(`/patients/${encodeURIComponent(state.patientId)}`);
     state.patient = p;
+    $("#p-avatar").textContent = initials(p.pseudonym);
     $("#p-name").textContent = p.pseudonym;
-    $("#p-meta").textContent = `${p.age} ans · ${p.ward} · chambre ${p.room} · ${p.reason_for_stay}`;
+    $("#p-meta").textContent = `${p.age} ans · ${ward(p.ward)} · chambre ${p.room} · ${p.reason_for_stay}`;
     $("#p-badges").innerHTML =
       (p.allergies.length ? `<span class="chip red">Allergie : ${esc(p.allergies.join(", "))}</span>` : "") + alertBadges(p);
     renderFile();
+    renderHandover();
   } catch (err) {
     notice($("#file-status"), "error", `Impossible de charger le dossier : ${err.message}`);
   }
@@ -186,9 +248,130 @@ async function refreshPatient() {
 
 function showTab(name) {
   document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === name));
-  ["dictate", "file", "ask"].forEach((t) => $(`#tab-${t}`).classList.toggle("hidden", t !== name));
+  ["handover", "dictate", "file", "ask"].forEach((t) => {
+    const panel = $(`#tab-${t}`);
+    panel.classList.toggle("hidden", t !== name);
+    if (t === name) { panel.classList.remove("fade-in"); void panel.offsetWidth; panel.classList.add("fade-in"); }
+  });
 }
 document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => showTab(t.dataset.tab)));
+
+// ---------- Entries (shared by the handover and the file) ----------
+// Newest dictation first, but the entries of one dictation keep the order in which they were said.
+function newestFirst(a, b) {
+  return (b.date || "").localeCompare(a.date || "")
+    || idNumber(b.source_dictation) - idNumber(a.source_dictation)
+    || idNumber(a.id) - idNumber(b.id);
+}
+
+// anchor: only the file view carries the ids used by citations, so that an id is unique in the page.
+function entryHtml(e, { anchor = true, domain = false } = {}) {
+  const details = [e.drug, e.dose, e.route].filter(Boolean).join(" ");
+  return `
+    <div class="entry ${entryClasses(e)}" ${anchor ? `id="ref-${esc(e.id)}"` : ""}>
+      <div class="entry-top">
+        <span class="chip id">${esc(e.id)}</span>
+        ${e.status === "planned" ? `<span class="chip coral">Prévu</span>` : ""}
+        ${e.status === "not_done" ? `<span class="chip red">Non fait</span>` : ""}
+        <span class="chip ${e.type === "incident" ? "red" : "grey"}">${esc(TYPES[e.type] || e.type)}</span>
+        ${domain && e.domain ? `<span class="chip" title="${esc(DOMAIN_HELP[e.domain] || "")}">${esc(DOMAINS[e.domain] || e.domain)}</span>` : ""}
+        <span>${esc(niceDate(e.date))}${e.time ? " à " + esc(e.time) : ""}</span>
+        <span>· ${esc(e.author)}, ${esc(PROFESSIONS[e.profession] || e.profession)}</span>
+        <button class="link-btn" data-dictation="${esc(e.source_dictation)}" title="Voir la dictée d'origine">${icon("doc")}${esc(e.source_dictation)}</button>
+      </div>
+      <div class="entry-content">${esc(e.content)}${details ? ` <span class="muted">(${esc(details)})</span>` : ""}</div>
+    </div>`;
+}
+
+// Delegated click: any "D12" button opens the original dictation.
+document.addEventListener("click", (event) => {
+  const btn = event.target.closest("[data-dictation]");
+  if (btn) openDictation(btn.dataset.dictation);
+});
+
+// ---------- Handover ----------
+document.querySelectorAll("#period-toggle button").forEach((b) =>
+  b.addEventListener("click", () => {
+    state.days = Number(b.dataset.days);
+    document.querySelectorAll("#period-toggle button").forEach((x) => x.classList.toggle("active", x === b));
+    renderHandover();
+  }));
+
+function section(title, iconName, body, kind = "") {
+  return `<div class="card handover-section ${kind}"><h3 class="section-title">${icon(iconName)}${esc(title)}</h3>${body}</div>`;
+}
+
+function renderHandover() {
+  const p = state.patient;
+  const target = $("#handover");
+  if (!p) return;
+  const since = daysAgo(state.days - 1);
+  const recent = p.entries.filter((e) => (e.date || "") >= since).sort(newestFirst);
+  const urgent = (e) => e.type === "incident" || e.status === "not_done" || e.type === "refusal";
+  const alerts = recent.filter(urgent);
+  const planned = recent.filter((e) => e.status === "planned" && !urgent(e));
+  const rest = recent.filter((e) => !urgent(e) && e.status !== "planned");
+  const open = p.instructions.filter((i) => i.status === "open");
+
+  const authors = new Set(recent.map((e) => e.author)).size;
+  const dictations = new Set(recent.map((e) => e.source_dictation)).size;
+  $("#handover-stats").textContent = recent.length
+    ? `${plural(recent.length, "entrée", "entrées")} · ${plural(dictations, "dictée", "dictées")} · ${plural(authors, "soignant", "soignants")}`
+    : "Aucune entrée sur cette période";
+
+  const list = (items) => `<div class="entries">${items.map((e) => entryHtml(e, { anchor: false, domain: true })).join("")}</div>`;
+  const alertsBody = alerts.length ? list(alerts) : `<p class="muted small ok">${icon("check")}Aucun incident, refus ou soin non fait sur cette période.</p>`;
+
+  const todo = [
+    ...open.map((i) => `<div class="entry planned"><div class="entry-top"><span class="chip id">${esc(i.id)}</span>
+        <span class="chip coral">Consigne ouverte</span><span>${esc(i.author)}, ${esc(niceDate(i.date))}</span></div>
+        <div class="entry-content">${esc(i.text)}</div></div>`),
+    ...planned.map((e) => entryHtml(e, { anchor: false, domain: true })),
+  ];
+  const todoBody = todo.length ? `<div class="entries">${todo.join("")}</div>` : `<p class="muted small">Rien à prévoir.</p>`;
+
+  const groups = {};
+  rest.forEach((e) => (groups[e.domain || "other"] ||= []).push(e));
+  const restBody = rest.length ? Object.keys(DOMAINS).filter((d) => groups[d]).map((d) => `
+      <div class="mini-group">
+        <div class="mini-title" title="${esc(DOMAIN_HELP[d] || "")}">${esc(DOMAINS[d])} <span class="chip grey">${groups[d].length}</span></div>
+        <ul class="mini-list">${groups[d].map((e) => `<li><span class="muted small">${esc(niceDate(e.date))}${e.time ? " " + esc(e.time) : ""}</span> ${esc(e.content)}
+          <button class="link-btn" data-dictation="${esc(e.source_dictation)}">${esc(e.id)}</button></li>`).join("")}</ul>
+      </div>`).join("") : `<p class="muted small">Pas d'autre entrée sur cette période.</p>`;
+
+  target.innerHTML =
+    section("À voir en priorité", "alert", alertsBody, alerts.length ? "urgent" : "") +
+    section("À faire", "clock", todoBody) +
+    section("Autres entrées, par domaine", "file", restBody);
+}
+
+// ---------- Original dictation ----------
+async function openDictation(ref) {
+  const dialog = $("#dictation-dialog");
+  const body = $("#dictation-body");
+  const entries = (state.patient?.entries || []).filter((e) => e.source_dictation === ref).sort(newestFirst);
+  const entriesHtml = `<h3 style="margin-top:16px">Entrées issues de cette dictée</h3>
+    <div class="entries">${entries.map((e) => entryHtml(e, { anchor: false, domain: true })).join("")}</div>`;
+  $("#dictation-title").textContent = `Dictée ${ref}`;
+  body.innerHTML = `<p class="muted"><span class="spinner dark"></span>Chargement…</p>`;
+  if (!dialog.open) dialog.showModal();
+  try {
+    const d = state.dictations[ref] || await api(`/patients/${encodeURIComponent(state.patientId)}/dictations/${encodeURIComponent(ref)}`);
+    state.dictations[ref] = d;
+    const when = d.recorded_at ? new Date(d.recorded_at).toLocaleString("fr-BE", { dateStyle: "medium", timeStyle: "short" }) : "";
+    body.innerHTML = `
+      <p class="muted small" style="margin:0 0 8px">${esc(d.author || "")}${d.profession ? ", " + esc(PROFESSIONS[d.profession] || d.profession) : ""}${when ? " · " + esc(when) : ""}</p>
+      <blockquote class="dictation-text">${esc(d.text)}</blockquote>
+      <p class="muted small">Texte enregistré tel que dicté. Les entrées ne peuvent pas être modifiées : une correction crée une nouvelle entrée.</p>
+      ${entriesHtml}`;
+  } catch (err) {
+    body.innerHTML = `<div class="notice warning">${err.status === 404
+      ? "Le texte d'origine n'est pas disponible (route API manquante)."
+      : `Le texte d'origine n'a pas pu être chargé : ${esc(err.message)}`}</div>${entriesHtml}`;
+  }
+}
+$("#dialog-close").addEventListener("click", () => $("#dictation-dialog").close());
+$("#dictation-dialog").addEventListener("click", (e) => { if (e.target.id === "dictation-dialog") e.target.close(); });
 
 // ---------- Dictate: extract, review, save ----------
 $("#extract-btn").addEventListener("click", async () => {
@@ -218,6 +401,14 @@ $("#extract-btn").addEventListener("click", async () => {
   }
 });
 
+// Ctrl+Enter (Cmd+Enter on Mac) in the dictation box runs the analysis.
+$("#dictation").addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+    event.preventDefault();
+    $("#extract-btn").click();
+  }
+});
+
 // Drug fields are shown for drug-related types, and always when the model filled one:
 // a drug or a dose the caregiver did not say must be visible to be corrected.
 function showsDrugFields(e) {
@@ -230,7 +421,7 @@ function detailInput(field, label, value, placeholder) {
 
 function renderReview() {
   $("#review").classList.remove("hidden");
-  $("#review-count").textContent = `${state.events.length} entrée${state.events.length > 1 ? "s" : ""} proposée${state.events.length > 1 ? "s" : ""}`;
+  $("#review-count").textContent = `${plural(state.events.length, "entrée proposée", "entrées proposées")}`;
   $("#review-list").innerHTML = state.events.map((e, i) => `
       <div class="event ${entryClasses(e)}" data-index="${i}">
         <div>
@@ -269,14 +460,6 @@ function renderReview() {
     }));
 }
 
-// Ctrl+Enter (Cmd+Enter on Mac) in the dictation box runs the analysis.
-$("#dictation").addEventListener("keydown", (event) => {
-  if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
-    event.preventDefault();
-    $("#extract-btn").click();
-  }
-});
-
 $("#cancel-btn").addEventListener("click", () => {
   state.events = [];
   $("#review").classList.add("hidden");
@@ -305,7 +488,7 @@ $("#save-btn").addEventListener("click", async () => {
     $("#review").classList.add("hidden");
     $("#dictation").value = "";
     notice($("#dictate-status"), "success",
-      `${saved.length} entrée${saved.length > 1 ? "s" : ""} enregistrée${saved.length > 1 ? "s" : ""} (${saved.map((e) => e.id).join(", ")}).`);
+      `${plural(saved.length, "entrée enregistrée", "entrées enregistrées")} (${saved.map((e) => e.id).join(", ")}).`);
     await refreshPatient();
   } catch (err) {
     notice(status, "error", `L'enregistrement a échoué : ${err.message}`);
@@ -315,12 +498,19 @@ $("#save-btn").addEventListener("click", async () => {
 });
 
 // ---------- File ----------
-document.querySelectorAll(".view-toggle button").forEach((b) =>
+document.querySelectorAll("#view-toggle button").forEach((b) =>
   b.addEventListener("click", () => {
     state.view = b.dataset.view;
-    document.querySelectorAll(".view-toggle button").forEach((x) => x.classList.toggle("active", x === b));
+    document.querySelectorAll("#view-toggle button").forEach((x) => x.classList.toggle("active", x === b));
     renderEntries();
   }));
+
+$("#search").addEventListener("input", (e) => { state.search = e.target.value; renderEntries(); });
+
+function setFilter(name) {
+  state.filter = name;
+  renderEntries();
+}
 
 function listOrNone(items) {
   return items.length ? `<ul>${items.join("")}</ul>` : `<p class="muted small" style="margin:0">Rien d'enregistré</p>`;
@@ -349,46 +539,40 @@ function renderFile() {
         `<li id="ref-${esc(ins.id)}" class="instruction ${ins.status === "open" ? "open" : ""}">
            <span class="chip id">${esc(ins.id)}</span>
            <span class="chip ${ins.status === "open" ? "coral" : "grey"}">${ins.status === "open" ? "ouverte" : "faite"}</span>
-           ${esc(ins.text)} <span class="muted small">(${esc(ins.author)}, ${esc(ins.date)})</span>
+           ${esc(ins.text)} <span class="muted small">(${esc(ins.author)}, ${esc(niceDate(ins.date))})</span>
          </li>`))}
     </div>`;
   renderEntries();
 }
 
-function entryHtml(e) {
-  const details = [e.drug, e.dose, e.route].filter(Boolean).join(" ");
-  return `
-    <div class="entry ${entryClasses(e)}" id="ref-${esc(e.id)}">
-      <div class="entry-top">
-        <span class="chip id">${esc(e.id)}</span>
-        ${e.status === "planned" ? `<span class="chip coral">Prévu</span>` : ""}
-        ${e.status === "not_done" ? `<span class="chip red">Non fait</span>` : ""}
-        <span class="chip ${e.type === "incident" ? "red" : "grey"}">${esc(TYPES[e.type] || e.type)}</span>
-        ${state.view === "date" && e.domain ? `<span class="chip">${esc(DOMAINS[e.domain] || e.domain)}</span>` : ""}
-        <span>${esc(e.date || "")}${e.time ? " à " + esc(e.time) : ""}</span>
-        <span>· ${esc(e.author)}, ${esc(PROFESSIONS[e.profession] || e.profession)}</span>
-        <span>· dictée ${esc(e.source_dictation)}</span>
-      </div>
-      <div class="entry-content">${esc(e.content)}${details ? ` <span class="muted">(${esc(details)})</span>` : ""}</div>
-    </div>`;
-}
-
-// Newest dictation first, but the entries of one dictation keep the order in which they were said.
-function newestFirst(a, b) {
-  return (b.date || "").localeCompare(a.date || "")
-    || idNumber(b.source_dictation) - idNumber(a.source_dictation)
-    || idNumber(a.id) - idNumber(b.id);
+function renderFilters(all) {
+  $("#filters").innerHTML = Object.entries(FILTERS).map(([name, [label, test]]) => {
+    const count = all.filter(test).length;
+    if (name !== "all" && !count) return "";
+    return `<button class="filter ${state.filter === name ? "active" : ""}" data-filter="${name}">${esc(label)} <span>${count}</span></button>`;
+  }).join("");
+  $("#filters").querySelectorAll("[data-filter]").forEach((b) => b.addEventListener("click", () => setFilter(b.dataset.filter)));
 }
 
 function renderEntries() {
   const target = $("#entries");
-  const entries = [...(state.patient?.entries || [])].sort(newestFirst);
-  if (!entries.length) {
+  const all = [...(state.patient?.entries || [])].sort(newestFirst);
+  renderFilters(all);
+  if (!all.length) {
     target.innerHTML = `<div class="card empty" style="margin-top:14px">Aucune entrée pour l'instant. Commencez par une dictée.</div>`;
     return;
   }
+  const query = state.search.trim().toLowerCase();
+  const entries = all.filter(FILTERS[state.filter][1])
+    .filter((e) => !query || [e.content, e.drug, e.author, DOMAINS[e.domain]].some((v) => String(v || "").toLowerCase().includes(query)));
+  if (!entries.length) {
+    target.innerHTML = `<div class="card empty" style="margin-top:14px">Aucune entrée ne correspond.
+      <button class="link-btn" id="clear-filters">Tout afficher</button></div>`;
+    $("#clear-filters").addEventListener("click", clearFilters);
+    return;
+  }
   if (state.view === "date") {
-    target.innerHTML = `<div class="entries" style="margin-top:14px">${entries.map(entryHtml).join("")}</div>`;
+    target.innerHTML = `<div class="entries" style="margin-top:14px">${entries.map((e) => entryHtml(e, { domain: true })).join("")}</div>`;
     return;
   }
   const groups = {};
@@ -396,8 +580,15 @@ function renderEntries() {
   target.innerHTML = Object.keys(DOMAINS).filter((d) => groups[d]).map((d) => `
     <div class="group">
       <div class="group-title" title="${esc(DOMAIN_HELP[d] || "")}"><h2>${esc(DOMAINS[d])}</h2><span class="chip grey">${groups[d].length}</span></div>
-      <div class="entries">${groups[d].map(entryHtml).join("")}</div>
+      <div class="entries">${groups[d].map((e) => entryHtml(e)).join("")}</div>
     </div>`).join("");
+}
+
+function clearFilters() {
+  state.filter = "all";
+  state.search = "";
+  $("#search").value = "";
+  renderEntries();
 }
 
 // ---------- Ask ----------
@@ -415,7 +606,7 @@ $("#ask-form").addEventListener("submit", async (event) => {
   try {
     const r = await api(`/patients/${encodeURIComponent(state.patientId)}/ask`, { question });
     const item = document.createElement("div");
-    item.className = "card qa-item";
+    item.className = "card qa-item fade-in";
     item.innerHTML = `
       <div class="q">${esc(question)}</div>
       <div class="a ${r.found ? "" : "not-found"}">${esc(r.answer)}</div>
@@ -452,6 +643,7 @@ function citationsHtml(r) {
 
 // Open the file tab and highlight the cited entry, instruction or treatment.
 function goToRef(ref) {
+  clearFilters();  // a filter could hide the cited entry
   showTab("file");
   const el = document.getElementById(`ref-${ref}`);
   if (!el) return;

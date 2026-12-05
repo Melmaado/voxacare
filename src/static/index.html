@@ -26,10 +26,13 @@
 
 <main>
   <!-- Home: patient list -->
-  <section id="view-home">
+  <section id="view-home" class="fade-in">
     <div class="page-title">
-      <h1>Patients</h1>
-      <span class="muted small">Données fictives, prototype</span>
+      <div>
+        <h1>Patients</h1>
+        <p class="muted subtitle">Ouvrez un patient pour lire la relève, dicter une transmission ou poser une question.</p>
+      </div>
+      <span class="chip grey">Données fictives · prototype</span>
     </div>
     <div id="home-status"></div>
     <div class="patient-grid" id="patient-grid"></div>
@@ -39,21 +42,41 @@
   <section id="view-patient" class="hidden">
     <button class="btn btn-ghost back" id="back-btn">← Tous les patients</button>
     <div class="patient-head">
-      <div>
-        <h1 id="p-name"></h1>
-        <div class="muted" id="p-meta"></div>
+      <div class="patient-title">
+        <div class="avatar large" id="p-avatar"></div>
+        <div>
+          <h1 id="p-name"></h1>
+          <div class="muted" id="p-meta"></div>
+        </div>
       </div>
       <div class="badges" id="p-badges"></div>
     </div>
 
     <nav class="tabs" role="tablist">
-      <button class="tab active" data-tab="dictate" role="tab">Dicter</button>
-      <button class="tab" data-tab="file" role="tab">Dossier</button>
-      <button class="tab" data-tab="ask" role="tab">Demander</button>
+      <button class="tab active" data-tab="handover" role="tab"><span data-icon="handover"></span>Relève</button>
+      <button class="tab" data-tab="dictate" role="tab"><span data-icon="dictate"></span>Dicter</button>
+      <button class="tab" data-tab="file" role="tab"><span data-icon="file"></span>Dossier</button>
+      <button class="tab" data-tab="ask" role="tab"><span data-icon="ask"></span>Demander</button>
     </nav>
 
+    <!-- Tab: handover -->
+    <div id="tab-handover" class="tab-panel">
+      <div class="page-title handover-head">
+        <div>
+          <h2 style="margin:0">Relève</h2>
+          <p class="muted small" id="handover-stats" style="margin:2px 0 0"></p>
+        </div>
+        <div class="view-toggle" role="group" aria-label="Période de la relève" id="period-toggle">
+          <button data-days="1">Aujourd'hui</button>
+          <button data-days="2" class="active">Depuis hier</button>
+          <button data-days="3">3 jours</button>
+        </div>
+      </div>
+      <div id="handover"></div>
+    </div>
+
     <!-- Tab: dictate -->
-    <div id="tab-dictate">
+    <div id="tab-dictate" class="tab-panel hidden">
       <div class="card">
         <h2>Nouvelle dictée</h2>
         <textarea id="dictation" placeholder="Ex. : Mme S. a mangé seule ce midi. Elle a refusé la douche, je vais la lui reproposer après la sieste."></textarea>
@@ -79,21 +102,28 @@
     </div>
 
     <!-- Tab: file -->
-    <div id="tab-file" class="hidden">
+    <div id="tab-file" class="tab-panel hidden">
       <div id="file-status"></div>
       <div class="summary" id="summary"></div>
-      <div class="page-title" style="margin-bottom:0">
+      <div class="page-title" style="margin-bottom:10px">
         <h2 style="margin:0">Entrées</h2>
-        <div class="view-toggle" role="group" aria-label="Affichage des entrées">
+        <div class="view-toggle" role="group" aria-label="Affichage des entrées" id="view-toggle">
           <button data-view="domain" class="active">Par domaine</button>
           <button data-view="date">Par date</button>
         </div>
+      </div>
+      <div class="toolbar">
+        <div class="filters" id="filters" role="group" aria-label="Filtrer les entrées"></div>
+        <label class="search">
+          <span data-icon="search"></span>
+          <input id="search" type="search" placeholder="Rechercher dans les entrées" autocomplete="off">
+        </label>
       </div>
       <div id="entries"></div>
     </div>
 
     <!-- Tab: ask -->
-    <div id="tab-ask" class="hidden">
+    <div id="tab-ask" class="tab-panel hidden">
       <div class="card">
         <h2>Poser une question sur ce dossier</h2>
         <form class="ask-form" id="ask-form">
@@ -107,6 +137,15 @@
     </div>
   </section>
 </main>
+
+<!-- Original dictation of an entry (traceability) -->
+<dialog id="dictation-dialog" aria-labelledby="dictation-title">
+  <div class="dialog-head">
+    <h2 id="dictation-title">Dictée d'origine</h2>
+    <button class="btn-icon" id="dialog-close" aria-label="Fermer">×</button>
+  </div>
+  <div id="dictation-body"></div>
+</dialog>
 
 <script src="app.js"></script>
 </body>

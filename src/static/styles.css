@@ -195,3 +195,85 @@ kbd {
   .ask-form { flex-direction: column; }
 }
 
+
+/* ---------- Polish: icons, avatars, handover, filters, dialog ---------- */
+.icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+header { box-shadow: 0 1px 0 var(--line), 0 6px 18px rgba(1, 60, 66, .04); }
+.subtitle { margin: 4px 0 0; font-size: 14px; }
+
+@keyframes fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.fade-in { animation: fade-in .25s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .fade-in { animation: none; } }
+
+.avatar {
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  background: var(--teal-soft); color: var(--teal-dark); font-family: "Poppins", sans-serif; font-weight: 600; font-size: 14px;
+}
+.avatar.large { width: 52px; height: 52px; font-size: 18px; }
+.patient-title { display: flex; align-items: center; gap: 14px; }
+
+.patient-card { gap: 10px; }
+.patient-card .card-top { display: flex; align-items: center; gap: 12px; }
+.patient-card .card-top .chip.ward { margin-left: auto; }
+.patient-card .meta { margin: 0; }
+.patient-card .reason { margin: 0; color: var(--ink); }
+.patient-card .last { display: flex; align-items: center; gap: 6px; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 2px; }
+.chip.ward { background: var(--mint); color: var(--teal-dark); border: 1px solid var(--teal-soft); }
+
+.tab { display: inline-flex; align-items: center; gap: 7px; }
+
+/* Handover */
+.handover-head { margin-bottom: 14px; }
+.handover-section { margin-bottom: 14px; }
+.handover-section.urgent { border-color: #f3c7c2; box-shadow: 0 0 0 3px rgba(198, 40, 40, .05), var(--shadow); }
+.section-title { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.handover-section.urgent .section-title { color: var(--red); }
+.ok { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--teal-dark); }
+.mini-group + .mini-group { margin-top: 12px; }
+.mini-title { font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 6px; cursor: help; }
+.mini-list { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; }
+
+/* File toolbar */
+.toolbar { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.filter {
+  border: 1px solid var(--line); background: var(--white); border-radius: 999px; padding: 5px 12px;
+  font-size: 13px; font-weight: 500; color: var(--muted); transition: all .15s;
+}
+.filter span { color: #9fb0b3; margin-left: 2px; }
+.filter:hover { border-color: var(--teal); color: var(--teal); }
+.filter.active { background: var(--teal); border-color: var(--teal); color: var(--white); }
+.filter.active span { color: rgba(255, 255, 255, .75); }
+.search {
+  display: flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 10px;
+  padding: 0 10px; background: var(--white); color: var(--muted); min-width: 240px;
+}
+.search input { border: none; padding: 8px 0; flex: 1; background: transparent; min-width: 0; }
+.search input:focus { outline: none; }
+.search:focus-within { border-color: var(--teal); outline: 2px solid rgba(1,118,129,.25); }
+
+.link-btn {
+  border: none; background: transparent; color: var(--teal); padding: 0 2px; font-size: 13px; font-weight: 500;
+  display: inline-flex; align-items: center; gap: 3px;
+}
+.link-btn:hover { text-decoration: underline; }
+.link-btn .icon { width: 13px; height: 13px; }
+
+/* Dialog: original dictation */
+dialog {
+  border: none; border-radius: 14px; padding: 20px 22px; width: min(640px, calc(100vw - 32px));
+  box-shadow: 0 20px 60px rgba(1, 40, 44, .25); color: var(--ink);
+}
+dialog::backdrop { background: rgba(10, 30, 33, .35); }
+dialog[open] { animation: fade-in .2s ease-out; }
+.dialog-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.dialog-head h2 { margin: 0; }
+.dictation-text {
+  margin: 0 0 8px; padding: 12px 14px; border-left: 4px solid var(--teal); background: var(--mint);
+  border-radius: 0 10px 10px 0; font-size: 15px; white-space: pre-line;
+}
+
+@media (max-width: 720px) {
+  .search { min-width: 0; width: 100%; }
+  .patient-title .avatar.large { display: none; }
+}

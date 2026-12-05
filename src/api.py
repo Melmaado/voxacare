@@ -4,7 +4,7 @@ from pydantic import BaseModel
 from agent import answer
 from extraction import ExtractedEvent, extract, save_entries
 from schemas import Entry, PatientFile, Profession
-from storage import list_patient_ids, load_patient
+from storage import list_patient_ids, load_patient, load_dictation
 from pathlib import Path
 from fastapi.staticfiles import StaticFiles
 import logging
@@ -66,6 +66,14 @@ def list_patients() -> list[dict]:
 @app.get("/patients/{patient_id}")
 def get_patient(patient_id: str) -> PatientFile:
     return get_patient_or_404(patient_id)
+
+@app.get("/patients/{patient_id}/dictations/{dictation_id}")
+def get_dictation(patient_id: str, dictation_id: str) -> dict:
+    get_patient_or_404(patient_id)
+    try:
+        return load_dictation(patient_id, int(dictation_id.removeprefix("D")))
+    except (KeyError, ValueError):
+        raise HTTPException(404, f"Unknown dictation: {dictation_id}")
 
 @app.post("/patients/{patient_id}/extract")
 def extract_dictation(patient_id: str, body: DictationIn) -> list[ExtractedEvent]:

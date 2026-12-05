@@ -69,3 +69,15 @@ def list_patient_ids() -> list[str]:
     with get_connection() as co:
         rows = co.execute("SELECT patient_id FROM patients ORDER BY patient_id").fetchall()
     return [row["patient_id"] for row in rows]
+
+def load_dictation(patient_id: str, dictation_id: int) -> dict:
+    "The original text of a dictation, as it was dictated (traceability of the entries)."
+    with get_connection() as co:
+        d = co.execute("""
+            SELECT d.dictation_id, d.recorded_at, d.text, s.name AS author, s.profession
+            FROM dictations d JOIN staff s ON s.staff_id = d.author_id
+            WHERE d.patient_id = %s AND d.dictation_id = %s""", (patient_id, dictation_id)).fetchone()
+    if d is None:
+        raise KeyError(f"Unknown dictation: D{dictation_id}")
+    return {"id": f"D{d['dictation_id']}", "recorded_at": d["recorded_at"].isoformat(),
+            "author": d["author"], "profession": d["profession"], "text": d["text"]}
