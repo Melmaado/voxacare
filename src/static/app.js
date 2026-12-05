@@ -7,13 +7,34 @@ const PROFESSIONS = {
   psychomotor_therapist: "Psychomotricien·ne", educator: "Éducateur·rice", dietitian: "Diététicien·ne",
   social_worker: "Assistant·e social·e", other: "Autre",
 };
-const DOMAINS = {
-  collaboration: "Collaboration", behaviour: "Comportement", mental_state: "État psychique", slowness: "Lenteur",
-  continence: "Continence", eating_swallowing: "Repas et déglutition", hygiene: "Hygiène", organisation: "Organisation",
-  initiating_interactions: "Initiation des interactions", activity_participation: "Participation aux activités",
-  sociability: "Sociabilité", communication: "Communication", family_social: "Famille et social", sleep: "Sommeil",
-  mobility: "Mobilité", physical_health: "Santé physique", other: "Autre",
-};
+// Domains grouped for the menus and the file view. Definitions come from data/eval/annotation_guide.md.
+const DOMAIN_GROUPS = [
+  ["Psychique et relationnel", {
+    mental_state: ["État psychique", "Ce que le patient ressent, pense ou exprime : angoisse, humeur, idées délirantes. Observé, jamais interprété."],
+    behaviour: ["Comportement", "Ce que le patient fait : agitation, agressivité, isolement, conduite inhabituelle."],
+    communication: ["Communication", "Comment il parle et comprend : mutisme, logorrhée, discours incohérent."],
+    initiating_interactions: ["Initiation des interactions", "Le patient engage le contact de lui-même."],
+    sociability: ["Sociabilité", "Comment il répond au contact des autres et y prend part."],
+    collaboration: ["Collaboration", "Comment il accepte les soins et les demandes de l'équipe."],
+    family_social: ["Famille et social", "Visites, appels, sorties et permissions, logement, situation sociale."],
+  }],
+  ["Autonomie et activités", {
+    hygiene: ["Hygiène", "Toilette, habillage, soins personnels, et l'aide nécessaire."],
+    eating_swallowing: ["Repas et déglutition", "Repas, prises alimentaires, mastication, déglutition, fausses routes."],
+    continence: ["Continence", "Contrôle urinaire et fécal, accidents, passage aux toilettes."],
+    mobility: ["Mobilité", "Marche, transferts, lever, équilibre, exercices de kiné."],
+    organisation: ["Organisation", "Planifier une tâche, être à l'heure, se souvenir des étapes."],
+    slowness: ["Lenteur", "Rythme anormalement lent pour bouger, agir ou répondre."],
+    activity_participation: ["Participation aux activités", "Ateliers et activités, faire une tâche seul."],
+  }],
+  ["Corps et santé", {
+    physical_health: ["Santé physique", "Douleur, constantes, plaies, symptômes physiques, médicaments."],
+    sleep: ["Sommeil", "Endormissement, réveils nocturnes, qualité et durée du sommeil."],
+  }],
+  ["Autre", { other: ["Autre", "Rien ne correspond aux domaines ci-dessus."] }],
+];
+const DOMAINS = Object.fromEntries(DOMAIN_GROUPS.flatMap(([, ds]) => Object.entries(ds).map(([k, [label]]) => [k, label])));
+const DOMAIN_HELP = Object.fromEntries(DOMAIN_GROUPS.flatMap(([, ds]) => Object.entries(ds).map(([k, [, help]]) => [k, help])));
 const TYPES = {
   observation: "Observation", intervention: "Soin", medication: "Médicament", refusal: "Refus",
   incident: "Incident", instruction: "Consigne",
@@ -33,6 +54,36 @@ function options(map, selected) {
     .map(([value, label]) => `<option value="${value}"${value === selected ? " selected" : ""}>${esc(label)}</option>`)
     .join("");
 }
+
+// Domain menu: grouped options, with the definition shown on hover.
+function domainOptions(selected) {
+  return DOMAIN_GROUPS.map(([group, ds]) => `<optgroup label="${esc(group)}">${
+    Object.entries(ds).map(([value, [label, help]]) =>
+      `<option value="${value}" title="${esc(help)}"${value === selected ? " selected" : ""}>${esc(label)}</option>`).join("")
+  }</optgroup>`).join("");
+}
+
+// Counts shown as badges: what the team must see first when opening a file.
+function alertBadges(p) {
+  const n = (f) => p.entries.filter(f).length;
+  const plural = (k, one, many) => `${k} ${k > 1 ? many : one}`;
+  const open = p.instructions.filter((i) => i.status === "open").length;
+  const incidents = n((e) => e.type === "incident");
+  const notDone = n((e) => e.status === "not_done");
+  const planned = n((e) => e.status === "planned");
+  return (incidents ? `<span class="chip red">${plural(incidents, "incident", "incidents")}</span>` : "") +
+    (notDone ? `<span class="chip red">${plural(notDone, "soin non fait", "soins non faits")}</span>` : "") +
+    (open ? `<span class="chip coral">${plural(open, "consigne ouverte", "consignes ouvertes")}</span>` : "") +
+    (planned ? `<span class="chip coral">${plural(planned, "action prévue", "actions prévues")}</span>` : "");
+}
+
+// CSS classes that colour an entry by what needs attention.
+function entryClasses(e) {
+  return [e.status === "planned" && "planned", e.status === "not_done" && "not-done", e.type === "incident" && "incident"]
+    .filter(Boolean).join(" ");
+}
+
+const idNumber = (s) => Number(String(s || "").replace(/\D/g, "")) || 0;
 
 async function api(path, body) {
   const init = body === undefined ? {} : {
@@ -87,21 +138,16 @@ async function showHome() {
       grid.innerHTML = `<div class="card empty">Aucun patient. Lancez <code>python src/seed.py</code>.</div>`;
       return;
     }
-    grid.innerHTML = files.map((p) => {
-      const open = p.instructions.filter((i) => i.status === "open").length;
-      const planned = p.entries.filter((e) => e.status === "planned").length;
-      return `
+    grid.innerHTML = files.map((p) => `
         <button class="patient-card" data-id="${esc(p.patient_id)}">
           <div class="name">${esc(p.pseudonym)}</div>
           <div class="meta">${esc(p.age)} ans · ${esc(p.ward)} · chambre ${esc(p.room)}</div>
           <div class="reason">${esc(p.reason_for_stay)}</div>
           <div class="badges">
-            ${open ? `<span class="chip coral">${open} consigne${open > 1 ? "s" : ""} ouverte${open > 1 ? "s" : ""}</span>` : ""}
-            ${planned ? `<span class="chip coral">${planned} action${planned > 1 ? "s" : ""} prévue${planned > 1 ? "s" : ""}</span>` : ""}
+            ${alertBadges(p)}
             <span class="chip grey">${p.entries.length} entrée${p.entries.length > 1 ? "s" : ""}</span>
           </div>
-        </button>`;
-    }).join("");
+        </button>`).join("");
     grid.querySelectorAll(".patient-card").forEach((card) =>
       card.addEventListener("click", () => openPatient(card.dataset.id)));
   } catch (err) {
@@ -130,12 +176,8 @@ async function refreshPatient() {
     state.patient = p;
     $("#p-name").textContent = p.pseudonym;
     $("#p-meta").textContent = `${p.age} ans · ${p.ward} · chambre ${p.room} · ${p.reason_for_stay}`;
-    const open = p.instructions.filter((i) => i.status === "open").length;
-    const planned = p.entries.filter((e) => e.status === "planned").length;
     $("#p-badges").innerHTML =
-      (p.allergies.length ? `<span class="chip red">Allergie : ${esc(p.allergies.join(", "))}</span>` : "") +
-      (open ? `<span class="chip coral">${open} consigne${open > 1 ? "s" : ""} ouverte${open > 1 ? "s" : ""}</span>` : "") +
-      (planned ? `<span class="chip coral">${planned} action${planned > 1 ? "s" : ""} prévue${planned > 1 ? "s" : ""}</span>` : "");
+      (p.allergies.length ? `<span class="chip red">Allergie : ${esc(p.allergies.join(", "))}</span>` : "") + alertBadges(p);
     renderFile();
   } catch (err) {
     notice($("#file-status"), "error", `Impossible de charger le dossier : ${err.message}`);
@@ -176,34 +218,49 @@ $("#extract-btn").addEventListener("click", async () => {
   }
 });
 
+// Drug fields are shown for drug-related types, and always when the model filled one:
+// a drug or a dose the caregiver did not say must be visible to be corrected.
+function showsDrugFields(e) {
+  return ["medication", "refusal", "incident"].includes(e.type) || e.drug || e.dose || e.route;
+}
+
+function detailInput(field, label, value, placeholder) {
+  return `<label>${label}<input type="text" data-field="${field}" value="${esc(value || "")}" placeholder="${placeholder}"></label>`;
+}
+
 function renderReview() {
   $("#review").classList.remove("hidden");
-  $("#review-list").innerHTML = state.events.map((e, i) => {
-    const extra = [e.time && `heure : ${e.time}`, e.drug && `médicament : ${e.drug}`, e.dose && `dose : ${e.dose}`, e.route && `voie : ${e.route}`]
-      .filter(Boolean).join(" · ");
-    return `
-      <div class="event ${e.status === "planned" ? "planned" : ""}" data-index="${i}">
+  $("#review-count").textContent = `${state.events.length} entrée${state.events.length > 1 ? "s" : ""} proposée${state.events.length > 1 ? "s" : ""}`;
+  $("#review-list").innerHTML = state.events.map((e, i) => `
+      <div class="event ${entryClasses(e)}" data-index="${i}">
         <div>
           <input type="text" data-field="content" value="${esc(e.content)}" aria-label="Contenu">
           <div class="event-fields">
             <label>Type<select data-field="type">${options(TYPES, e.type)}</select></label>
-            <label>Domaine<select data-field="domain">${options(DOMAINS, e.domain)}</select></label>
+            <label>Domaine<select data-field="domain" title="${esc(DOMAIN_HELP[e.domain] || "")}">${domainOptions(e.domain)}</select></label>
             <label>Statut<select data-field="status">${options(STATUSES, e.status)}</select></label>
           </div>
-          ${extra ? `<div class="extra">${esc(extra)}</div>` : ""}
+          <div class="event-details">
+            ${detailInput("time", "Heure", e.time, "hh:mm, si dite")}
+            ${showsDrugFields(e) ? detailInput("drug", "Médicament", e.drug, "substance active") +
+              detailInput("dose", "Dose", e.dose, "si dite") + detailInput("route", "Voie", e.route, "si dite") : ""}
+          </div>
         </div>
         <button class="btn-icon" data-remove="${i}" title="Supprimer cette entrée" aria-label="Supprimer cette entrée">×</button>
-      </div>`;
-  }).join("");
+      </div>`).join("");
 
   $("#review-list").querySelectorAll("[data-field]").forEach((field) => {
     const sync = () => {
       const index = Number(field.closest(".event").dataset.index);
-      state.events[index][field.dataset.field] = field.value;
-      if (field.dataset.field === "status") field.closest(".event").classList.toggle("planned", field.value === "planned");
+      const event = state.events[index];
+      const name = field.dataset.field;
+      // An emptied optional field is sent as null, not as an empty string.
+      event[name] = ["time", "drug", "dose", "route"].includes(name) ? (field.value.trim() || null) : field.value;
+      if (name === "type") return renderReview();  // show or hide the drug fields
+      field.closest(".event").className = `event ${entryClasses(event)}`;
+      if (name === "domain") field.title = DOMAIN_HELP[field.value] || "";
     };
-    field.addEventListener("input", sync);
-    field.addEventListener("change", sync);
+    field.addEventListener(field.tagName === "SELECT" ? "change" : "input", sync);
   });
   $("#review-list").querySelectorAll("[data-remove]").forEach((btn) =>
     btn.addEventListener("click", () => {
@@ -211,6 +268,14 @@ function renderReview() {
       if (state.events.length) renderReview(); else $("#review").classList.add("hidden");
     }));
 }
+
+// Ctrl+Enter (Cmd+Enter on Mac) in the dictation box runs the analysis.
+$("#dictation").addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+    event.preventDefault();
+    $("#extract-btn").click();
+  }
+});
 
 $("#cancel-btn").addEventListener("click", () => {
   state.events = [];
@@ -293,13 +358,12 @@ function renderFile() {
 function entryHtml(e) {
   const details = [e.drug, e.dose, e.route].filter(Boolean).join(" ");
   return `
-    <div class="entry ${e.status === "planned" ? "planned" : ""}" id="ref-${esc(e.id)}">
+    <div class="entry ${entryClasses(e)}" id="ref-${esc(e.id)}">
       <div class="entry-top">
         <span class="chip id">${esc(e.id)}</span>
         ${e.status === "planned" ? `<span class="chip coral">Prévu</span>` : ""}
         ${e.status === "not_done" ? `<span class="chip red">Non fait</span>` : ""}
-        ${e.type === "incident" ? `<span class="chip red">Incident</span>` : ""}
-        <span class="chip grey">${esc(TYPES[e.type] || e.type)}</span>
+        <span class="chip ${e.type === "incident" ? "red" : "grey"}">${esc(TYPES[e.type] || e.type)}</span>
         ${state.view === "date" && e.domain ? `<span class="chip">${esc(DOMAINS[e.domain] || e.domain)}</span>` : ""}
         <span>${esc(e.date || "")}${e.time ? " à " + esc(e.time) : ""}</span>
         <span>· ${esc(e.author)}, ${esc(PROFESSIONS[e.profession] || e.profession)}</span>
@@ -309,10 +373,11 @@ function entryHtml(e) {
     </div>`;
 }
 
+// Newest dictation first, but the entries of one dictation keep the order in which they were said.
 function newestFirst(a, b) {
-  const ka = `${a.date || ""} ${a.time || ""} ${a.id.slice(1).padStart(5, "0")}`;
-  const kb = `${b.date || ""} ${b.time || ""} ${b.id.slice(1).padStart(5, "0")}`;
-  return kb.localeCompare(ka);
+  return (b.date || "").localeCompare(a.date || "")
+    || idNumber(b.source_dictation) - idNumber(a.source_dictation)
+    || idNumber(a.id) - idNumber(b.id);
 }
 
 function renderEntries() {
@@ -330,7 +395,7 @@ function renderEntries() {
   entries.forEach((e) => (groups[e.domain || "other"] ||= []).push(e));
   target.innerHTML = Object.keys(DOMAINS).filter((d) => groups[d]).map((d) => `
     <div class="group">
-      <div class="group-title"><h2>${esc(DOMAINS[d])}</h2><span class="chip grey">${groups[d].length}</span></div>
+      <div class="group-title" title="${esc(DOMAIN_HELP[d] || "")}"><h2>${esc(DOMAINS[d])}</h2><span class="chip grey">${groups[d].length}</span></div>
       <div class="entries">${groups[d].map(entryHtml).join("")}</div>
     </div>`).join("");
 }

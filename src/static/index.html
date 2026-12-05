@@ -59,15 +59,15 @@
         <textarea id="dictation" placeholder="Ex. : Mme S. a mangé seule ce midi. Elle a refusé la douche, je vais la lui reproposer après la sieste."></textarea>
         <div class="row">
           <button class="btn" id="extract-btn">Analyser</button>
-          <span class="muted small">L'analyse propose des entrées. Rien n'est enregistré avant votre validation.</span>
+          <span class="muted small">L'analyse propose des entrées. Rien n'est enregistré avant votre validation. <kbd>Ctrl</kbd>+<kbd>Entrée</kbd> pour analyser.</span>
         </div>
         <div id="dictate-status"></div>
       </div>
 
       <div class="review hidden" id="review">
         <div class="card">
-          <h2>Entrées proposées</h2>
-          <p class="muted small" style="margin-top:-6px">Vérifiez, corrigez ou supprimez chaque entrée, puis validez.</p>
+          <h2 id="review-count">Entrées proposées</h2>
+          <p class="muted small" style="margin-top:-6px">Vérifiez, corrigez ou supprimez chaque entrée, puis validez. Une heure, une dose ou un médicament non dits doivent rester vides.</p>
           <div class="review-list" id="review-list"></div>
           <div class="row">
             <button class="btn" id="save-btn">Valider et enregistrer</button>
@@ -100,7 +100,7 @@
           <input id="question" type="text" placeholder="Ex. : Est-ce qu'elle a mangé aujourd'hui ?" autocomplete="off">
           <button class="btn" id="ask-btn" type="submit">Demander</button>
         </form>
-        <p class="muted small" style="margin-bottom:0">L'assistant répond uniquement à partir du dossier, et cite ses sources. Il ne pose pas de diagnostic.</p>
+        <p class="muted small" style="margin-bottom:0">L'assistant répond à partir du dossier et des recommandations publiques (HAS, INRS), et cite ses sources. Il ne pose pas de diagnostic.</p>
         <div id="ask-status"></div>
       </div>
       <div class="qa" id="qa"></div>

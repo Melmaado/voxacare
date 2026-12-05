@@ -139,11 +139,18 @@ textarea:focus, input:focus, select:focus { outline: 2px solid rgba(1,118,129,.2
   border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: var(--white);
 }
 .event.planned { border-left: 4px solid var(--coral); background: #fffaf9; }
+.event.not-done, .event.incident { border-left: 4px solid var(--red); background: #fffafa; }
 .event input[type=text] { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
-.event-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
-.event-fields label { font-size: 12px; color: var(--muted); display: grid; gap: 3px; }
+.event-fields, .event-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.event-details { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.event-fields label, .event-details label { font-size: 12px; color: var(--muted); display: grid; gap: 3px; }
 .event-fields select { border: 1px solid var(--line); border-radius: 8px; padding: 7px 8px; background: var(--white); width: 100%; }
-.event .extra { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.event-details input[type=text] { padding: 6px 8px; font-size: 14px; }
+.event-details input::placeholder { color: #a9b7ba; }
+kbd {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; border: 1px solid var(--line);
+  border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; background: var(--white);
+}
 
 /* File */
 .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 22px; }
@@ -162,6 +169,8 @@ textarea:focus, input:focus, select:focus { outline: 2px solid rgba(1,118,129,.2
   transition: box-shadow .3s, border-color .3s;
 }
 .entry.planned { border-left: 4px solid var(--coral); }
+.entry.not-done, .entry.incident { border-left: 4px solid var(--red); }
+.group-title { cursor: help; }
 .entry-top { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
 .entry-content { font-size: 15px; }
 .flash { border-color: var(--teal) !important; box-shadow: 0 0 0 4px rgba(1,118,129,.18) !important; }
@@ -182,5 +191,7 @@ textarea:focus, input:focus, select:focus { outline: 2px solid rgba(1,118,129,.2
   .who { margin-left: 0; width: 100%; }
   .who input { flex: 1; }
   .event-fields { grid-template-columns: 1fr; }
+  .event-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ask-form { flex-direction: column; }
 }
+
