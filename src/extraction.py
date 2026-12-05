@@ -3,7 +3,7 @@ from dotenv import load_dotenv
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_mistralai import ChatMistralAI
 from pydantic import BaseModel, Field
-from schemas import PatientFile, Entry, Domain
+from schemas import PatientFile, Entry, Domain, EntryType, Status
 from storage import get_connection, load_patient, medicine_id, staff_id
 import tracker
 from config import PRICES
@@ -13,14 +13,14 @@ load_dotenv()
 
 # What the LLM fills: only what is heard in the dictation.
 class ExtractedEvent(BaseModel):
-    type: Literal["observation", "intervention", "medication", "refusal", "instruction"]
+    type: EntryType = Field(description="incident = an unexpected event that causes or risks harm (fall, aggression, running away, medication error)")
     time: Optional[str] = Field(None, description="Time if said, e.g. '14:00', otherwise null")
     content: str = Field(description="What was said, faithfully, without interpretation")
     drug: Optional[str] = Field(None, description="Active substance, only for medication or refusal")
     dose: Optional[str] = Field(None, description="Only if said explicitly, otherwise null")
     route: Optional[str] = Field(None, description="Only if said explicitly, otherwise null")
     domain: Domain = Field(description="The observation criterion this event is about. Use eating_swallowing for anything during meals, including coughing or choking; physical_health for pain, vital signs, wounds and medication; other if nothing fits.")
-    status: Literal["done", "planned"] = Field(description="done = if already happened, planned = if it is an intention (e.g. 'je vais...')")
+    status: Status = Field(description="done = if already happened, planned = if it is an intention (e.g. 'je vais...'), not_done = a care act that did not happen, for a reason other than a refusal")
 
 class Extraction(BaseModel):
     events: list[ExtractedEvent]

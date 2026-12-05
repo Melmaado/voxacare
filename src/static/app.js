@@ -2,19 +2,23 @@
 
 // ---------- Labels ----------
 const PROFESSIONS = {
-  nurse: "Infirmier·ère", doctor: "Médecin", occupational_therapist: "Ergothérapeute",
-  physiotherapist: "Kinésithérapeute", dietitian: "Diététicien·ne", social_worker: "Assistant·e social·e", other: "Autre",
+  nurse: "Infirmier·ère", care_assistant: "Aide-soignant·e", doctor: "Médecin", psychologist: "Psychologue",
+  occupational_therapist: "Ergothérapeute", physiotherapist: "Kinésithérapeute", speech_therapist: "Logopède",
+  psychomotor_therapist: "Psychomotricien·ne", educator: "Éducateur·rice", dietitian: "Diététicien·ne",
+  social_worker: "Assistant·e social·e", other: "Autre",
 };
 const DOMAINS = {
-  collaboration: "Collaboration", behaviour: "Comportement", slowness: "Lenteur", continence: "Continence",
-  eating_swallowing: "Repas et déglutition", hygiene: "Hygiène", organisation: "Organisation",
+  collaboration: "Collaboration", behaviour: "Comportement", mental_state: "État psychique", slowness: "Lenteur",
+  continence: "Continence", eating_swallowing: "Repas et déglutition", hygiene: "Hygiène", organisation: "Organisation",
   initiating_interactions: "Initiation des interactions", activity_participation: "Participation aux activités",
-  sociability: "Sociabilité", physical_health: "Santé physique", other: "Autre",
+  sociability: "Sociabilité", communication: "Communication", family_social: "Famille et social", sleep: "Sommeil",
+  mobility: "Mobilité", physical_health: "Santé physique", other: "Autre",
 };
 const TYPES = {
-  observation: "Observation", intervention: "Soin", medication: "Médicament", refusal: "Refus", instruction: "Consigne",
+  observation: "Observation", intervention: "Soin", medication: "Médicament", refusal: "Refus",
+  incident: "Incident", instruction: "Consigne",
 };
-const STATUSES = { done: "Fait", planned: "Prévu" };
+const STATUSES = { done: "Fait", planned: "Prévu", not_done: "Non fait" };
 
 // ---------- Helpers ----------
 const $ = (sel) => document.querySelector(sel);
@@ -293,6 +297,8 @@ function entryHtml(e) {
       <div class="entry-top">
         <span class="chip id">${esc(e.id)}</span>
         ${e.status === "planned" ? `<span class="chip coral">Prévu</span>` : ""}
+        ${e.status === "not_done" ? `<span class="chip red">Non fait</span>` : ""}
+        ${e.type === "incident" ? `<span class="chip red">Incident</span>` : ""}
         <span class="chip grey">${esc(TYPES[e.type] || e.type)}</span>
         ${state.view === "date" && e.domain ? `<span class="chip">${esc(DOMAINS[e.domain] || e.domain)}</span>` : ""}
         <span>${esc(e.date || "")}${e.time ? " à " + esc(e.time) : ""}</span>
