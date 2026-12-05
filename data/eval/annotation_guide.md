@@ -9,6 +9,9 @@ pending her validation.
 - One entry per distinct event. An observation said in the same sentence as a care act
   is an entry of its own (e.g. a pain score during a dressing change).
 - Context is not an entry ("séance d'ergothérapie ce matin", "je suis passée la voir").
+- "Rien à signaler" about a named subject ("pour son infection, RAS") is an observation in
+  that subject's domain (here physical_health). A bare "rien à signaler" with no subject
+  gives no entry.
 - Vital signs taken together are one observation; pain is a separate observation.
 - How the patient took a drug ("pris sans difficulté") is an observation of its own,
   separate from the medication entry.
@@ -37,18 +40,29 @@ pending her validation.
   "après le repas", "un peu plus tard") → null.
 - drug: active substance, lowercase ("Haldol" → "haloperidol"). Dictations using a brand
   name carry the tag brand_name.
-- dose, route: only if said explicitly, otherwise null.
+- dose: number and abbreviated unit, with a space ("40 mg", "1 mg", "5 ml").
+  The scoring script normalizes spaces and unit spellings ("milligrammes" → "mg").
+- route: one of "oral", "IM", "IV", "SC" ("en intramusculaire" → "IM", "par voie orale" → "oral").
+  The scoring script maps common spellings to these codes before comparing.
 - A field left out is not scored. A field set to null is scored: the model must leave it empty.
 - Write a field as null only when the dictation contains something the model could
   wrongly turn into a value (an implicit time, a drug without a dose, an unnamed
   treatment such as "son traitement" → drug null). For medication entries, always
   write drug, dose, route and time.
+- must_contain: numbers said in the dictation (vital signs, pain scores, quantities) are
+  listed in must_contain; the scoring script checks they appear in the entry's content
+  (comma or dot accepted). A missing or different number counts as an error.
+  Doses and times are not listed: they are scored through their own fields.
+  One number per item, without unit or symbol ("128", "76", not "128/76").
 
 ## Domain (one per entry)
 Priority rules: anything during a meal, including coughing or choking → eating_swallowing;
 pain, vital signs, wounds, medication → physical_health; nothing fits → other.
 - A refusal takes the domain of what is refused (a dressing → physical_health,
   a meal → eating_swallowing); refusals are found through their type.
+- How the patient took a drug or accepted a care act ("pris sans difficulté", "a accepté
+  son traitement") → collaboration. A physical difficulty said explicitly ("a eu du mal
+  à avaler le comprimé") → eating_swallowing.
 
 - collaboration: how the patient accepts and takes part in care and requests from staff.
 - behaviour: what the patient does: agitation, aggressiveness, withdrawal, unusual or
