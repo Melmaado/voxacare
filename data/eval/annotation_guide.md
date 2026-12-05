@@ -8,6 +8,9 @@ grid of an occupational therapist (psychiatry); pending her validation.
 - One entry per distinct event. An observation said in the same sentence as a care act
   is an entry of its own (e.g. a pain score during a dressing change).
 - Context is not an entry ("séance d'ergothérapie ce matin", "je suis passée la voir").
+- Vital signs taken together are one observation; pain is a separate observation.
+- How the patient took a drug ("pris sans difficulté") is an observation of its own,
+  separate from the medication entry.
 
 ## Type
 - observation: something seen or reported about the patient (pain score, behaviour, intake).
