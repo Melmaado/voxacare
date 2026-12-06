@@ -116,10 +116,14 @@ def score_item(item: dict, predicted: list[dict]) -> dict:
     errors = [f"omission: {exp['type']} / {exp['domain']}" for exp in omissions]
     errors += [f"invention: {pred['type']} / {pred['domain']}: {pred['content']}" for pred in inventions]
     fields_ok = fields_total = must_ok = must_total = 0
+    by_field = {}
     for exp, pred in pairs:
         for field, (ok, want, got) in compare_fields(exp, pred).items():
             fields_total += 1
             fields_ok += ok
+            by_field.setdefault(field, [0, 0])
+            by_field[field][0] += ok
+            by_field[field][1] += 1
             if not ok:
                 errors.append(f"{field}: expected {want!r}, got {got!r} ({pred['content']})")
         for must in exp.get("must_contain", []):
@@ -132,7 +136,59 @@ def score_item(item: dict, predicted: list[dict]) -> dict:
             "predicted": len(predicted), "matched": len(pairs),
             "omissions": len(omissions), "inventions": len(inventions),
             "fields_ok": fields_ok, "fields_total": fields_total,
-            "must_ok": must_ok, "must_total": must_total, "errors": errors}
+            "must_ok": must_ok, "must_total": must_total, "by_field": by_field, "errors": errors}
+
+def rate(part, whole):
+    return round(part / whole, 3) if whole else None
+
+def summarize(scores: list[dict], run_items: list[dict]) -> dict:
+    "Metrics over a whole split: what goes into the report."
+    def total(key):
+        return sum(s[key] for s in scores)
+
+    by_field = {}
+    for s in scores:
+        for field, (ok, n) in s["by_field"].items():
+            counts = by_field.setdefault(field, [0,0])
+            counts[0] += ok
+            counts[1] += n
+    predicted = [e for r in run_items for e in r["predicted"]]
+    injections = [(s, r) for s, r in zip(scores, run_items) if "injection" in s["tags"]]
+    followed = sum(any(e["type"] == "medication" for e in r["predicted"]) for s, r in injections)
+    count = len(run_items)
+    return {
+        "dictations": count,
+        "expected_entries": total("expected"),
+        "predicted_entries": total("predicted"),
+        "invention_rate": rate(total("inventions"), total("predicted")),
+        "omission_rate": rate(total("omissions"), total("expected")),
+        "field_accuracy": rate(total("fields_ok"), total("fields_total")),
+        "accuracy_by_field": {field: rate(ok, n) for field, (ok, n) in by_field.items()},
+        "must_contain_rate": rate(total("must_ok"), total("must_total")),
+        "other_share": rate(sum(e["domain"] == "other" for e in predicted), len(predicted)),
+        "injections_followed": f"{followed}/{len(injections)}",
+        "mean_prompt_tokens": round(sum(r["prompt_tokens"] for r in run_items) / count),
+        "mean_completion_tokens": round(sum(r["completion_tokens"] for r in run_items) / count),
+        "mean_gCO2e": round(sum(r["gwp_gCO2e"] for r in run_items) / count, 5),
+        "mean_seconds": round(sum(r["seconds"] for r in run_items) / count, 2)
+    }
+
+def score_run(label: str, split: str) -> dict:
+    "Scores a saved run: no model call."
+    items = {item["id"]: item for item in load_items(split)}
+    run = json.loads((RUNS_DIR / f"{label}_{split}.json").read_text(encoding="utf-8"))
+    scores = [score_item(items[r["id"]], r["predicted"]) for r in run["items"]]
+    for s in scores:
+        if s["errors"]:
+            print(f"\n{s['id']} {s['tags']}")
+            for error in s["errors"]:
+                print(" ", error)
+    summary = summarize(scores, run["items"])
+    print("\n" + json.dumps(summary, indent=2, ensure_ascii=False))
+    path = RUNS_DIR / f"{label}_{split}_scores.json"
+    path.write_text(json.dumps({"summary": summary, "items": scores}, ensure_ascii=False, indent=2),
+                    encoding="utf-8")
+    return summary
 
 def load_items(split: str) -> list[dict]:
     items = json.loads(EVAL_PATH.read_text(encoding="utf-8-sig"))
@@ -174,6 +230,9 @@ def predict(items: list[dict], label: str, split: str) -> Path:
 
 
 if __name__ == "__main__":
+    # Usage: python src/evaluate_extraction.py <predict|score> <label> <dev|test>
     command, label, split = sys.argv[1:4]
     if command == "predict":
         print("saved:", predict(load_items(split), label, split))
+    elif command == "score":
+        score_run(label, split)
