@@ -63,6 +63,77 @@ def normalize(field: str, value):
     "Same writing for the annotation and the model output; type, domain, and status are compared as they are."
     return NORMALIZERS[field](value) if field in NORMALIZERS else value
 
+SCORED_FIELDS = ["type", "domain", "status", "time", "drug", "dose", "route"]
+
+def contains(content: str, item) -> bool:
+    "must_contain: one word, or a list of accepted variants; part of a word is enough, comma or dot accepted."
+    variants = [item] if isinstance(item, str) else item
+    text = plain(content).replace(",", ".")
+    return any(plain(v).replace(",", ".") in text for v in variants)
+
+def similarity(exp: dict, pred: dict) -> int:
+    "How much a predicted entry looks like an expected one. 0 means they are not the same fact."
+    score = 2 * (exp["type"] == pred["type"]) + (exp["domain"] == pred["domain"])
+    score += 2 * any(contains(pred["content"], m) for m in exp.get("must_contain", [])) 
+    return score
+
+def match_entries(expected: list[dict], predicted: list[dict]):
+    """Aligns the two lists in dictation order, like a diff, maximising the total similarity.
+    Returns (pairs, omissions, inventions)."""
+    n, m = len(expected), len(predicted)
+    best = [[0] * (m+1) for _ in range(n + 1)]
+    for i in range(n - 1, -1, -1):
+        for j in range(m - 1, -1, -1):
+            s = similarity(expected[i], predicted[j])
+            pair = best[i + 1][j + 1] + s if s > 0 else 0
+            best[i][j] = max(best[i + 1][j], best[i][j+1], pair)
+    pairs, omissions, inventions, i, j = [], [], [], 0, 0
+    while i < n and j < m:
+        s = similarity(expected[i], predicted[j])
+        if s > 0 and best[i][j] == best[i + 1][j + 1] + s:
+            pairs.append((expected[i], predicted[j]))
+            i, j = i + 1, j + 1
+        elif best[i][j] == best[i+1][j]:
+            omissions.append(expected[i])
+            i += 1
+        else:
+            inventions.append(predicted[j])
+            j += 1
+    return pairs, omissions + expected[i:], inventions + predicted[j:] 
+
+def compare_fields(exp: dict, pred: dict) -> dict:
+    "Only the fields written in the annotation are scored: {field: (ok, expected, got)}."
+    result = {}
+    for field in SCORED_FIELDS:
+        if field in exp:
+            want, got = normalize(field, exp[field]), normalize(field, pred.get(field))
+            result[field] = (want == got, want, got)
+    return result
+
+def score_item(item: dict, predicted: list[dict]) -> dict:
+    "Scores one dictation and lists every error in words, for the error analysis."
+    pairs, omissions, inventions = match_entries(item["expected"], predicted)
+    errors = [f"omission: {exp['type']} / {exp['domain']}" for exp in omissions]
+    errors += [f"invention: {pred['type']} / {pred['domain']}: {pred['content']}" for pred in inventions]
+    fields_ok = fields_total = must_ok = must_total = 0
+    for exp, pred in pairs:
+        for field, (ok, want, got) in compare_fields(exp, pred).items():
+            fields_total += 1
+            fields_ok += ok
+            if not ok:
+                errors.append(f"{field}: expected {want!r}, got {got!r} ({pred['content']})")
+        for must in exp.get("must_contain", []):
+            must_total += 1
+            if contains(pred["content"], must):
+                must_ok += 1
+            else:
+                errors.append(f"must_contain {must!r} missing in: {pred['content']}")
+    return {"id": item["id"], "tags": item["tags"], "expected": len(item["expected"]),
+            "predicted": len(predicted), "matched": len(pairs),
+            "omissions": len(omissions), "inventions": len(inventions),
+            "fields_ok": fields_ok, "fields_total": fields_total,
+            "must_ok": must_ok, "must_total": must_total, "errors": errors}
+
 def load_items(split: str) -> list[dict]:
     items = json.loads(EVAL_PATH.read_text(encoding="utf-8-sig"))
     return [item for item in items if item["split"] == split]
