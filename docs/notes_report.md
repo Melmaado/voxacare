@@ -321,9 +321,19 @@ Footprint (footprint.py, per call, mistral-small-latest):
 - Retrieval benchmark re-run as a control: identical scores (v12 does not change the retriever).
 - Unanswerable questions re-run with agent-v12 (evaluate_rag.py --agent): rag-n1 (max daily paracetamol dose) and rag-n2 (urinary catheter insertion) both OK: guidelines searched, no source cited, no invalid id. Read by hand: no dose given from the model's own knowledge for paracetamol; the catheter answer states that the consulted guidelines do not cover it.
 
-### Long patient history for P4 (seed.py, 07/12/2026)
-- Needed to test archiving: P1 and P4 had almost no entries. P4 now has about 4 weeks of stay: 20 backdated dictations, 36 validated entries, 9 authors from 8 professions (nurses, care assistant, occupational therapist, physiotherapist, dietitian, speech therapist, psychologist, social worker), plus the doctor's instructions.
-- Dates are relative to the day the seed runs (days_ago), not fixed: whatever the demo date, there are always recent entries and old ones. recorded_at, created_at and event_date are all backdated (the schema defaults to now()).
-- Inserted directly as validated entries, not through the LLM: reproducible, free, and the ground truth is known for the archive probes (fall 22 days ago, choking 15 days ago, weight 71 kg then 69.5 kg, mother's visits). Each entry keeps its source dictation (traceability).
-- Consistent with the seeded facts: same doses as the prescriptions (memory dialogues stay valid); the aripiprazole instruction is 2 days old, so "has the new drug been started?" still has the answer "no administration recorded"; the choking-watch instruction is dated the day of the choking incident.
-- Reset: docker compose down -v (entries are append-only, so the volume is recreated), then python src/seed.py.
+### Long patient histories (seed_data.py, 07/12/2026)
+- Needed to test archiving: P1 and P4 had almost no entries. One patient would tie the result to one profile, so four patients with different profiles were seeded (data in src/seed_data.py, logic in src/seed.py):
+
+| Patient | Ward | Stay | Entries | Per day | Role |
+|---|---|---|---|---|---|
+| P1 Mr. D., 67 | cardiology (post-op) | 5 days | 40 | ~8 | control case: short and dense |
+| P2 Mr. B., 22 | acute psychiatry | 12 days | 38 | ~3 | dense psychiatry |
+| P3 Ms. L., 81 | psychogeriatrics | 6 weeks | 43 | ~1 | very long stay, many drugs |
+| P4 Ms. S., 34 | psychiatry | 4 weeks | 36 | ~1.3 | long stay |
+
+- 78 dictations, 157 validated entries, 28 authors from 9 professions. Each patient has at least 2 prescriptions with different doses and times (possible memory probes), incidents and planned entries spread over time, and old unique facts for archive probes.
+- Dates are relative to the day the seed runs (days_ago), not fixed: whatever the demo date, there are recent and old entries. recorded_at, created_at and event_date are all backdated (the schema defaults to now()).
+- Inserted directly as validated entries, not through the LLM: reproducible, free, ground truth known for the probes. Each entry keeps its source dictation (traceability). Data drafted with an LLM, then checked by a script against the schema (types, domains, statuses, professions, every administered or refused drug prescribed, one profession per author).
+- Consistent with the seeded facts: P4 keeps the same doses (memory dialogues stay valid); its aripiprazole instruction is 2 days old ("has the new drug been started?" still has the answer "no administration recorded").
+- Side effect: the 7 reference agent questions now run on richer files (P1 morphine administration recorded): their answers are no longer comparable with earlier runs.
+- Reset: docker compose down -v (entries are append-only, so the volume is recreated), then python
