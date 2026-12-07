@@ -320,3 +320,10 @@ Footprint (footprint.py, per call, mistral-small-latest):
 - Indication only: the v11 average mixes the 7 questions and the memory dialogues (with history). The real comparison is the memory measurement re-run with strategy D on the same dialogues.
 - Retrieval benchmark re-run as a control: identical scores (v12 does not change the retriever).
 - Unanswerable questions re-run with agent-v12 (evaluate_rag.py --agent): rag-n1 (max daily paracetamol dose) and rag-n2 (urinary catheter insertion) both OK: guidelines searched, no source cited, no invalid id. Read by hand: no dose given from the model's own knowledge for paracetamol; the catheter answer states that the consulted guidelines do not cover it.
+
+### Long patient history for P4 (seed.py, 07/12/2026)
+- Needed to test archiving: P1 and P4 had almost no entries. P4 now has about 4 weeks of stay: 20 backdated dictations, 36 validated entries, 9 authors from 8 professions (nurses, care assistant, occupational therapist, physiotherapist, dietitian, speech therapist, psychologist, social worker), plus the doctor's instructions.
+- Dates are relative to the day the seed runs (days_ago), not fixed: whatever the demo date, there are always recent entries and old ones. recorded_at, created_at and event_date are all backdated (the schema defaults to now()).
+- Inserted directly as validated entries, not through the LLM: reproducible, free, and the ground truth is known for the archive probes (fall 22 days ago, choking 15 days ago, weight 71 kg then 69.5 kg, mother's visits). Each entry keeps its source dictation (traceability).
+- Consistent with the seeded facts: same doses as the prescriptions (memory dialogues stay valid); the aripiprazole instruction is 2 days old, so "has the new drug been started?" still has the answer "no administration recorded"; the choking-watch instruction is dated the day of the choking incident.
+- Reset: docker compose down -v (entries are append-only, so the volume is recreated), then python src/seed.py.
