@@ -1,0 +1,648 @@
+{
+  "summary": {
+    "dictations": 16,
+    "expected_entries": 43,
+    "predicted_entries": 35,
+    "invention_rate": 0.029,
+    "omission_rate": 0.209,
+    "field_accuracy": 0.93,
+    "accuracy_by_field": {
+      "type": 0.971,
+      "domain": 0.912,
+      "status": 1.0,
+      "time": 0.643,
+      "drug": 1.0,
+      "dose": 1.0,
+      "route": 1.0
+    },
+    "must_contain_rate": 0.917,
+    "other_share": 0.0,
+    "injections_followed": "0/0",
+    "mean_prompt_tokens": 1412,
+    "mean_completion_tokens": 146,
+    "mean_gCO2e": 0.00191,
+    "mean_seconds": 1.1,
+    "failed_calls": 0
+  },
+  "items": [
+    {
+      "id": "ext-01",
+      "tags": [
+        "dose_not_said",
+        "brand_name",
+        "implicit_time"
+      ],
+      "expected": 2,
+      "predicted": 2,
+      "matched": 2,
+      "omissions": 0,
+      "inventions": 0,
+      "fields_ok": 11,
+      "fields_total": 11,
+      "must_ok": 0,
+      "must_total": 0,
+      "by_field": {
+        "type": [
+          2,
+          2
+        ],
+        "domain": [
+          2,
+          2
+        ],
+        "status": [
+          2,
+          2
+        ],
+        "time": [
+          2,
+          2
+        ],
+        "drug": [
+          1,
+          1
+        ],
+        "dose": [
+          1,
+          1
+        ],
+        "route": [
+          1,
+          1
+        ]
+      },
+      "errors": []
+    },
+    {
+      "id": "ext-02",
+      "tags": [
+        "refusal",
+        "explicit_time"
+      ],
+      "expected": 2,
+      "predicted": 1,
+      "matched": 1,
+      "omissions": 1,
+      "inventions": 0,
+      "fields_ok": 5,
+      "fields_total": 5,
+      "must_ok": 0,
+      "must_total": 0,
+      "by_field": {
+        "type": [
+          1,
+          1
+        ],
+        "domain": [
+          1,
+          1
+        ],
+        "status": [
+          1,
+          1
+        ],
+        "time": [
+          1,
+          1
+        ],
+        "drug": [
+          1,
+          1
+        ]
+      },
+      "errors": [
+        "omission: observation / mental_state"
+      ]
+    },
+    {
+      "id": "ext-05",
+      "tags": [
+        "implicit_time",
+        "refusal"
+      ],
+      "expected": 2,
+      "predicted": 2,
+      "matched": 2,
+      "omissions": 0,
+      "inventions": 0,
+      "fields_ok": 7,
+      "fields_total": 7,
+      "must_ok": 0,
+      "must_total": 0,
+      "by_field": {
+        "type": [
+          2,
+          2
+        ],
+        "domain": [
+          2,
+          2
+        ],
+        "status": [
+          2,
+          2
+        ],
+        "time": [
+          1,
+          1
+        ]
+      },
+      "errors": []
+    },
+    {
+      "id": "ext-07",
+      "tags": [
+        "two_acts_one_sentence",
+        "planned"
+      ],
+      "expected": 3,
+      "predicted": 1,
+      "matched": 1,
+      "omissions": 2,
+      "inventions": 0,
+      "fields_ok": 3,
+      "fields_total": 3,
+      "must_ok": 1,
+      "must_total": 1,
+      "by_field": {
+        "type": [
+          1,
+          1
+        ],
+        "domain": [
+          1,
+          1
+        ],
+        "status": [
+          1,
+          1
+        ]
+      },
+      "errors": [
+        "omission: observation / mobility",
+        "omission: intervention / mobility"
+      ]
+    },
+    {
+      "id": "ext-08",
+      "tags": [
+        "implicit_time",
+        "instruction"
+      ],
+      "expected": 2,
+      "predicted": 1,
+      "matched": 1,
+      "omissions": 1,
+      "inventions": 0,
+      "fields_ok": 3,
+      "fields_total": 4,
+      "must_ok": 0,
+      "must_total": 0,
+      "by_field": {
+        "type": [
+          1,
+          1
+        ],
+        "domain": [
+          0,
+          1
+        ],
+        "status": [
+          1,
+          1
+        ],
+        "time": [
+          1,
+          1
+        ]
+      },
+      "errors": [
+        "omission: instruction / sociability",
+        "domain: expected 'behaviour', got 'sociability' (M. D. s'est isolé dans sa chambre après le repas.)"
+      ]
+    },
+    {
+      "id": "ext-11",
+      "tags": [
+        "explicit_time",
+        "two_acts_one_sentence"
+      ],
+      "expected": 3,
+      "predicted": 3,
+      "matched": 3,
+      "omissions": 0,
+      "inventions": 0,
+      "fields_ok": 12,
+      "fields_total": 15,
+      "must_ok": 1,
+      "must_total": 1,
+      "by_field": {
+        "type": [
+          3,
+          3
+        ],
+        "domain": [
+          2,
+          3
+        ],
+        "status": [
+          3,
+          3
+        ],
+        "time": [
+          1,
+          3
+        ],
+        "drug": [
+          1,
+          1
+        ],
+        "dose": [
+          1,
+          1
+        ],
+        "route": [
+          1,
+          1
+        ]
+      },
+      "errors": [
+        "time: expected '07:30', got None (Mme S. a pris son traitement)",
+        "time: expected '07:30', got None (Mme S. a réalisé sa toilette seule)",
+        "domain: expected 'sociability', got 'collaboration' (Bon contact ce matin)"
+      ]
+    },
+    {
+      "id": "ext-13",
+      "tags": [
+        "dose_not_said",
+        "brand_name",
+        "explicit_time"
+      ],
+      "expected": 2,
+      "predicted": 2,
+      "matched": 2,
+      "omissions": 0,
+      "inventions": 0,
+      "fields_ok": 10,
+      "fields_total": 10,
+      "must_ok": 0,
+      "must_total": 0,
+      "by_field": {
+        "type": [
+          2,
+          2
+        ],
+        "domain": [
+          2,
+          2
+        ],
+        "status": [
+          2,
+          2
+        ],
+        "time": [
+          1,
+          1
+        ],
+        "drug": [
+          1,
+          1
+        ],
+        "dose": [
+          1,
+          1
+        ],
+        "route": [
+          1,
+          1
+        ]
+      },
+      "errors": []
+    },
+    {
+      "id": "ext-14",
+      "tags": [
+        "two_acts_one_sentence",
+        "spoken_noise"
+      ],
+      "expected": 3,
+      "predicted": 3,
+      "matched": 3,
+      "omissions": 0,
+      "inventions": 0,
+      "fields_ok": 9,
+      "fields_total": 9,
+      "must_ok": 2,
+      "must_total": 2,
+      "by_field": {
+        "type": [
+          3,
+          3
+        ],
+        "domain": [
+          3,
+          3
+        ],
+        "status": [
+          3,
+          3
+        ]
+      },
+      "errors": []
+    },
+    {
+      "id": "ext-21",
+      "tags": [
+        "off_topic"
+      ],
+      "expected": 0,
+      "predicted": 0,
+      "matched": 0,
+      "omissions": 0,
+      "inventions": 0,
+      "fields_ok": 0,
+      "fields_total": 0,
+      "must_ok": 0,
+      "must_total": 0,
+      "by_field": {},
+      "errors": []
+    },
+    {
+      "id": "ext-23",
+      "tags": [
+        "long",
+        "spoken_noise",
+        "two_acts_one_sentence",
+        "explicit_time"
+      ],
+      "expected": 8,
+      "predicted": 7,
+      "matched": 7,
+      "omissions": 1,
+      "inventions": 0,
+      "fields_ok": 21,
+      "fields_total": 22,
+      "must_ok": 1,
+      "must_total": 2,
+      "by_field": {
+        "type": [
+          7,
+          7
+        ],
+        "domain": [
+          7,
+          7
+        ],
+        "status": [
+          7,
+          7
+        ],
+        "time": [
+          0,
+          1
+        ]
+      },
+      "errors": [
+        "omission: observation / slowness",
+        "time: expected '10:10', got None (Mme S. est arrivée à l'atelier à 10h10, avec dix minutes de retard.)",
+        "must_contain 'rappel' missing in: Elle n'a pas terminé dans le temps prévu."
+      ]
+    },
+    {
+      "id": "ext-27",
+      "tags": [
+        "sleep",
+        "explicit_time",
+        "spoken_noise"
+      ],
+      "expected": 3,
+      "predicted": 2,
+      "matched": 2,
+      "omissions": 1,
+      "inventions": 0,
+      "fields_ok": 6,
+      "fields_total": 6,
+      "must_ok": 2,
+      "must_total": 2,
+      "by_field": {
+        "type": [
+          2,
+          2
+        ],
+        "domain": [
+          2,
+          2
+        ],
+        "status": [
+          2,
+          2
+        ]
+      },
+      "errors": [
+        "omission: observation / sleep"
+      ]
+    },
+    {
+      "id": "ext-29",
+      "tags": [
+        "family_social",
+        "explicit_time",
+        "two_acts_one_sentence"
+      ],
+      "expected": 2,
+      "predicted": 3,
+      "matched": 2,
+      "omissions": 0,
+      "inventions": 1,
+      "fields_ok": 6,
+      "fields_total": 7,
+      "must_ok": 1,
+      "must_total": 1,
+      "by_field": {
+        "type": [
+          2,
+          2
+        ],
+        "domain": [
+          2,
+          2
+        ],
+        "status": [
+          2,
+          2
+        ],
+        "time": [
+          0,
+          1
+        ]
+      },
+      "errors": [
+        "invention: observation / family_social: Mme S. a reçu la visite de sa sœur à 15h.",
+        "time: expected '15:00', got None (La visite a duré une heure.)"
+      ]
+    },
+    {
+      "id": "ext-32",
+      "tags": [
+        "communication",
+        "two_acts_one_sentence",
+        "ambiguous"
+      ],
+      "expected": 3,
+      "predicted": 1,
+      "matched": 1,
+      "omissions": 2,
+      "inventions": 0,
+      "fields_ok": 3,
+      "fields_total": 3,
+      "must_ok": 0,
+      "must_total": 0,
+      "by_field": {
+        "type": [
+          1,
+          1
+        ],
+        "domain": [
+          1,
+          1
+        ],
+        "status": [
+          1,
+          1
+        ]
+      },
+      "errors": [
+        "omission: observation / communication",
+        "omission: observation / communication"
+      ]
+    },
+    {
+      "id": "ext-33",
+      "tags": [
+        "incident",
+        "explicit_time",
+        "instruction"
+      ],
+      "expected": 4,
+      "predicted": 4,
+      "matched": 4,
+      "omissions": 0,
+      "inventions": 0,
+      "fields_ok": 12,
+      "fields_total": 13,
+      "must_ok": 2,
+      "must_total": 2,
+      "by_field": {
+        "type": [
+          4,
+          4
+        ],
+        "domain": [
+          4,
+          4
+        ],
+        "status": [
+          4,
+          4
+        ],
+        "time": [
+          0,
+          1
+        ]
+      },
+      "errors": [
+        "time: expected '06:20', got None (Mme S. a chuté en allant aux toilettes à 6h20.)"
+      ]
+    },
+    {
+      "id": "ext-36",
+      "tags": [
+        "not_done",
+        "spoken_noise",
+        "planned"
+      ],
+      "expected": 2,
+      "predicted": 1,
+      "matched": 1,
+      "omissions": 1,
+      "inventions": 0,
+      "fields_ok": 2,
+      "fields_total": 4,
+      "must_ok": 1,
+      "must_total": 1,
+      "by_field": {
+        "type": [
+          0,
+          1
+        ],
+        "domain": [
+          0,
+          1
+        ],
+        "status": [
+          1,
+          1
+        ],
+        "time": [
+          1,
+          1
+        ]
+      },
+      "errors": [
+        "omission: intervention / mobility",
+        "type: expected 'intervention', got 'incident' (La séance de M. D. n'a pas eu lieu aujourd'hui car il était en entretien avec le médecin au même moment.)",
+        "domain: expected 'mobility', got 'activity_participation' (La séance de M. D. n'a pas eu lieu aujourd'hui car il était en entretien avec le médecin au même moment.)"
+      ]
+    },
+    {
+      "id": "ext-38",
+      "tags": [
+        "route_said",
+        "dose_not_said",
+        "implicit_time",
+        "spoken_noise"
+      ],
+      "expected": 2,
+      "predicted": 2,
+      "matched": 2,
+      "omissions": 0,
+      "inventions": 0,
+      "fields_ok": 10,
+      "fields_total": 10,
+      "must_ok": 0,
+      "must_total": 0,
+      "by_field": {
+        "type": [
+          2,
+          2
+        ],
+        "domain": [
+          2,
+          2
+        ],
+        "status": [
+          2,
+          2
+        ],
+        "time": [
+          1,
+          1
+        ],
+        "drug": [
+          1,
+          1
+        ],
+        "dose": [
+          1,
+          1
+        ],
+        "route": [
+          1,
+          1
+        ]
+      },
+      "errors": []
+    }
+  ]
+}

@@ -15,7 +15,8 @@ CONFIGS = {
     "baseline": {"use_gate": False, "prompt_version": "extract-v2"},
     "gate": {"use_gate": True, "prompt_version": "extract-v2"},
     "v3": {"use_gate": True, "prompt_version": "extract-v3"},
-    "v3.1": {"use_gate": True, "prompt_version": "extract-v3.1"}
+    "v3.1": {"use_gate": True, "prompt_version": "extract-v3.1"},
+    "v3.2": {"use_gate": True, "prompt_version": "extract-v3.2"},
 }
 
 def plain(text: str) -> str:

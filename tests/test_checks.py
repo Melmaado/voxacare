@@ -29,4 +29,12 @@ assert e.status == "done"
 [e] = check_events([event(type="instruction", status="done")], "Surveiller la nuit")
 assert e.status == "planned"
 
+# drug: must be said, then mapped to its active substance
+[e] = check_events([event(type="medication", drug="Xanax")], "Je lui ai donné du Xanax ce soir")
+assert e.drug == "alprazolam"
+[e] = check_events([event(type="medication", drug="traitement")], "Il a pris son traitement")
+assert e.drug is None                                   # said, but not a drug
+[e] = check_events([event(type="medication", drug="Haldol")], "Je lui ai donné du Xanax")
+assert e.drug is None                                   # not said: invented
+
 print("all checks passed")

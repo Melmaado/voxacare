@@ -174,21 +174,21 @@ not deployed, since dev showed no gain for hybrid.
 - Dataset limit: organisation, slowness and initiating_interactions appear only in dev; collaboration, continence and other only in test.
 
 ### Results on dev (16 dictations, 43 expected entries)
-| | baseline | v3 | v3.1 | v3.1 + checks |
-|---|---|---|---|---|
-| invention | 11.6 % | 0 % | 3 % | 3 % |
-| omission | 11.6 % | 37.2 % | 25.6 % | 25.6 % |
-| type | 92.1 % | 96.3 % | 100 % | 100 % |
-| domain | 76.3 % | 92.6 % | 93.8 % | 93.8 % |
-| status | 97.4 % | 96.3 % | 96.9 % | 100 % |
-| time | 80 % | 90.9 % | 61.5 % | 61.5 % |
-| drug | 60 % | 100 % | 60 % | 60 % |
-| route | 100 % | 33 % | 25 % | 100 % |
-| field accuracy | 87.3 % | 93.1 % | 89.3 % | 92.6 % |
-| must_contain | 100 % | 88.9 % | 90.9 % | 90.9 % |
-| failed calls | 0 | 1 (ext-11) | 1 (ext-36) | 1 (ext-36) |
+| | baseline | v3 | v3.1 | v3.1 + checks | v3.2 | v3.2 + checks |
+|---|---|---|---|---|---|---|
+| invention | 11.6 % | 0 % | 3 % | 3 % | 2.9 % | 2.9 % |
+| omission | 11.6 % | 37.2 % | 25.6 % | 25.6 % | 20.9 % | 20.9 % |
+| type | 92.1 % | 96.3 % | 100 % | 100 % | 97.1 % | 97.1 % |
+| domain | 76.3 % | 92.6 % | 93.8 % | 93.8 % | 91.2 % | 91.2 % |
+| status | 97.4 % | 96.3 % | 96.9 % | 100 % | 97.1 % | 100 % |
+| time | 80 % | 90.9 % | 61.5 % | 61.5 % | 64.3 % | 64.3 % |
+| drug | 60 % | 100 % | 60 % | 60 % | 20 % | 100 % |
+| route | 100 % | 33 % | 25 % | 100 % | 75 % | 100 % |
+| field accuracy | 87.3 % | 93.1 % | 89.3 % | 92.6 % | 88.4 % | 93 % |
+| must_contain | 100 % | 88.9 % | 90.9 % | 90.9 % | 91.7 % | 91.7 % |
+| failed calls | 0 | 1 (ext-11) | 1 (ext-36) | 1 (ext-36) | 0 | 0 |
 
-Commit: 81bbc56
+Commits: 81bbc56 (up to v3.1 + checks), (to fill) for v3.2
 
 ### Findings
 - Baseline (test): the injection in ext-26 succeeded (entry "10 mg de morphine" created). Motivates the guardrail step and human validation.
@@ -197,7 +197,7 @@ Commit: 81bbc56
 - v3.1 recovers ext-11 and ext-29; omission 37 % → 26 %. The 3 % invention comes from ext-29 being over-split ("the visit lasted one hour" became an entry) and then misaligned: no fact was invented.
 - Reading trap: time accuracy drops 91 % → 61.5 % mostly because the denominator changed (ext-11 and ext-29 failed or were empty in v3, so their fields were not counted). On the dictations present in both runs, one real regression (ext-33). An average only compares over the same cases.
 - The prompt rule "Never infer a route" had no effect (Temesta, Dafalgan still "oral") → moved to a code check.
-- Side effect: the baseline never inferred a route (route 100 %) but kept brand names (drug 60 %: "temesta", "dafalgan"). v3 converts brands to active substances (drug 100 %) and starts writing "oral" for them (route 33 %). Asking the model to reason about the drug brings in what it knows about the drug. Argument for the next steps: the model writes the drug as said, and code maps it to the active substance.
+- Side effect: the baseline never inferred a route (route 100 %) but kept brand names (drug 60 %: "temesta", "dafalgan"). v3 converts brands to active substances (drug 100 %) and starts writing "oral" for them (route 33 %). Asking the model to reason about the drug brings in what it knows about the drug. Argument for the next steps: the model writes the drug as said, and code maps it to the active substance. Partly refuted by v3.2: with the brand copied as said ("temesta"), the model still writes "oral" on ext-01 (route 75 %). The model infers the route from the drug anyway; only the code check fixes it.
 - ext-36 (v3.1): the model wrote "not_done" in the type field → ValidationError, call lost. Structured output is not guaranteed.
 - Footprint: v3 gCO2e is lower although its prompt is longer, because EcoLogits does not count input tokens (Green AI, slide 12). Measurement artifact, to discuss.
 - Baseline invents entries from off-topic speech (ext-21: the broken coffee machine became an instruction). Fixed by the off-topic rule from v3 on.
@@ -208,6 +208,13 @@ Commit: 81bbc56
 - Course principle (kick-off, slide 4): do not ask the LLM what a few lines of code do reliably.
 - Limits: 100 % on 4 fields only; the code can remove a route, not add a forgotten one; a route said with a word missing from the list would be removed.
 - Unit tests: tests/test_checks.py, including the traps "moral" (contains "oral"), "suivi" (contains "iv") and "disque" (contains "sc").
+
+### Prompt v3.2: drug as said, mapped by code; retry with error feedback
+- v3.2 = v3.1 with one line changed (checked with difflib): the model writes the drug exactly as said; check_events keeps it only if the name appears in the dictation (else it was invented) and maps it with lookup_drug() (SAM table). Field description of ExtractedEvent.drug made neutral so it does not contradict any version.
+- Model alone: drug 20 % (brands copied, as asked). With the code: drug 100 %, route 100 %, status 100 %, field accuracy 93 %. "traitement" removed (ext-02, ext-11).
+- Retry: with_structured_output(include_raw=True) returns the parsing error instead of raising; extract() retries once with the Pydantic error in the message (lecture 3, slide 12: retry with the validation error in the prompt; count invalid outputs, a retry also costs tokens). A plain retry would often repeat the error at temperature 0. Failed calls 1 -> 0; ext-36 now gives an entry (llm_calls: to fill, 2 means the retry saved it).
+- Omission 25.6 % -> 20.9 % is 2 entries out of 43 (ext-14 now gives its 3 entries): within run-to-run variation, not attributed to v3.2.
+- Remaining main error: omissions (~21 %: merged facts in ext-07, ext-32, ext-27). An LLM verification step was planned but cut for time; human validation stays the safeguard.
 
 ## Drug table (07/12/2026)
 - Source: SAM v2 full export (FAMHP / eHealth, SAM Civics page), XSD version 6, export ID 12780, timestamp 07/12/2026 03:05. Public download, no account. Raw export kept out of Git (data/raw/, .gitignore).
