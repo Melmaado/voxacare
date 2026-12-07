@@ -4,6 +4,7 @@ import sys
 import unicodedata
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from drugs import key
 
 OUT = Path(__file__).parent.parent / "data" / "drugs" / "sam_drug_table.json"
 
@@ -17,10 +18,6 @@ def base(name: str) -> str:
     "Molecule without its salt or water form: 'chlorhydrate de morphine' -> 'morphine', 'décanoate d'halopéridol' -> 'halopéridol'."
     return SALT.sub("", SALT_SUFFIX.sub("", HYDRATE.sub("", name.strip().lower())))
 
-def key(text: str) -> str:
-    "Lowercase, no accents, single spaces: ' Halopéridol ' -> 'haloperidol'."
-    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
-    return " ".join(text.lower().split())
 
 def current(elem):
     "The <Data> block still valid today (no 'to' date), or None."
