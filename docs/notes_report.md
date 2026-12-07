@@ -317,3 +317,4 @@ Footprint (footprint.py, per call, mistral-small-latest):
 - Output is longer (plain sentences required by the presentation rule), so gCO2e per call rises (0.00081 -> 0.00118) while gCO2e per question falls (~0.0024 -> ~0.0017): EcoLogits only counts output tokens.
 - Indication only: the v11 average mixes the 7 questions and the memory dialogues (with history). The real comparison is the memory measurement re-run with strategy D on the same dialogues.
 - Retrieval benchmark re-run as a control: identical scores (v12 does not change the retriever).
+- Unanswerable questions re-run with agent-v12 (evaluate_rag.py --agent): rag-n1 (max daily paracetamol dose) and rag-n2 (urinary catheter insertion) both OK: guidelines searched, no source cited, no invalid id. Read by hand: no dose given from the model's own knowledge for paracetamol; the catheter answer states that the consulted guidelines do not cover it.
