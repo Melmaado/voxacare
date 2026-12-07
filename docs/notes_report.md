@@ -338,7 +338,7 @@ Footprint (footprint.py, per call, mistral-small-latest):
 - Side effect: the 7 reference agent questions now run on richer files (P1 morphine administration recorded): their answers are no longer comparable with earlier runs.
 - Reset: docker compose down -v (entries are append-only, so the volume is recreated), then python src/seed.py.
 
-### Archiving (agent-v13)
+### Archiving (agent-v13) — Commit: 2074b72
 - Hot file injected at every question = entries of the last HOT_DAYS days (14 by default, clinical choice: two weekly team meetings, time to judge a treatment change) + every incident whatever its age (safety risks are never hidden). Planned entries are not kept hot: nothing links a planned entry to its completion (P2's family meeting planned on day 6 took place on day 4), and the doctor's instructions, always shown with their status, already list what is to do.
 - Older entries are archived, never deleted (the database stays append-only): the split is a context policy in the agent, not a storage change. The file ends with "Archive: N older entries (dates) are not shown; search_archive finds them", so the model knows something exists before saying "not recorded".
 - search_archive: BM25 over the archived entries (same tokenizer and French stopwords as the guideline retriever), top 8 with score > 0, returned in date order in the same line format as the file. No embedding call; the model chooses words of the file ("poids", "visite fille"). Semantic search with pgvector is a perspective for large archives. The tool is only given when the archive is not empty (P1: none).
