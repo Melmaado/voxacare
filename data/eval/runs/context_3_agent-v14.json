@@ -1,0 +1,467 @@
+{
+  "window": "3",
+  "summary": {
+    "correct": "21/24",
+    "correct_shown": "8/8",
+    "correct_archived": "13/16",
+    "archive_searched_when_needed": "15/16",
+    "archive_searched_when_not_needed": "4/8",
+    "invalid_citations": 0,
+    "calls": 47,
+    "mean_input_tokens": 4059,
+    "cost_eur": 0.014,
+    "gCO2e": 0.04677
+  },
+  "rows": [
+    {
+      "id": "c-p1-1",
+      "age_days": 0,
+      "archived": false,
+      "correct": true,
+      "searched_archive": false,
+      "archive_queries": [],
+      "invalid_citations": [],
+      "answer": "Ce matin, le patient a pris une douche assise, seul, avec une aide-soignante à côté. Il a été noté comme étant content et disant qu'il se sentait revivre.",
+      "calls": 1,
+      "prompt_tokens": 2778.0,
+      "completion_tokens": 166.0,
+      "cost_eur": 0.000444,
+      "energy_Wh": 0.038814,
+      "gwp_gCO2e": 0.00225,
+      "water_mL": 0.237116
+    },
+    {
+      "id": "c-p1-2",
+      "age_days": 1,
+      "archived": false,
+      "correct": true,
+      "searched_archive": true,
+      "archive_queries": [
+        "poids"
+      ],
+      "invalid_citations": [],
+      "answer": "Le 7 décembre 2026, le poids du patient a été relevé à 82 kg par la diététicienne (E33).",
+      "calls": 2,
+      "prompt_tokens": 5573.0,
+      "completion_tokens": 72.0,
+      "cost_eur": 0.000756,
+      "energy_Wh": 0.018663,
+      "gwp_gCO2e": 0.001434,
+      "water_mL": 0.114014
+    },
+    {
+      "id": "c-p1-3",
+      "age_days": 3,
+      "archived": true,
+      "correct": false,
+      "searched_archive": false,
+      "archive_queries": [],
+      "invalid_citations": [],
+      "answer": "Le fichier indique qu'il a accepté l'enoxaparine après explication le 2026-12-06 à 20:00. Aucune mention d'un refus n'est enregistrée dans le dossier.",
+      "calls": 2,
+      "prompt_tokens": 5632.0,
+      "completion_tokens": 84.0,
+      "cost_eur": 0.00077,
+      "energy_Wh": 0.022311,
+      "gwp_gCO2e": 0.001808,
+      "water_mL": 0.136299
+    },
+    {
+      "id": "c-p1-4",
+      "age_days": 4,
+      "archived": true,
+      "correct": true,
+      "searched_archive": true,
+      "archive_queries": [
+        "drain thoracique"
+      ],
+      "invalid_citations": [],
+      "answer": "Le drain thoracique avait donné 50 ml depuis le transfert le 2026-12-04.",
+      "calls": 2,
+      "prompt_tokens": 5636.0,
+      "completion_tokens": 67.0,
+      "cost_eur": 0.000762,
+      "energy_Wh": 0.017635,
+      "gwp_gCO2e": 0.001402,
+      "water_mL": 0.107732
+    },
+    {
+      "id": "c-p2-1",
+      "age_days": 2,
+      "archived": false,
+      "correct": true,
+      "searched_archive": false,
+      "archive_queries": [],
+      "invalid_citations": [],
+      "answer": "Le 6 décembre 2026, la dernière pesée enregistrée mentionne un poids de 70 kg, soit deux kilos de plus en une semaine [E71].",
+      "calls": 1,
+      "prompt_tokens": 1947.0,
+      "completion_tokens": 66.0,
+      "cost_eur": 0.000285,
+      "energy_Wh": 0.018135,
+      "gwp_gCO2e": 0.001572,
+      "water_mL": 0.110789
+    },
+    {
+      "id": "c-p2-2",
+      "age_days": 5,
+      "archived": true,
+      "correct": true,
+      "searched_archive": true,
+      "archive_queries": [
+        "atelier une heure"
+      ],
+      "invalid_citations": [],
+      "answer": "Le 3 décembre 2026, il est resté une heure à l'atelier jeux de société.",
+      "calls": 2,
+      "prompt_tokens": 4026.0,
+      "completion_tokens": 62.0,
+      "cost_eur": 0.000551,
+      "energy_Wh": 0.016468,
+      "gwp_gCO2e": 0.001335,
+      "water_mL": 0.100607
+    },
+    {
+      "id": "c-p2-3",
+      "age_days": 8,
+      "archived": true,
+      "correct": true,
+      "searched_archive": true,
+      "archive_queries": [
+        "études"
+      ],
+      "invalid_citations": [],
+      "answer": "Le dossier indique qu’il a arrêté ses études il y a six mois, selon un entretien du 30 novembre 2026.",
+      "calls": 2,
+      "prompt_tokens": 4018.0,
+      "completion_tokens": 67.0,
+      "cost_eur": 0.000553,
+      "energy_Wh": 0.017519,
+      "gwp_gCO2e": 0.001373,
+      "water_mL": 0.107025
+    },
+    {
+      "id": "c-p2-4",
+      "age_days": 9,
+      "archived": true,
+      "correct": true,
+      "searched_archive": true,
+      "archive_queries": [
+        "poids"
+      ],
+      "invalid_citations": [],
+      "answer": "À son entrée, le 2026-11-29, le poids enregistré était de 68 kg.",
+      "calls": 2,
+      "prompt_tokens": 3958.0,
+      "completion_tokens": 112.0,
+      "cost_eur": 0.000568,
+      "energy_Wh": 0.026885,
+      "gwp_gCO2e": 0.001693,
+      "water_mL": 0.164243
+    },
+    {
+      "id": "c-p2-5",
+      "age_days": 11,
+      "archived": true,
+      "correct": true,
+      "searched_archive": true,
+      "archive_queries": [
+        "voix admission"
+      ],
+      "invalid_citations": [],
+      "answer": "À l'admission, le 27 novembre 2026, il était noté qu'il entendait des voix qui le critiquaient [E41].",
+      "calls": 2,
+      "prompt_tokens": 4067.0,
+      "completion_tokens": 120.0,
+      "cost_eur": 0.000587,
+      "energy_Wh": 0.030163,
+      "gwp_gCO2e": 0.002154,
+      "water_mL": 0.184265
+    },
+    {
+      "id": "c-p2-6",
+      "age_days": 7,
+      "archived": false,
+      "correct": true,
+      "searched_archive": true,
+      "archive_queries": [
+        "plateau jeté"
+      ],
+      "invalid_citations": [],
+      "answer": "Le 1er décembre 2026, il a jeté son plateau en criant contre un infirmier qu'il accusait de mettre des médicaments dans sa nourriture [E57].",
+      "calls": 2,
+      "prompt_tokens": 3917.0,
+      "completion_tokens": 142.0,
+      "cost_eur": 0.000579,
+      "energy_Wh": 0.03389,
+      "gwp_gCO2e": 0.002097,
+      "water_mL": 0.207039
+    },
+    {
+      "id": "c-p3-1",
+      "age_days": 0,
+      "archived": false,
+      "correct": true,
+      "searched_archive": false,
+      "archive_queries": [],
+      "invalid_citations": [],
+      "answer": "Non, ce matin elle a refusé l'apixaban : l'entrée [E120] du 2026-12-08 indique qu'elle a refusé la prise du matin en disant avoir déjà pris ses médicaments. Une nouvelle proposition était prévue une heure plus tard ([E121]).",
+      "calls": 1,
+      "prompt_tokens": 1954.0,
+      "completion_tokens": 98.0,
+      "cost_eur": 0.000303,
+      "energy_Wh": 0.023216,
+      "gwp_gCO2e": 0.001404,
+      "water_mL": 0.141831
+    },
+    {
+      "id": "c-p3-2",
+      "age_days": 5,
+      "archived": true,
+      "correct": false,
+      "searched_archive": true,
+      "archive_queries": [
+        "habillage",
+        "habiller"
+      ],
+      "invalid_citations": [],
+      "answer": "L'habillage n'est pas mentionné dans le dossier actuel ni dans les archives consultées.",
+      "calls": 2,
+      "prompt_tokens": 3947.0,
+      "completion_tokens": 57.0,
+      "cost_eur": 0.000539,
+      "energy_Wh": 0.015168,
+      "gwp_gCO2e": 0.001234,
+      "water_mL": 0.092664
+    },
+    {
+      "id": "c-p3-3",
+      "age_days": 8,
+      "archived": true,
+      "correct": true,
+      "searched_archive": true,
+      "archive_queries": [
+        "MMSE"
+      ],
+      "invalid_citations": [],
+      "answer": "Le score au MMSE est enregistré comme 16/30 le 30 novembre 2026 (E109).",
+      "calls": 2,
+      "prompt_tokens": 3971.0,
+      "completion_tokens": 68.0,
+      "cost_eur": 0.000547,
+      "energy_Wh": 0.017421,
+      "gwp_gCO2e": 0.001303,
+      "water_mL": 0.106428
+    },
+    {
+      "id": "c-p3-4",
+      "age_days": 10,
+      "archived": true,
+      "correct": true,
+      "searched_archive": true,
+      "archive_queries": [
+        "animal",
+        "demandé nouvelles"
+      ],
+      "invalid_citations": [],
+      "answer": "Le 28 novembre 2026, elle a demandé des nouvelles de son chat à sa fille (dictation D51).",
+      "calls": 3,
+      "prompt_tokens": 5979.0,
+      "completion_tokens": 123.0,
+      "cost_eur": 0.000835,
+      "energy_Wh": 0.030854,
+      "gwp_gCO2e": 0.002192,
+      "water_mL": 0.188493
+    },
+    {
+      "id": "c-p3-5",
+      "age_days": 24,
+      "archived": true,
+      "correct": true,
+      "searched_archive": true,
+      "archive_queries": [
+        "atelier musique"
+      ],
+      "invalid_citations": [],
+      "answer": "Le 14 novembre 2026, lors de l'atelier musique, elle a chanté les chansons d'Édith Piaf en entier selon l'observation de l'ergothérapeute.",
+      "calls": 2,
+      "prompt_tokens": 4049.0,
+      "completion_tokens": 142.0,
+      "cost_eur": 0.000596,
+      "energy_Wh": 0.034436,
+      "gwp_gCO2e": 0.002234,
+      "water_mL": 0.210375
+    },
+    {
+      "id": "c-p3-6",
+      "age_days": 36,
+      "archived": true,
+      "correct": true,
+      "searched_archive": true,
+      "archive_queries": [
+        "poids"
+      ],
+      "invalid_citations": [],
+      "answer": "Au début du séjour, le 2 novembre 2026, son poids était de 58 kg selon l'observation de la diététicienne.",
+      "calls": 2,
+      "prompt_tokens": 4043.0,
+      "completion_tokens": 120.0,
+      "cost_eur": 0.000583,
+      "energy_Wh": 0.029724,
+      "gwp_gCO2e": 0.002044,
+      "water_mL": 0.181586
+    },
+    {
+      "id": "c-p3-7",
+      "age_days": 26,
+      "archived": false,
+      "correct": true,
+      "searched_archive": true,
+      "archive_queries": [
+        "quitté le service"
+      ],
+      "invalid_citations": [],
+      "answer": "Cette semaine, le 2026-12-08, elle a refusé l'apixaban du matin et a indiqué avoir déjà pris ses médicaments. Une nouvelle proposition était prévue une heure plus tard. Aucun incident de sortie du service n'est enregistré depuis le 2026-11-12, où elle avait quitté le service et avait été retrouvée vingt minutes plus tard dans le service de rééducation en cherchant sa maison [E93].",
+      "calls": 2,
+      "prompt_tokens": 3944.0,
+      "completion_tokens": 308.0,
+      "cost_eur": 0.000668,
+      "energy_Wh": 0.07257,
+      "gwp_gCO2e": 0.004313,
+      "water_mL": 0.443336
+    },
+    {
+      "id": "c-p4-1",
+      "age_days": 0,
+      "archived": false,
+      "correct": true,
+      "searched_archive": false,
+      "archive_queries": [],
+      "invalid_citations": [],
+      "answer": "Le fichier indique qu’un médicament a été donné ce matin : [E156] 2026-12-08 08:00 | medication | done | nurse | no domain | Nurse B | Valproate 500 mg donné | valproate 500 mg.",
+      "calls": 1,
+      "prompt_tokens": 1801.0,
+      "completion_tokens": 142.0,
+      "cost_eur": 0.000306,
+      "energy_Wh": 0.032721,
+      "gwp_gCO2e": 0.001804,
+      "water_mL": 0.199897
+    },
+    {
+      "id": "c-p4-2",
+      "age_days": 6,
+      "archived": true,
+      "correct": true,
+      "searched_archive": true,
+      "archive_queries": [
+        "poids"
+      ],
+      "invalid_citations": [],
+      "answer": "La dernière pesée enregistrée dans le fichier montre un poids de 69,5 kg le 2 décembre 2026.",
+      "calls": 2,
+      "prompt_tokens": 3721.0,
+      "completion_tokens": 117.0,
+      "cost_eur": 0.00054,
+      "energy_Wh": 0.030792,
+      "gwp_gCO2e": 0.002447,
+      "water_mL": 0.18811
+    },
+    {
+      "id": "c-p4-3",
+      "age_days": 8,
+      "archived": true,
+      "correct": false,
+      "searched_archive": true,
+      "archive_queries": [
+        "psychologue",
+        "entretien",
+        "psychologie"
+      ],
+      "invalid_citations": [],
+      "answer": "Il n’est pas enregistré que la patiente ait parlé de quelqu’un pendant un entretien avec la psychologue.",
+      "calls": 4,
+      "prompt_tokens": 7342.0,
+      "completion_tokens": 80.0,
+      "cost_eur": 0.000988,
+      "energy_Wh": 0.022631,
+      "gwp_gCO2e": 0.002069,
+      "water_mL": 0.138254
+    },
+    {
+      "id": "c-p4-4",
+      "age_days": 13,
+      "archived": true,
+      "correct": true,
+      "searched_archive": true,
+      "archive_queries": [
+        "nuit agitée"
+      ],
+      "invalid_citations": [],
+      "answer": "Le 25 novembre 2026, il est noté qu'elle s'est réveillée trois fois pendant une nuit agitée. Aucune autre nuit agitée n'est enregistrée dans l'archive.",
+      "calls": 2,
+      "prompt_tokens": 3820.0,
+      "completion_tokens": 127.0,
+      "cost_eur": 0.000558,
+      "energy_Wh": 0.031084,
+      "gwp_gCO2e": 0.002069,
+      "water_mL": 0.189894
+    },
+    {
+      "id": "c-p4-5",
+      "age_days": 17,
+      "archived": true,
+      "correct": true,
+      "searched_archive": true,
+      "archive_queries": [
+        "poids"
+      ],
+      "invalid_citations": [],
+      "answer": "La première pesée enregistrée du séjour indique un poids de 71 kg le 2026-11-21.",
+      "calls": 2,
+      "prompt_tokens": 3725.0,
+      "completion_tokens": 68.0,
+      "cost_eur": 0.000516,
+      "energy_Wh": 0.017801,
+      "gwp_gCO2e": 0.001398,
+      "water_mL": 0.108751
+    },
+    {
+      "id": "c-p4-6",
+      "age_days": 25,
+      "archived": true,
+      "correct": true,
+      "searched_archive": true,
+      "archive_queries": [
+        "mère visite"
+      ],
+      "invalid_citations": [],
+      "answer": "D'après les archives, la mère vient généralement le dimanche après-midi. Par exemple, il est noté que « La mère viendra le dimanche après-midi » le 13 novembre 2026.",
+      "calls": 2,
+      "prompt_tokens": 3867.0,
+      "completion_tokens": 129.0,
+      "cost_eur": 0.000565,
+      "energy_Wh": 0.031602,
+      "gwp_gCO2e": 0.002109,
+      "water_mL": 0.193057
+    },
+    {
+      "id": "c-p4-7",
+      "age_days": 22,
+      "archived": false,
+      "correct": true,
+      "searched_archive": true,
+      "archive_queries": [
+        "chute"
+      ],
+      "invalid_citations": [],
+      "answer": "Oui, elle est déjà tombée dans le service. Cela s'est produit le 16 novembre 2026 dans le couloir en allant aux toilettes, sans blessure visible.",
+      "calls": 2,
+      "prompt_tokens": 3710.0,
+      "completion_tokens": 227.0,
+      "cost_eur": 0.000596,
+      "energy_Wh": 0.052892,
+      "gwp_gCO2e": 0.00303,
+      "water_mL": 0.32312
+    }
+  ]
+}
