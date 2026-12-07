@@ -11,6 +11,10 @@ import unicodedata
 
 EVAL_PATH = Path(__file__).parent.parent / "data" / "eval" / "extraction.json"
 RUNS_DIR = Path(__file__).parent.parent / "data" / "eval" / "runs"
+CONFIGS = {
+    "baseline": {"use_gate": False},
+    "gate": {"use_gate": True},
+}
 
 def plain(text: str) -> str:
     "Lowercase, no accents, single spaces: ' Diazépam ' -> 'diazepam'."
@@ -204,10 +208,11 @@ def log_rows() -> list[dict]:
 def predict(items: list[dict], label: str, split: str) -> Path:
     "Calls the system once per dictation and saves its output, tokens and footprint. No scoring here."
     results = []
+    options = CONFIGS[label]
     for item in items:
         before = len(log_rows())
         start = time.perf_counter()
-        events = extract(item["dictation"])
+        events = extract(item["dictation"], **options)
         seconds = time.perf_counter() - start
         calls = log_rows()[before:]
         results.append({

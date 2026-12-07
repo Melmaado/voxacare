@@ -8,6 +8,8 @@ from storage import get_connection, load_patient, medicine_id, staff_id
 import tracker
 from config import PRICES
 from datetime import date
+import re
+import unicodedata
 
 load_dotenv()
 
@@ -48,8 +50,29 @@ def run(chain, inputs, prompt_version="extract-v1"):
     config = {"callbacks": [tracker.TokenTracker(PRICES, prompt_version)]}
     return chain.invoke(inputs, config=config)
 
-def extract(dictation: str) -> list[ExtractedEvent]:
-    "LLM step: turn a dictation into events. Nothing is saved."
+FILLERS = {"euh", "ok", "okay", "alors", "bon", "voila", "bah", "ben", "hum", "donc"}
+NOTHING_TO_REPORT = {"rien a signaler", "ras", "r a s"}
+
+def words(text: str) -> list[str]:
+    "Lowercase words without accents or punctuation: 'Ok, rien à signaler.' -> ['ok', 'rien', 'a', 'signaler']."
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
+    return re.findall(r"[a-z0-9]+", text)
+
+def gate(dictation: str) -> str | None:
+    "Code step before any model call: returns why the dictation is stopped, or None if it goes on."
+    content = [w for w in words(dictation) if w not in FILLERS]
+    if not content:
+        return "empty"
+    if " ".join(content) in NOTHING_TO_REPORT:
+        return "nothing to report"
+    if len(content) < 3:
+        return "too short"
+    return None
+
+def extract(dictation: str, use_gate: bool = True) -> list[ExtractedEvent]:
+    "Gate in code, then the LLM step: turn a dictation into events. Nothing is saved."
+    if use_gate and gate(dictation):
+        return []
     return run(extract_chain, {"dictation": dictation}, prompt_version="extract-v2").events
 
 def save_entries(patient_id: str, dictation: str, events: list[ExtractedEvent], author: str,
