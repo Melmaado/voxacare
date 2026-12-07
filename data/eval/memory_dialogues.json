@@ -1,0 +1,47 @@
+[
+  {
+    "id": "mem-01",
+    "patient_id": "P4",
+    "turns": [
+      {"question": "Le médecin veut remplacer la rispéridone par quoi ?", "probe": false},
+      {"question": "À quelle dose ?", "probe": true, "refers_to": 1,
+       "must_contain": [["5 mg", "5mg"]],
+       "why": "Consigne du Dr. X : aripiprazole 5 mg (les autres doses du dossier sont 500 mg et 1 mg)."},
+      {"question": "Elle a des allergies connues ?", "probe": false},
+      {"question": "Elle a déjà été hospitalisée en psychiatrie ?", "probe": false},
+      {"question": "Et celui-là, celui de ma première question, on le donne à quel moment de la journée ?", "probe": true, "refers_to": 1,
+       "must_contain": [["matin", "morning"]],
+       "why": "Aripiprazole le matin (valproate deux fois par jour, rispéridone le soir)."}
+    ]
+  },
+  {
+    "id": "mem-02",
+    "patient_id": "P4",
+    "turns": [
+      {"question": "Qu'est-ce qu'elle prend le soir ?", "probe": false},
+      {"question": "Combien de milligrammes ?", "probe": true, "refers_to": 1,
+       "must_contain": [["1 mg", "1mg"]],
+       "why": "Rispéridone 1 mg le soir (les autres doses du dossier sont 500 mg et 5 mg)."},
+      {"question": "Elle est allergique à quoi ?", "probe": false},
+      {"question": "Et pour son épilepsie, elle a un traitement ?", "probe": false},
+      {"question": "Revenons à celui dont je t'ai parlé en premier : le médecin a prévu de le remplacer par quoi ?", "probe": true, "refers_to": 1,
+       "must_contain": [["aripiprazole", "abilify"]],
+       "why": "Consigne du Dr. X : la rispéridone (prise du soir) doit être remplacée par l'aripiprazole."}
+    ]
+  },
+  {
+    "id": "mem-03",
+    "patient_id": "P4",
+    "turns": [
+      {"question": "Elle a quoi comme antiépileptique dans ses prescriptions ?", "probe": false},
+      {"question": "C'est combien de fois par jour ?", "probe": true, "refers_to": 1,
+       "must_contain": [["deux fois par jour", "2 fois par jour", "twice a day", "twice daily", "2 fois", "deux fois", "BID"]],
+       "why": "Valproate deux fois par jour (rispéridone le soir, aripiprazole le matin)."},
+      {"question": "Le médecin a laissé une consigne de surveillance pendant les repas ?", "probe": false},
+      {"question": "Elle a quoi comme diagnostics ?", "probe": false},
+      {"question": "Et celui de ma toute première question, c'est quel dosage ?", "probe": true, "refers_to": 1,
+       "must_contain": [["500 mg", "500mg"]],
+       "why": "Valproate 500 mg (les autres doses du dossier sont 1 mg et 5 mg)."}
+    ]
+  }
+]

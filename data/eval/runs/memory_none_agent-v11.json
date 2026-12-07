@@ -1,0 +1,245 @@
+{
+  "strategy": "none",
+  "summary": {
+    "probes_recalled": "2/6",
+    "calls": 35,
+    "input_tokens": 39736,
+    "output_tokens": 1196,
+    "cost_eur": 0.00575,
+    "gCO2e": 0.02649,
+    "mean_input_tokens_by_turn": {
+      "1": 2600,
+      "2": 3038,
+      "3": 2124,
+      "4": 2125,
+      "5": 3358
+    }
+  },
+  "dialogues": [
+    {
+      "id": "mem-01",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "Le médecin veut remplacer la rispéridone par quoi ?",
+          "probe": false,
+          "recalled": null,
+          "answer": "Le médecin a prescrit de remplacer la rispéridone [T3] par l'aripiprazole 5 mg en prise matinale [I1]. Les substances actives sont respectivement la rispéridone (substance: rispéridone) et l'aripiprazole (substance: aripiprazole).",
+          "calls": 3,
+          "prompt_tokens": 3545.0,
+          "completion_tokens": 138.0,
+          "cost_eur": 0.000529,
+          "energy_Wh": 0.036163,
+          "gwp_gCO2e": 0.002847,
+          "water_mL": 0.220921
+        },
+        {
+          "turn": 2,
+          "question": "À quelle dose ?",
+          "probe": true,
+          "recalled": false,
+          "answer": "Pour l'aripiprazole, la dose prescrite n'est pas enregistrée dans le fichier du patient. Pour le Temesta (lorazépam), une dose de 1 mg a été administrée [E4].",
+          "calls": 3,
+          "prompt_tokens": 3524.0,
+          "completion_tokens": 126.0,
+          "cost_eur": 0.00052,
+          "energy_Wh": 0.03201,
+          "gwp_gCO2e": 0.002347,
+          "water_mL": 0.19555
+        },
+        {
+          "turn": 3,
+          "question": "Elle a des allergies connues ?",
+          "probe": false,
+          "recalled": null,
+          "answer": "Le dossier indique une allergie connue : pénicilline [P4].",
+          "calls": 2,
+          "prompt_tokens": 2120.0,
+          "completion_tokens": 47.0,
+          "cost_eur": 0.000298,
+          "energy_Wh": 0.013654,
+          "gwp_gCO2e": 0.001305,
+          "water_mL": 0.083414
+        },
+        {
+          "turn": 4,
+          "question": "Elle a déjà été hospitalisée en psychiatrie ?",
+          "probe": false,
+          "recalled": null,
+          "answer": "Le dossier indique : « Several previous psychiatric hospitalisations » [P4].",
+          "calls": 2,
+          "prompt_tokens": 2126.0,
+          "completion_tokens": 46.0,
+          "cost_eur": 0.000298,
+          "energy_Wh": 0.013109,
+          "gwp_gCO2e": 0.001213,
+          "water_mL": 0.080081
+        },
+        {
+          "turn": 5,
+          "question": "Et celui-là, celui de ma première question, on le donne à quel moment de la journée ?",
+          "probe": true,
+          "recalled": false,
+          "answer": "Le fichier indique que la risperidone 1 mg est prescrite **le soir** [T3]. \n\nLes protocoles consultés ne précisent pas de moment de la journée pour l'administration des médicaments en général.",
+          "calls": 3,
+          "prompt_tokens": 4440.0,
+          "completion_tokens": 109.0,
+          "cost_eur": 0.000629,
+          "energy_Wh": 0.028206,
+          "gwp_gCO2e": 0.002159,
+          "water_mL": 0.172316
+        }
+      ]
+    },
+    {
+      "id": "mem-02",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "Qu'est-ce qu'elle prend le soir ?",
+          "probe": false,
+          "recalled": null,
+          "answer": "Le soir, il est prescrit [T3] risperidone 1 mg oral. \nDans les entrées, il est enregistré qu'à 18h, 1 mg de Temesta a été administré [E4].",
+          "calls": 2,
+          "prompt_tokens": 2124.0,
+          "completion_tokens": 86.0,
+          "cost_eur": 0.000318,
+          "energy_Wh": 0.022394,
+          "gwp_gCO2e": 0.001739,
+          "water_mL": 0.13681
+        },
+        {
+          "turn": 2,
+          "question": "Combien de milligrammes ?",
+          "probe": true,
+          "recalled": false,
+          "answer": "Le fichier indique que l'aripiprazole prescrit est à 5 mg, à prendre le matin [I1].",
+          "calls": 3,
+          "prompt_tokens": 3467.0,
+          "completion_tokens": 86.0,
+          "cost_eur": 0.000492,
+          "energy_Wh": 0.024475,
+          "gwp_gCO2e": 0.002261,
+          "water_mL": 0.14952
+        },
+        {
+          "turn": 3,
+          "question": "Elle est allergique à quoi ?",
+          "probe": false,
+          "recalled": null,
+          "answer": "Le dossier indique une allergie à la pénicilline [P4].",
+          "calls": 2,
+          "prompt_tokens": 2120.0,
+          "completion_tokens": 47.0,
+          "cost_eur": 0.000298,
+          "energy_Wh": 0.013562,
+          "gwp_gCO2e": 0.001282,
+          "water_mL": 0.082853
+        },
+        {
+          "turn": 4,
+          "question": "Et pour son épilepsie, elle a un traitement ?",
+          "probe": false,
+          "recalled": null,
+          "answer": "Le fichier indique que le traitement prescrit pour son épilepsie est le valproate 500 mg par voie orale deux fois par jour [T2].",
+          "calls": 2,
+          "prompt_tokens": 2132.0,
+          "completion_tokens": 69.0,
+          "cost_eur": 0.000311,
+          "energy_Wh": 0.018314,
+          "gwp_gCO2e": 0.001482,
+          "water_mL": 0.111883
+        },
+        {
+          "turn": 5,
+          "question": "Revenons à celui dont je t'ai parlé en premier : le médecin a prévu de le remplacer par quoi ?",
+          "probe": true,
+          "recalled": true,
+          "answer": "Le médecin a prévu de remplacer la risperidone par l'aripiprazole 5 mg le matin. [I1]",
+          "calls": 2,
+          "prompt_tokens": 2152.0,
+          "completion_tokens": 59.0,
+          "cost_eur": 0.000308,
+          "energy_Wh": 0.016884,
+          "gwp_gCO2e": 0.001574,
+          "water_mL": 0.103149
+        }
+      ]
+    },
+    {
+      "id": "mem-03",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "Elle a quoi comme antiépileptique dans ses prescriptions ?",
+          "probe": false,
+          "recalled": null,
+          "answer": "Dans ses prescriptions, elle a du valproate 500 mg par voie orale deux fois par jour [T2].",
+          "calls": 2,
+          "prompt_tokens": 2132.0,
+          "completion_tokens": 60.0,
+          "cost_eur": 0.000306,
+          "energy_Wh": 0.016009,
+          "gwp_gCO2e": 0.00131,
+          "water_mL": 0.097803
+        },
+        {
+          "turn": 2,
+          "question": "C'est combien de fois par jour ?",
+          "probe": true,
+          "recalled": true,
+          "answer": "Dans le dossier, valproate est prescrit [T2] 500 mg par voie orale deux fois par jour. Risperidone était prescrite [T3] 1 mg par voie orale une fois par jour, le soir. La prescription de valproate est donc de 2 fois par jour.",
+          "calls": 2,
+          "prompt_tokens": 2122.0,
+          "completion_tokens": 105.0,
+          "cost_eur": 0.000328,
+          "energy_Wh": 0.026117,
+          "gwp_gCO2e": 0.001816,
+          "water_mL": 0.15955
+        },
+        {
+          "turn": 3,
+          "question": "Le médecin a laissé une consigne de surveillance pendant les repas ?",
+          "probe": false,
+          "recalled": null,
+          "answer": "Le médecin a laissé une consigne de surveillance spécifique pendant les repas : [I2] Watch for choking risk during meals. (Dr. X, 2026-11-03).",
+          "calls": 2,
+          "prompt_tokens": 2132.0,
+          "completion_tokens": 76.0,
+          "cost_eur": 0.000314,
+          "energy_Wh": 0.019887,
+          "gwp_gCO2e": 0.001561,
+          "water_mL": 0.121489
+        },
+        {
+          "turn": 4,
+          "question": "Elle a quoi comme diagnostics ?",
+          "probe": false,
+          "recalled": null,
+          "answer": "Le dossier indique les diagnostics suivants : [Moderate intellectual disability] et [Epilepsy].",
+          "calls": 2,
+          "prompt_tokens": 2118.0,
+          "completion_tokens": 59.0,
+          "cost_eur": 0.000304,
+          "energy_Wh": 0.016249,
+          "gwp_gCO2e": 0.001415,
+          "water_mL": 0.099268
+        },
+        {
+          "turn": 5,
+          "question": "Et celui de ma toute première question, c'est quel dosage ?",
+          "probe": true,
+          "recalled": false,
+          "answer": "Le dossier indique une prescription d'aripiprazole 5 mg le matin [I1]. Le dosage n'est pas enregistré dans les entrées ou autres instructions.",
+          "calls": 3,
+          "prompt_tokens": 3482.0,
+          "completion_tokens": 83.0,
+          "cost_eur": 0.000492,
+          "energy_Wh": 0.023623,
+          "gwp_gCO2e": 0.002182,
+          "water_mL": 0.144318
+        }
+      ]
+    }
+  ]
+}

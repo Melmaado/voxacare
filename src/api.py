@@ -1,7 +1,7 @@
 from typing import Optional
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-from agent import answer
+from agent import answer, qa_history
 from extraction import ExtractedEvent, extract, save_entries, check_events
 from schemas import Entry, PatientFile, Profession
 from storage import list_patient_ids, load_patient, load_dictation
@@ -28,8 +28,15 @@ class EntriesIn(BaseModel):
     profession: Profession
     dictation_date: Optional[str] = None
 
+class Exchange(BaseModel):
+    question: str
+    answer: str
+
+MAX_EXCHANGES = 10
+
 class QuestionIn(BaseModel):
     question: str
+    history: list[Exchange] = []
 
 def get_patient_or_404(patient_id) ->  PatientFile:
     try:
@@ -103,7 +110,10 @@ def add_entries(patient_id: str, body: EntriesIn) -> list[Entry]:
 @app.post("/patients/{patient_id}/ask")
 async def ask_question(patient_id: str, body: QuestionIn) -> dict:
     get_patient_or_404(patient_id)
-    return await call_llm_async(answer, patient_id, body.question)
+    history = qa_history([e.model_dump() for e in body.history[-MAX_EXCHANGES:]])
+    result = await call_llm_async(answer, patient_id, body.question, history)
+    result.pop("messages", None)
+    return result
 
 ROOT = Path(__file__).parent.parent
 app.mount("/assets", StaticFiles(directory=ROOT / "assets"), name="assets")

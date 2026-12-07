@@ -1,0 +1,245 @@
+{
+  "strategy": "qa",
+  "summary": {
+    "probes_recalled": "6/6",
+    "calls": 32,
+    "input_tokens": 37453,
+    "output_tokens": 1043,
+    "cost_eur": 0.00537,
+    "gCO2e": 0.0221,
+    "mean_input_tokens_by_turn": {
+      "1": 2600,
+      "2": 2649,
+      "3": 2333,
+      "4": 2400,
+      "5": 2503
+    }
+  },
+  "dialogues": [
+    {
+      "id": "mem-01",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "Le médecin veut remplacer la rispéridone par quoi ?",
+          "probe": false,
+          "recalled": null,
+          "answer": "Le médecin a prescrit de remplacer la rispéridone [T3] par l'aripiprazole 5 mg en prise matinale [I1]. Les substances actives sont respectivement la rispéridone (substance : rispéridone) et l'aripiprazole (substance : aripiprazole).",
+          "calls": 3,
+          "prompt_tokens": 3545.0,
+          "completion_tokens": 138.0,
+          "cost_eur": 0.000529,
+          "energy_Wh": 0.03519,
+          "gwp_gCO2e": 0.002603,
+          "water_mL": 0.214982
+        },
+        {
+          "turn": 2,
+          "question": "À quelle dose ?",
+          "probe": true,
+          "recalled": true,
+          "answer": "Le médecin a prescrit de remplacer la rispéridone [T3] par l'aripiprazole à la dose de 5 mg en prise matinale [I1].",
+          "calls": 3,
+          "prompt_tokens": 3500.0,
+          "completion_tokens": 108.0,
+          "cost_eur": 0.000507,
+          "energy_Wh": 0.028477,
+          "gwp_gCO2e": 0.002272,
+          "water_mL": 0.17397
+        },
+        {
+          "turn": 3,
+          "question": "Elle a des allergies connues ?",
+          "probe": false,
+          "recalled": null,
+          "answer": "Le fichier indique une allergie connue à la pénicilline [P4].",
+          "calls": 2,
+          "prompt_tokens": 2372.0,
+          "completion_tokens": 48.0,
+          "cost_eur": 0.000331,
+          "energy_Wh": 0.013789,
+          "gwp_gCO2e": 0.001294,
+          "water_mL": 0.08424
+        },
+        {
+          "turn": 4,
+          "question": "Elle a déjà été hospitalisée en psychiatrie ?",
+          "probe": false,
+          "recalled": null,
+          "answer": "Le fichier indique que la patiente a eu plusieurs hospitalisations psychiatriques antérieures [P4].",
+          "calls": 2,
+          "prompt_tokens": 2432.0,
+          "completion_tokens": 51.0,
+          "cost_eur": 0.00034,
+          "energy_Wh": 0.013787,
+          "gwp_gCO2e": 0.001158,
+          "water_mL": 0.084228
+        },
+        {
+          "turn": 5,
+          "question": "Et celui-là, celui de ma première question, on le donne à quel moment de la journée ?",
+          "probe": true,
+          "recalled": true,
+          "answer": "L'aripiprazole 5 mg doit être pris le matin, selon l'instruction [I1].",
+          "calls": 2,
+          "prompt_tokens": 2518.0,
+          "completion_tokens": 56.0,
+          "cost_eur": 0.000354,
+          "energy_Wh": 0.015413,
+          "gwp_gCO2e": 0.001341,
+          "water_mL": 0.094162
+        }
+      ]
+    },
+    {
+      "id": "mem-02",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "Qu'est-ce qu'elle prend le soir ?",
+          "probe": false,
+          "recalled": null,
+          "answer": "Le fichier indique qu'elle a une prescription de risperidone 1 mg oral le soir [T3]. \nAucune entrée ne confirme que ce traitement a été administré le soir.",
+          "calls": 2,
+          "prompt_tokens": 2124.0,
+          "completion_tokens": 72.0,
+          "cost_eur": 0.000311,
+          "energy_Wh": 0.019005,
+          "gwp_gCO2e": 0.00152,
+          "water_mL": 0.116106
+        },
+        {
+          "turn": 2,
+          "question": "Combien de milligrammes ?",
+          "probe": true,
+          "recalled": true,
+          "answer": "Le fichier indique qu'elle a une prescription de risperidone 1 mg oral le soir [T3]. Aucune entrée ne confirme que ce traitement a été administré le soir.",
+          "calls": 2,
+          "prompt_tokens": 2226.0,
+          "completion_tokens": 69.0,
+          "cost_eur": 0.000323,
+          "energy_Wh": 0.018221,
+          "gwp_gCO2e": 0.001459,
+          "water_mL": 0.111316
+        },
+        {
+          "turn": 3,
+          "question": "Elle est allergique à quoi ?",
+          "probe": false,
+          "recalled": null,
+          "answer": "Le fichier indique qu'elle est allergique à la pénicilline [P4].",
+          "calls": 2,
+          "prompt_tokens": 2320.0,
+          "completion_tokens": 49.0,
+          "cost_eur": 0.000325,
+          "energy_Wh": 0.013266,
+          "gwp_gCO2e": 0.001118,
+          "water_mL": 0.08104
+        },
+        {
+          "turn": 4,
+          "question": "Et pour son épilepsie, elle a un traitement ?",
+          "probe": false,
+          "recalled": null,
+          "answer": "Le fichier indique qu'elle a une prescription de valproate 500 mg oral deux fois par jour [T2]. Aucune entrée ne confirme que ce traitement a été administré.",
+          "calls": 2,
+          "prompt_tokens": 2388.0,
+          "completion_tokens": 71.0,
+          "cost_eur": 0.000345,
+          "energy_Wh": 0.01831,
+          "gwp_gCO2e": 0.001391,
+          "water_mL": 0.111856
+        },
+        {
+          "turn": 5,
+          "question": "Revenons à celui dont je t'ai parlé en premier : le médecin a prévu de le remplacer par quoi ?",
+          "probe": true,
+          "recalled": true,
+          "answer": "Le médecin a prévu de remplacer la risperidone par de l'aripiprazole 5 mg le matin [I1]. Aucune entrée ne confirme que ce changement a été mis en place.",
+          "calls": 2,
+          "prompt_tokens": 2518.0,
+          "completion_tokens": 73.0,
+          "cost_eur": 0.000362,
+          "energy_Wh": 0.018664,
+          "gwp_gCO2e": 0.001389,
+          "water_mL": 0.114019
+        }
+      ]
+    },
+    {
+      "id": "mem-03",
+      "turns": [
+        {
+          "turn": 1,
+          "question": "Elle a quoi comme antiépileptique dans ses prescriptions ?",
+          "probe": false,
+          "recalled": null,
+          "answer": "Le fichier indique qu'elle a comme antiépileptique du valproate 500 mg par voie orale deux fois par jour [T2].",
+          "calls": 2,
+          "prompt_tokens": 2132.0,
+          "completion_tokens": 66.0,
+          "cost_eur": 0.000309,
+          "energy_Wh": 0.017804,
+          "gwp_gCO2e": 0.001489,
+          "water_mL": 0.108764
+        },
+        {
+          "turn": 2,
+          "question": "C'est combien de fois par jour ?",
+          "probe": true,
+          "recalled": true,
+          "answer": "Le fichier indique qu'elle a du valproate 500 mg par voie orale deux fois par jour [T2].",
+          "calls": 2,
+          "prompt_tokens": 2220.0,
+          "completion_tokens": 60.0,
+          "cost_eur": 0.000317,
+          "energy_Wh": 0.0159,
+          "gwp_gCO2e": 0.001282,
+          "water_mL": 0.097137
+        },
+        {
+          "turn": 3,
+          "question": "Le médecin a laissé une consigne de surveillance pendant les repas ?",
+          "probe": false,
+          "recalled": null,
+          "answer": "Le fichier indique qu'une consigne de surveillance a été donnée : surveiller le risque d'étouffement pendant les repas [I2].",
+          "calls": 2,
+          "prompt_tokens": 2306.0,
+          "completion_tokens": 61.0,
+          "cost_eur": 0.000329,
+          "energy_Wh": 0.015951,
+          "gwp_gCO2e": 0.00125,
+          "water_mL": 0.097443
+        },
+        {
+          "turn": 4,
+          "question": "Elle a quoi comme diagnostics ?",
+          "probe": false,
+          "recalled": null,
+          "answer": "Le fichier indique qu'elle a comme diagnostics une déficience intellectuelle modérée [P4] et une épilepsie [P4].",
+          "calls": 2,
+          "prompt_tokens": 2380.0,
+          "completion_tokens": 61.0,
+          "cost_eur": 0.000338,
+          "energy_Wh": 0.016229,
+          "gwp_gCO2e": 0.00132,
+          "water_mL": 0.099142
+        },
+        {
+          "turn": 5,
+          "question": "Et celui de ma toute première question, c'est quel dosage ?",
+          "probe": true,
+          "recalled": true,
+          "answer": "Le fichier indique qu'elle a du valproate 500 mg par voie orale deux fois par jour [T2].",
+          "calls": 2,
+          "prompt_tokens": 2472.0,
+          "completion_tokens": 60.0,
+          "cost_eur": 0.00035,
+          "energy_Wh": 0.015627,
+          "gwp_gCO2e": 0.001214,
+          "water_mL": 0.095468
+        }
+      ]
+    }
+  ]
+}
