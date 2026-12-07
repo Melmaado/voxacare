@@ -30,6 +30,7 @@ def _value(x):
 def log_call(model, prompt_tokens, completion_tokens, latency, prices=None, prompt_version="v0", tag=""):
     impacts = llm_impacts(provider="mistralai", model_name=model,
                           output_token_count=completion_tokens, request_latency=latency)
+    estimated = impacts is not None and getattr(impacts, "energy", None) is not None
     price = (prices or {}).get(model)
     cost = (prompt_tokens * price[0] + completion_tokens * price[1]) / 1e6 if price else None
     row = {
@@ -37,9 +38,9 @@ def log_call(model, prompt_tokens, completion_tokens, latency, prices=None, prom
         "model": model, "prompt_version": prompt_version, "tag": tag,
         "prompt_tokens": prompt_tokens, "completion_tokens": completion_tokens,
         "latency_s": round(latency, 3), "cost_eur": cost,
-        "energy_Wh": _value(impacts.energy.value) * 1000,
-        "gwp_gCO2e": _value(impacts.gwp.value) * 1000,
-        "water_mL": _value(impacts.wcf.value) * 1000,
+        "energy_Wh": _value(impacts.energy.value) * 1000 if estimated else None,
+        "gwp_gCO2e": _value(impacts.gwp.value) * 1000 if estimated else None,
+        "water_mL": _value(impacts.wcf.value) * 1000 if estimated else None,
     }
     _check_header()
     new_file = not LOG_FILE.exists()
@@ -68,7 +69,9 @@ class TokenTracker(BaseCallbackHandler):
         self._starts = {}
 
     def on_chat_model_start(self, serialized, messages, *, run_id, tags=None, **kwargs):
-        model = (kwargs.get("invocation_params") or {}).get("model", "unknown")
+        params = kwargs.get("invocation_params") or {}
+        model = params.get("model") or params.get("model_name") \
+            or (kwargs.get("metadata") or {}).get("ls_model_name", "unknown")
         steps = [t[5:] for t in (tags or []) if t.startswith("step:")]
         self._starts[run_id] = (time.perf_counter(), model, steps[-1] if steps else "")
 

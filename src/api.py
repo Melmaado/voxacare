@@ -9,9 +9,10 @@ from pathlib import Path
 from fastapi.staticfiles import StaticFiles
 import logging
 import httpx
-from pydantic import ValidationError
+from pydantic import ValidationError, Field
 from langchain_core.exceptions import OutputParserException
 from migrate import migrate
+from memory import MAX_EXCHANGES, MAX_SUMMARY_CHARS, compact, needs_compaction
 
 migrate()
 app = FastAPI(title="Voxacare API")
@@ -29,14 +30,13 @@ class EntriesIn(BaseModel):
     dictation_date: Optional[str] = None
 
 class Exchange(BaseModel):
-    question: str
-    answer: str
-
-MAX_EXCHANGES = 10
+    question: str = Field(max_length=1000)
+    answer: str = Field(max_length=2000)
 
 class QuestionIn(BaseModel):
-    question: str
-    history: list[Exchange] = []
+    question: str = Field(min_length=1, max_length=1000)
+    history: list[Exchange] = Field(default_factory=list, max_length=MAX_EXCHANGES)
+    summary: str | None = Field(None, max_length=MAX_SUMMARY_CHARS)
 
 def get_patient_or_404(patient_id) ->  PatientFile:
     try:
@@ -110,10 +110,14 @@ def add_entries(patient_id: str, body: EntriesIn) -> list[Entry]:
 @app.post("/patients/{patient_id}/ask")
 async def ask_question(patient_id: str, body: QuestionIn) -> dict:
     get_patient_or_404(patient_id)
-    history = qa_history([e.model_dump() for e in body.history[-MAX_EXCHANGES:]])
-    result = await call_llm_async(answer, patient_id, body.question, history)
+    exchanges = [e.model_dump() for e in body.history]
+    summary, folded = body.summary, 0
+    if needs_compaction(exchanges):
+        summary, folded = await call_llm_async(compact, summary, exchanges)
+        exchanges = exchanges[folded:]
+    result = await call_llm_async(answer, patient_id, body.question, qa_history(exchanges), summary)
     result.pop("messages", None)
-    return result
+    return {**result, "summary": summary, "compacted": folded}
 
 ROOT = Path(__file__).parent.parent
 app.mount("/assets", StaticFiles(directory=ROOT / "assets"), name="assets")

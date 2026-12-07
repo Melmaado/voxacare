@@ -80,3 +80,4 @@ websockets==17.4
 wrapt==2.5.2
 xxhash==4.1.0
 zstandard==0.25.0
+langchain-ollama==1.2.0
