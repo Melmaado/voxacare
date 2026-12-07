@@ -263,3 +263,9 @@ Test: 22 dictations, 65 expected entries. Baseline re-scored with the current sc
 - Route and time not filled when said (ext-35: "sous-cutanée", "14h"): the code can remove a route, not add one (known limit, now observed).
 - Cost: input tokens x1.8 (742 -> 1353, domain definitions and rules); gCO2e barely moves (0.00195 -> 0.00207) because EcoLogits ignores input tokens. To discuss in the footprint step.
 - No change made after this run.
+
+## Footprint measurement (07/12/2026)
+- src/footprint.py: summary() of logs/calls_log.csv per step and prompt version (calls, mean tokens, latency, cost, energy, gCO2e, water per call); log_size() / usage_since() to measure one whole request (the agent makes several calls per question).
+- Per call, mistral-small-latest: extract-v3.2 = 1414 input / 157 output tokens, 0.00026 EUR, 0.00202 gCO2e; agent-v11 = 1121 input / 51 output tokens per call (about 3 calls per question).
+- 6 calls logged with prompt_version "prompt_version" come from a bug (literal string passed instead of the variable, fixed the same day): excluded from the analysis.
+- gCO2e follows output tokens only (EcoLogits ignores input tokens): v3 has fewer output tokens than v3.2, so less gCO2e, with a similar input. Consequence for the memory step: a strategy that cuts input tokens (context resent at each agent turn) will barely move EcoLogits' gCO2e; it must be measured on input tokens and cost, and the limit stated.
