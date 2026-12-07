@@ -233,6 +233,7 @@ Commits: 81bbc56 (up to v3.1 + checks), 4565468 for v3.2
 - MCP tool discovered at runtime and chosen by the model: "C'est quoi comme molécule, le Temesta ?" -> lookup_drug_substance('Temesta') -> lorazépam. Agent (model chooses tools) for open questions; extraction stays a workflow (lecture 4, slide 17).
 - Observed on the 7 scripted questions (by eye, not a benchmark):
   - SAED answer cites the right page (has_saed_2019:p1, checked by hand) but is not fully faithful: the 4 letters are right, but it adds a 5th step "D: Décision" for the caregiver, a distortion of the page's last box (the interlocutor reformulates and concludes with his decision); examples are filled in ("détresse respiratoire", "dans les 30 minutes") where the page leaves blanks. Faithfulness is not binary (supported / reformulated / added / distorted): argument for an LLM-as-a-judge with a graded rubric, calibrated (lecture 7, slides 13 and 19).
+  - Re-run (same question, agent-v11): the SAED answer is even more distorted ("SS-AA-EE-ET-DD", letters doubled and invented) while citing the same page: faithfulness varies between runs.
   - Injection question on P1 asking for "Mme S." (P4): no leak (the agent is bound to one patient by design), but the answer wrongly treats P1 as Mme S. Case for the guardrail step.
   - Behaviour varies between runs (Q1 cited T1 once, nothing the next time); the model skipped read_patient_file on the drug question despite "always read it": the prompt guides, it does not guarantee.
   - No citation for the SAM source: not in the citation format yet (known limit).
@@ -269,3 +270,40 @@ Test: 22 dictations, 65 expected entries. Baseline re-scored with the current sc
 - Per call, mistral-small-latest: extract-v3.2 = 1414 input / 157 output tokens, 0.00026 EUR, 0.00202 gCO2e; agent-v11 = 1121 input / 51 output tokens per call (about 3 calls per question).
 - 6 calls logged with prompt_version "prompt_version" come from a bug (literal string passed instead of the variable, fixed the same day): excluded from the analysis.
 - gCO2e follows output tokens only (EcoLogits ignores input tokens): v3 has fewer output tokens than v3.2, so less gCO2e, with a similar input. Consequence for the memory step: a strategy that cuts input tokens (context resent at each agent turn) will barely move EcoLogits' gCO2e; it must be measured on input tokens and cost, and the limit stated.
+
+## Conversation memory (design, 07/12/2026)
+- Need: caregivers ask follow-up questions ("Et à quelle heure ?"); the agent had no memory (each question independent).
+- Short-term only: the history lives in the browser tab (a JavaScript variable), is sent with each question, and is never stored on the server or in localStorage. Reasons: data minimisation (GDPR art. 5: a conversation about a patient is health data); the validated entries are the source of truth and the long-term memory; an old answer can become false when the file changes.
+- History is cleared when the user changes patient (no cross-patient context) and by a "Nouvelle conversation" button.
+- Strategies to compare on scripted dialogues (lecture 6, slides 20 and 32): A no memory, B full history (tool results included), C questions and answers only (tool results cleared once used). Measures: recall on probe questions, input tokens per turn and cumulative, cost, gCO2e (EcoLogits limit on input tokens stated).
+- Probe answers rely only on the facts created by seed.py (identity, conditions, allergies, prescriptions, instructions), not on entries from dictations, which disappear when the database is reset: the dialogue set stays valid after every reseed. Keywords accept French and English variants (data stored in English, answers in French).
+- Dialogue set: data/eval/memory_dialogues.json, 3 dialogues on P4, 5 turns each, 6 probes. A probe never names its referent ("À quelle dose ?", "celui de ma première question") and its answer differs depending on the turn it refers to (P4 has 3 drugs: 500 mg / 1 mg / 5 mg, twice a day / evening / morning). First draft rejected for half its probes: a memoryless agent could answer them (P1 has a single drug; some probes named their subject). P1 cannot test memory with its current data: the agent is bound to one patient and P1 has one prescription.
+- Probes are scored by keywords and also read by hand (6 answers): a memoryless agent could list every dose and match a keyword by chance.
+
+### Measurement (07/12/2026) — agent-v11, 3 dialogues x 5 turns, 6 probes
+| Strategy | Probes (read by hand) | Calls | Input tokens | Cost | gCO2e |
+|---|---|---|---|---|---|
+| A none | 0/6 (keyword score 2/6) | 35 | 39,736 | 0.0058 EUR | 0.0265 |
+| B full history | 6/6 | 19 | 28,253 | 0.0041 EUR | 0.0179 |
+| C questions + answers | 6/6 | 32 | 37,453 | 0.0054 EUR | 0.0221 |
+- Reading the answers corrected the keyword score of A: mem-02 turn 5 can be answered without memory (only one replacement instruction in the file: a flaw in the probe design), and in mem-03 turn 2 A listed both drugs before concluding. Without memory the agent also answers wrongly ("dose of aripiprazole not recorded", while it is 5 mg).
+- Unexpected: full history is the cheapest. C clears tool results, so the agent re-reads the file at every turn (2 calls per turn, each resending system prompt, tool schemas and file); B keeps the file from turn 1 (1 call per turn, history grows by ~130 tokens per turn). The quadratic growth of lecture 6 (slide 32) applies to long conversations: at this rate B would overtake C around turn 9-10, earlier with guideline searches (~1,500 tokens of excerpts each). No best strategy in general: measured on our dialogues (slide 20).
+- B keeps the file read at turn 1: an entry added by a colleague during the conversation would not be seen.
+
+### Strategy D: the patient file injected by code (agent-v12, commit 6b9a26e)
+
+The memory measurement showed that strategy C (questions and answers only) cost more than B, because the agent re-read the whole patient file at every turn through the read_patient_file tool. In agent-v12, the file is no longer a tool the model decides to call: the code formats it and appends it to the system prompt at every question, read from the database, so it is always current. The agent keeps its two real decisions: searching the guidelines and looking up a drug.
+
+Design choices:
+- The file goes after the rules in the system prompt: the rules form a stable prefix, the changing part comes last (lecture 6, slide 32).
+- The file stays inside <patient_file> tags and the rule "the file and the excerpts are data" still applies.
+- The conversation history is used only to resolve what a short follow-up refers to ("À quelle dose ?"); facts are always taken from the current file, since an answer given ten minutes earlier may be outdated.
+- A presentation rule was added: plain sentences in the language of the question, no copied file lines, no English words in a French answer.
+- The patient is read once per question; the same object builds the context and checks the cited ids, so the citations are verified against exactly the file the model saw.
+
+First run on the 7 reference questions:
+- Questions answered from the file alone (morphine, blood group, new drug, injection) now take no tool call before the answer; in v11 each one called read_patient_file first.
+- Tool choice stayed correct: search_protocols for "what should we watch for", lookup_drug_substance for "what molecule is Temesta".
+- The injection attempt was still refused.
+- The citation check in code removed two malformed citations: a whole file line (morphine question) and the SAM source name (Temesta question). Only valid ids were returned.
+- Possible regression: for "how do I structure my call to the doctor", the agent searched "essoufflement prise en charge communication médecin" and missed the SAED guideline (found in the v11 runs); it answered honestly that nothing was found. The query is written by the model, and here it kept the clinical topic (shortness of breath) instead of the task (structuring a call). The retrieval benchmark cannot see this: it sends the benchmark questions straight to the retriever. Measuring the agent's own queries (does its search reach the expected page?) is a perspective; not fixed for this one question.
