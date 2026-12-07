@@ -2,7 +2,7 @@ from typing import Optional
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from agent import answer
-from extraction import ExtractedEvent, extract, save_entries
+from extraction import ExtractedEvent, extract, save_entries, check_events
 from schemas import Entry, PatientFile, Profession
 from storage import list_patient_ids, load_patient, load_dictation
 from pathlib import Path
@@ -92,7 +92,8 @@ def get_dictation(patient_id: str, dictation_id: str) -> dict:
 @app.post("/patients/{patient_id}/extract")
 def extract_dictation(patient_id: str, body: DictationIn) -> list[ExtractedEvent]:
     get_patient_or_404(patient_id)
-    return call_llm(extract, body.dictation)
+    events = call_llm(extract, body.dictation)
+    return check_events(events, body.dictation)
 
 @app.post("/patients/{patient_id}/entries")
 def add_entries(patient_id: str, body: EntriesIn) -> list[Entry]:

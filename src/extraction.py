@@ -240,7 +240,9 @@ def check_events(events: list[ExtractedEvent], dictation: str) -> list[Extracted
             event.drug = lookup_drug(event.drug) if said_name and said_name in drug_key(dictation) else None
     return events
 
-def extract(dictation: str, use_gate: bool = True, prompt_version: str = "extract-v3", retries: int = 1) -> list[ExtractedEvent]:
+CURRENT_PROMPT = "extract-v3.2"
+
+def extract(dictation: str, use_gate: bool = True, prompt_version: str = CURRENT_PROMPT, retries: int = 1) -> list[ExtractedEvent]:
     "Gate in code, then the LLM step; if the output does not match the schema, retry with the error. Nothing is saved."
     if use_gate and gate(dictation):
         return []
@@ -276,7 +278,8 @@ def save_entries(patient_id: str, dictation: str, events: list[ExtractedEvent], 
 
 def record_dictation(patient_id: str, dictation: str, author: str, profession: str) -> list[Entry]:
     "Both steps at once, without validation: only for scripts and tests."
-    return save_entries(patient_id, dictation, extract(dictation), author, profession)
+    events = check_events(extract(dictation), dictation)
+    return save_entries(patient_id, dictation, events, author, profession)
 
 if __name__ == "__main__":
     tests = [
