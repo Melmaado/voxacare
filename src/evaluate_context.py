@@ -16,7 +16,7 @@ def archived(item: dict, hot_days: int | None) -> bool:
 
 async def run(item: dict, hot_days: int | None) -> dict:
     start = log_size()
-    r = await answer(item["patient_id"], item["question"], hot_days=hot_days)
+    r = await answer(item["patient_id"], item["question"], hot_days=hot_days, file_budget=0)
     usage = usage_since(start)
     return {"id": item["id"], "age_days": item["age_days"], "archived": archived(item, hot_days),
             "correct": all(contains(r["answer"], k) for k in item["must_contain"]),

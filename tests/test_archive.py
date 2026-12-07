@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 from datetime import date
-from agent import normalize_citation, split_entries
+from agent import normalize_citation, split_entries, stems, window_for
 from schemas import Entry
 
 TODAY = date(2026, 12, 7)
@@ -26,7 +26,20 @@ def test_split():
     hot, archived = split_entries(entries, None, TODAY)
     assert len(hot) == 4 and archived == []
 
+def test_stems():
+    assert stems("habillage") == ["habil"]
+    assert "habil" in stems("S'habille seule si les vêtements sont posés dans l'ordre")
+    assert stems("psychologue")[0] == stems("psychologist")[0] == "psych"
+
+def test_window_for():
+    small = [entry(f"E{i}", "2026-12-01") for i in range(3)]
+    assert window_for(small, 14, 4000) is None      # fits the budget: everything shown
+    assert window_for(small, 14, 0) == 14           # forced split (ablation)
+    assert window_for(small, None, 0) is None       # "all" stays "all"
+
 if __name__ == "__main__":
     test_split()
     test_citation_id()
+    test_stems()
+    test_window_for()
     print("archive tests: all checks passed")

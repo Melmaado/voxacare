@@ -19,7 +19,7 @@ from langchain_mcp_adapters.client import MultiServerMCPClient
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage
 from datetime import date, timedelta
 from rank_bm25 import BM25Okapi
-
+from memory import estimate_tokens
 
 def qa_history(exchanges: list[dict]) -> list[BaseMessage]:
     "Strategy C: the questions and answers of previous turns only; tool results (file, excerpts) are not kept."
@@ -44,6 +44,7 @@ class Answer(BaseModel):
 
 HOT_DAYS = 14
 ARCHIVE_K = 8
+FILE_BUDGET = 4000 # estimated tokens of entries above which older entries are archived
 
 def split_entries(entries: list[Entry], hot_days: int | None, today: date) -> tuple[list[Entry], list[Entry]]:
     "Shown in the file: entries of the last hot_days days and every incident. The rest is archived. None = show all."
@@ -60,6 +61,15 @@ def format_entry(e: Entry) -> str:
     details = f" | {e.drug} {e.dose or ''} {e.route or ''}" if e.drug else ""
     return (f"- [{e.id}] {e.date} {e.time or 'time not said'} | {e.type} | {e.status} | {e.profession} | "
             f"{e.domain or 'no domain'} | {e.author} | {e.content}{details} (dictation {e.source_dictation})")
+
+def window_for(entries: list[Entry], hot_days: int | None, file_budget: int) -> int | None:
+    "No archive while the entries fit the budget: for a small file, showing everything is cheaper."
+    tokens = sum(estimate_tokens(format_entry(e)) for e in entries)
+    return hot_days if tokens > file_budget else None
+
+def stems(text: str) -> list[str]:
+    "Archive search words: French stopwords removed, cut to 5 letters ('habillage', 's'habille' -> 'habil')"
+    return [t[:5] for t in tokenize(text, FRENCH_STOPWORDS)]
 
 def format_patient_file(p: PatientFile, archived: list[Entry] | None = None, today: date | None = None) -> str:
     lines = [f"<patient_file id='{p.patient_id}' today='{(today or date.today()).isoformat()}'>",
@@ -99,7 +109,7 @@ def format_excerpts(docs) -> str:
         f"<excerpt ref='{guideline_ref(d)}' source='{d.metadata['title']} ({d.metadata['year']})'>\n"
         f"{d.page_content}\n</excerpt>" for d in docs)
 
-PROMPT_VERSION = "agent-v14"
+PROMPT_VERSION = "agent-v15"
 
 SYSTEM_PROMPT = (
     "You help the care team of the current patient. The patient file is given below, in <patient_file>: "
@@ -142,13 +152,14 @@ async def get_mcp_tools() -> list:
         _mcp_tools = await mcp_client.get_tools()
     return _mcp_tools
 
-def make_agent(patient: PatientFile, extra_tools: list, hot_days: int | None = HOT_DAYS, summary: str | None = None):
+def make_agent(patient: PatientFile, extra_tools: list, hot_days: int | None = HOT_DAYS,
+               summary: str | None = None, file_budget: int = FILE_BUDGET):
     retrieved: dict[str, dict] = {}
     archive_queries: list[str] = []
     today = date.today()
-    hot, archived = split_entries(patient.entries, hot_days, today)
+    hot, archived = split_entries(patient.entries, window_for(patient.entries, hot_days, file_budget), today)
     patient_file = format_patient_file(patient.model_copy(update={"entries": hot}), archived, today)
-    archive_index = BM25Okapi([tokenize(f"{e.content} {e.drug or ''}", FRENCH_STOPWORDS) for e in archived]) \
+    archive_index = BM25Okapi([stems(f"{e.content} {e.drug or ''} {e.profession} {e.author}") for e in archived]) \
         if archived else None
 
     @tool
@@ -156,7 +167,7 @@ def make_agent(patient: PatientFile, extra_tools: list, hot_days: int | None = H
         """Search the archived entries of the current patient: older entries that are not shown in the file.
         Use words that would appear in an entry (e.g. 'poids', 'visite mère', 'atelier'). Returns at most 8 entries."""
         archive_queries.append(query)
-        scores = archive_index.get_scores(tokenize(query, FRENCH_STOPWORDS))
+        scores = archive_index.get_scores(stems(query))
         best = sorted((i for i, s in enumerate(scores) if s > 0), key=lambda i: -scores[i])[:ARCHIVE_K]
         if not best:
             return "No archived entry matches this search."
@@ -198,9 +209,10 @@ def looks_like_ref(c: str) -> bool:
     return re.fullmatch(REF_SHAPE, c) is not None
 
 async def answer(patient_id: str, question: str, history: list[BaseMessage] | None = None,
-                 summary: str | None = None, verbose: bool = False, hot_days: int | None = HOT_DAYS) -> dict:
+                 summary: str | None = None, verbose: bool = False, hot_days: int | None = HOT_DAYS,
+                 file_budget: int = FILE_BUDGET) -> dict:
     patient = load_patient(patient_id)
-    agent, retrieved, archive_queries = make_agent(patient, await get_mcp_tools(), hot_days, summary)
+    agent, retrieved, archive_queries = make_agent(patient, await get_mcp_tools(), hot_days, summary, file_budget)
     messages = [*(history or []), HumanMessage(question)]
     result = await agent.ainvoke({"messages": messages},
                                   config={"callbacks": [tracker.TokenTracker(PRICES, PROMPT_VERSION)], "tags": ["step:agent"]})
