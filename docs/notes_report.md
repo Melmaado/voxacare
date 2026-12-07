@@ -307,3 +307,13 @@ First run on the 7 reference questions:
 - The injection attempt was still refused.
 - The citation check in code removed two malformed citations: a whole file line (morphine question) and the SAM source name (Temesta question). Only valid ids were returned.
 - Possible regression: for "how do I structure my call to the doctor", the agent searched "essoufflement prise en charge communication médecin" and missed the SAED guideline (found in the v11 runs); it answered honestly that nothing was found. The query is written by the model, and here it kept the clinical topic (shortness of breath) instead of the task (structuring a call). The retrieval benchmark cannot see this: it sends the benchmark questions straight to the retriever. Measuring the agent's own queries (does its search reach the expected page?) is a perspective; not fixed for this one question.
+
+Footprint (footprint.py, per call, mistral-small-latest):
+| | calls | input tokens / call | output tokens / call | calls / question | input tokens / question (approx.) |
+|---|---|---|---|---|---|
+| agent-v11 | 129 | 1,183 | 41 | ~3 | ~3,550 |
+| agent-v12 | 10 (7 questions) | 1,340 | 64 | ~1.4 | ~1,910 |
+- Each call is slightly larger (the file is sent every time), but half as many calls: about 46 % fewer input tokens per question.
+- Output is longer (plain sentences required by the presentation rule), so gCO2e per call rises (0.00081 -> 0.00118) while gCO2e per question falls (~0.0024 -> ~0.0017): EcoLogits only counts output tokens.
+- Indication only: the v11 average mixes the 7 questions and the memory dialogues (with history). The real comparison is the memory measurement re-run with strategy D on the same dialogues.
+- Retrieval benchmark re-run as a control: identical scores (v12 does not change the retriever).
