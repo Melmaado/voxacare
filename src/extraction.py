@@ -165,6 +165,34 @@ def gate(dictation: str) -> str | None:
         return "too short"
     return None
 
+ROUTE_CODES = {"po": "oral", "im": "IM", "iv": "IV", "sc": "SC"}
+ROUTE_WORDS = {
+    "oral": ("per os", "oral", "bouche"),
+    "IM": ("intramusc", "intra musc"),
+    "IV": ("intravein", "intra vein", "veineu"),
+    "SC": ("sous cut",),
+}
+
+def routes_said(dictation: str) -> set[str]:
+    "Routes said in the dictation: {'IV'} for '... en intraveineuse ...'."
+    tokens = words(dictation)
+    text = " ".join(tokens)
+    said = {ROUTE_CODES[t] for t in tokens if t in ROUTE_CODES}
+    said |= {route for route, keys in ROUTE_WORDS.items() if any(f" {k}" in f" {text}" for k in keys)}
+    return said
+
+def check_events(events: list[ExtractedEvent], dictation: str) -> list[ExtractedEvent]:
+    "Code step after the LLM: keep only what the dictation supports, apply the fixed rules of the guide."
+    said = routes_said(dictation)
+    for event in events:
+        if event.route and event.route not in said:
+            event.route = None
+        if event.type == "refusal":
+            event.status = "done"
+        if event.type == "instruction":
+            event.status = "planned"
+    return events
+
 def extract(dictation: str, use_gate: bool = True, prompt_version: str = "extract-v3") -> list[ExtractedEvent]:
     "Gate in code, then the LLM step: turn a dictation into events. Nothing is saved."
     if use_gate and gate(dictation):
