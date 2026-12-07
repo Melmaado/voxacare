@@ -5,7 +5,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 import tracker
-from extraction import extract
+from extraction import extract, check_events, ExtractedEvent
 import re
 import unicodedata
 
@@ -242,11 +242,25 @@ def predict(items: list[dict], label: str, split: str) -> Path:
     path.write_text(json.dumps(run, ensure_ascii=False, indent=2), encoding="utf-8")
     return path
 
+def apply_checks(label: str, split: str) -> Path:
+    "Applies the code checks to a saved run: same model outputs, so any change in the score comes from the code."
+    items = {item["id"]: item for item in load_items(split)}
+    run = json.loads((RUNS_DIR / f"{label}_{split}.json").read_text(encoding="utf-8"))
+    for r in run["items"]:
+        events = [ExtractedEvent(**e) for e in r["predicted"]]
+        r["predicted"] = [e.model_dump() for e in check_events(events, items[r["id"]]["dictation"])]
+    run["label"] = f"{label}+checks"
+    run["config"] = run["config"] | {"use_checks": True}
+    path = RUNS_DIR / f"{label}+checks_{split}.json"
+    path.write_text(json.dumps(run, ensure_ascii=False, indent=2), encoding="utf-8")
+    return path
 
 if __name__ == "__main__":
-    # Usage: python src/evaluate_extraction.py <predict|score> <label> <dev|test>
+    # Usage: python src/evaluate_extraction.py <predict|score|check> <label> <dev|test>
     command, label, split = sys.argv[1:4]
     if command == "predict":
         print("saved:", predict(load_items(split), label, split))
     elif command == "score":
         score_run(label, split)
+    elif command == "check":
+        print("saved:", apply_checks(label, split))
