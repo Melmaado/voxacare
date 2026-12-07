@@ -37,21 +37,35 @@ def get_patient_or_404(patient_id) ->  PatientFile:
     except KeyError:
         raise HTTPException(status_code=404, detail=f"Unknown patient: {patient_id}")
 
-def call_llm(fn, *args):
-    try:
-        return fn(*args)
-    except httpx.HTTPStatusError as err:
+LLM_ERRORS = (httpx.HTTPStatusError, httpx.RequestError, ValidationError, OutputParserException)
+
+def llm_http_error(err: Exception) -> HTTPException:
+    "Turns an error from an LLM call into an HTTP error the front can show."
+    if isinstance(err, httpx.HTTPStatusError):
         status = err.response.status_code
         logger.error("Mistral HTTP %s: %s", status, err.response.text[:300])
         if status == 429:
-            raise HTTPException(503, "Trop de demandes au service d'analyse. Réessayez dans un instant.")
-        raise HTTPException(502, "Le service d'analyse est indisponible. Réessayez plus tard.")
-    except httpx.RequestError as err:
-        logger.error("Mistral unreachable: %s", err)
-        raise HTTPException(504, "Le service d'analyse ne répond pas. Réessayez plus tard.")
-    except (ValidationError, OutputParserException) as err:
-        logger.error("Invalid LLM output: %s", err)
-        raise HTTPException(502, "La réponse du modèle était invalide. Réessayez.")
+            return HTTPException(503, "Trop de demandes au service d'analyse. Réessayez dans un instant.")
+        return HTTPException(502, "Le service d'analyse est indisponible. Réessayez plus tard.")
+    if isinstance(err, httpx.RequestError):
+        logger.error("Mistral unreachable %s", err)
+        return HTTPException(504, "Le service d'analyse ne répond pas. Réessayez plus tard.")
+    logger.error("Invalid LLM output: %s", err)
+    return HTTPException(502, "La réponse du modèle était invalide. Réessayez.")
+
+def call_llm(fn, *args):
+    "Synchronous LLM step (extraction)."
+    try:
+        return fn(*args)
+    except LLM_ERRORS as err:
+        raise llm_http_error(err) from err
+    
+async def call_llm_async(fn, *args):
+    "Asynchronous LLM step (agent): the errors happen while awaiting, so the await is inside the try."
+    try:
+        return await fn(*args)
+    except LLM_ERRORS as err:
+        raise llm_http_error(err) from err
 
 @app.get("/")
 def health() -> dict:
@@ -86,9 +100,9 @@ def add_entries(patient_id: str, body: EntriesIn) -> list[Entry]:
     return save_entries(patient_id, body.dictation, body.events, body.author, body.profession, body.dictation_date)
 
 @app.post("/patients/{patient_id}/ask")
-def ask_question(patient_id: str, body: QuestionIn) -> dict:
+async def ask_question(patient_id: str, body: QuestionIn) -> dict:
     get_patient_or_404(patient_id)
-    return call_llm(answer, patient_id, body.question)
+    return await call_llm_async(answer, patient_id, body.question)
 
 ROOT = Path(__file__).parent.parent
 app.mount("/assets", StaticFiles(directory=ROOT / "assets"), name="assets")
