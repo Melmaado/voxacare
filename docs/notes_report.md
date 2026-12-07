@@ -280,7 +280,9 @@ Test: 22 dictations, 65 expected entries. Baseline re-scored with the current sc
 - Dialogue set: data/eval/memory_dialogues.json, 3 dialogues on P4, 5 turns each, 6 probes. A probe never names its referent ("À quelle dose ?", "celui de ma première question") and its answer differs depending on the turn it refers to (P4 has 3 drugs: 500 mg / 1 mg / 5 mg, twice a day / evening / morning). First draft rejected for half its probes: a memoryless agent could answer them (P1 has a single drug; some probes named their subject). P1 cannot test memory with its current data: the agent is bound to one patient and P1 has one prescription.
 - Probes are scored by keywords and also read by hand (6 answers): a memoryless agent could list every dose and match a keyword by chance.
 
-### Measurement (07/12/2026) — agent-v11, 3 dialogues x 5 turns, 6 probes
+### Measurement (07/12/2026) — agent-v11, 3 dialogues x 5 turns, 6 probes — Commit: 99b9b5f
+Runs saved per prompt version (data/eval/runs/memory_{none,full,qa}_agent-v11.json), so a re-run with a later agent version does not overwrite them.
+
 | Strategy | Probes (read by hand) | Calls | Input tokens | Cost | gCO2e |
 |---|---|---|---|---|---|
 | A none | 0/6 (keyword score 2/6) | 35 | 39,736 | 0.0058 EUR | 0.0265 |
