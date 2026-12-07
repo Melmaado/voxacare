@@ -21,7 +21,8 @@
     "mean_prompt_tokens": 742,
     "mean_completion_tokens": 154,
     "mean_gCO2e": 0.00195,
-    "mean_seconds": 1.08
+    "mean_seconds": 1.08,
+    "failed_calls": 0
   },
   "items": [
     {
