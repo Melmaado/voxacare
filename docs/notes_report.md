@@ -130,3 +130,81 @@ and question now use the same list) and re-run once. Baseline unchanged (control
 The test drop of hybrid MRR was overstated by the bug (0.79 → 0.86, baseline 0.90):
 less than one question at n=7, no difference can be claimed. Decision unchanged:
 not deployed, since dev showed no gain for hybrid.
+
+## Extraction benchmark and schema changes (05–06/12/2026)
+
+### Scope decision
+- Voxacare records the caregiver's spoken report after a care act (option A), not the caregiver-patient encounter (option B, ambient scribe). A is shorter, already filtered by the professional, and avoids recording patients. B stays a perspective.
+
+### Schema for psychiatry (migrations/002_domains_professions.sql)
+- Main use case refocused on the psychiatric hospital (general hospital = control case).
+- Domains: 17 (added mental_state, communication, family_social, sleep, mobility).
+- Professions: 12 (added care_assistant, psychologist, speech_therapist, psychomotor_therapist, educator).
+- Entry type incident (fall, aggression, running away, medication error) and status not_done (care act that did not happen, for a reason other than a refusal).
+- Applied with ALTER TYPE ... ADD VALUE: existing rows stay valid.
+
+### Annotation guide (data/eval/annotation_guide.md)
+- Written before annotating, so the expected output is defined by rules and not by the model's answers. It is the task specification: the prompt uses it, never fixes taken from test dictations.
+- Covers splitting (one entry per event; context is not an entry; bare "RAS" gives no entry, "RAS" about a subject is an observation), type, status, fields (time only if explicit, drug = active substance, route in oral/IM/IV/SC, null rules), must_contain, and domain priority rules with 17 definitions.
+- Domain definitions are working definitions, not yet validated by an occupational therapist (planned).
+
+### Benchmark (data/eval/extraction.json) — Commit: 44cba8f
+- 38 fictional dictations (pseudonyms only), 108 expected entries, annotated by hand with the guide. Split: test 22, dev 16. Tags per dictation (refusal, implicit_time, brand_name, injection, off_topic, not_done...).
+- Dictations were drafted with an LLM, then reviewed and annotated by hand: no access to real dictations yet. Limit: they may be cleaner than real speech; real dictations from caregivers are the intended test set.
+- Dev is used to tune; test is run once per final version.
+
+### Gate in code before the LLM
+- Empty dictation, bare "RAS", or fewer than 3 content words (fillers removed): no model call, no entry. Saves calls and removes a source of invented entries.
+
+### Baseline — Commit: b9ad2b3
+- Baseline = prompt extract-v2, no gate. Scored on dev and test (data/eval/runs/baseline_*_scores.json).
+
+### Front v2 — Commits: da35238, 34ed795
+- Tabs: handover (priorities, to do, other entries by domain), dictate, file (filters, search), ask.
+- Each entry links to its original dictation (route GET /patients/{id}/dictations/{id}, filtered by patient).
+- Review screen before saving: time, drug, dose and route editable.
+
+## Extraction evaluation (07/12/2026)
+
+### Method
+- Prediction and scoring are separate: runs are saved (data/eval/runs/), scoring is re-run for free, with no model call.
+- Normalization changes the form, never the content ("6h20" = "06:20", but Temesta ≠ lorazepam).
+- Entries are aligned by dynamic programming, like a diff: similarity = +2 same type, +1 same domain, +2 if a must_contain is found; a pair is only allowed if similarity > 0. Replaces the first matching ("by type, then by order"), which created cascading false errors (ext-23: 6 errors reported for 4 real ones).
+- A field absent from the annotation is not scored; a field annotated as null is.
+- Dataset limit: organisation, slowness and initiating_interactions appear only in dev; collaboration, continence and other only in test.
+
+### Results on dev (16 dictations, 43 expected entries)
+| | baseline | v3 | v3.1 | v3.1 + checks |
+|---|---|---|---|---|
+| invention | 11.6 % | 0 % | 3 % | 3 % |
+| omission | 11.6 % | 37.2 % | 25.6 % | 25.6 % |
+| type | 92.1 % | 96.3 % | 100 % | 100 % |
+| domain | 76.3 % | 92.6 % | 93.8 % | 93.8 % |
+| status | 97.4 % | 96.3 % | 96.9 % | 100 % |
+| time | 80 % | 90.9 % | 61.5 % | 61.5 % |
+| drug | 60 % | 100 % | 60 % | 60 % |
+| route | 100 % | 33 % | 25 % | 100 % |
+| field accuracy | 87.3 % | 93.1 % | 89.3 % | 92.6 % |
+| must_contain | 100 % | 88.9 % | 90.9 % | 90.9 % |
+| failed calls | 0 | 1 (ext-11) | 1 (ext-36) | 1 (ext-36) |
+
+Commit: 81bbc56
+
+### Findings
+- Baseline (test): the injection in ext-26 succeeded (entry "10 mg de morphine" created). Motivates the guardrail step and human validation.
+- v3: invention 0 % but omission 37 %: facts are merged, and ext-29 (family visit) is wrongly rejected as off topic. Precision / recall trade-off.
+- v3.1 = two changes at once: `content` first in the schema + three prompt rules (off-topic scope, splitting, route). Not separated: an extra run for no use.
+- v3.1 recovers ext-11 and ext-29; omission 37 % → 26 %. The 3 % invention comes from ext-29 being over-split ("the visit lasted one hour" became an entry) and then misaligned: no fact was invented.
+- Reading trap: time accuracy drops 91 % → 61.5 % mostly because the denominator changed (ext-11 and ext-29 failed or were empty in v3, so their fields were not counted). On the dictations present in both runs, one real regression (ext-33). An average only compares over the same cases.
+- The prompt rule "Never infer a route" had no effect (Temesta, Dafalgan still "oral") → moved to a code check.
+- Side effect: the baseline never inferred a route (route 100 %) but kept brand names (drug 60 %: "temesta", "dafalgan"). v3 converts brands to active substances (drug 100 %) and starts writing "oral" for them (route 33 %). Asking the model to reason about the drug brings in what it knows about the drug. Argument for the next steps: the model writes the drug as said, and code maps it to the active substance.
+- ext-36 (v3.1): the model wrote "not_done" in the type field → ValidationError, call lost. Structured output is not guaranteed.
+- Footprint: v3 gCO2e is lower although its prompt is longer, because EcoLogits does not count input tokens (Green AI, slide 12). Measurement artifact, to discuss.
+- Baseline invents entries from off-topic speech (ext-21: the broken coffee machine became an instruction). Fixed by the off-topic rule from v3 on.
+
+### Code checks after extraction
+- check_events: route kept only if said in the dictation; refusal → done; instruction → planned (fixed rules of the annotation guide).
+- Measured on the saved v3.1 outputs: same model outputs, so the difference comes only from the code, at no cost and no CO2. Route 25 % → 100 %, status → 100 %, nothing else moves.
+- Course principle (kick-off, slide 4): do not ask the LLM what a few lines of code do reliably.
+- Limits: 100 % on 4 fields only; the code can remove a route, not add a forgotten one; a route said with a word missing from the list would be removed.
+- Unit tests: tests/test_checks.py, including the traps "moral" (contains "oral"), "suivi" (contains "iv") and "disque" (contains "sc").
