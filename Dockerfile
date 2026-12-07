@@ -8,6 +8,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY src/ src/
 COPY assets/ assets/
 COPY migrations/ migrations/
+COPY data/drugs/ data/drugs/
 
 EXPOSE 8000
 

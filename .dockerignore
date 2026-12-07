@@ -4,6 +4,7 @@ venv
 .git
 __pycache__
 logs
-data
+data/*
+!data/drugs
 docs
 .DS_Store
