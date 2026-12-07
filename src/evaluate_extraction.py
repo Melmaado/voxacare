@@ -12,8 +12,10 @@ import unicodedata
 EVAL_PATH = Path(__file__).parent.parent / "data" / "eval" / "extraction.json"
 RUNS_DIR = Path(__file__).parent.parent / "data" / "eval" / "runs"
 CONFIGS = {
-    "baseline": {"use_gate": False},
-    "gate": {"use_gate": True},
+    "baseline": {"use_gate": False, "prompt_version": "extract-v2"},
+    "gate": {"use_gate": True, "prompt_version": "extract-v2"},
+    "v3": {"use_gate": True, "prompt_version": "extract-v3"},
+    "v3.1": {"use_gate": True, "prompt_version": "extract-v3.1"}
 }
 
 def plain(text: str) -> str:
@@ -174,7 +176,8 @@ def summarize(scores: list[dict], run_items: list[dict]) -> dict:
         "mean_prompt_tokens": round(sum(r["prompt_tokens"] for r in run_items) / count),
         "mean_completion_tokens": round(sum(r["completion_tokens"] for r in run_items) / count),
         "mean_gCO2e": round(sum(r["gwp_gCO2e"] for r in run_items) / count, 5),
-        "mean_seconds": round(sum(r["seconds"] for r in run_items) / count, 2)
+        "mean_seconds": round(sum(r["seconds"] for r in run_items) / count, 2),
+        "failed_calls": sum(1 for r in run_items if r.get("error")),
     }
 
 def score_run(label: str, split: str) -> dict:
@@ -212,12 +215,17 @@ def predict(items: list[dict], label: str, split: str) -> Path:
     for item in items:
         before = len(log_rows())
         start = time.perf_counter()
-        events = extract(item["dictation"], **options)
+        try:
+            events = [e.model_dump() for e in extract(item["dictation"], **options)]
+            error = None
+        except Exception as exc:
+            events, error = [], f"{type(exc).__name__}: {exc}"[:300]
         seconds = time.perf_counter() - start
         calls = log_rows()[before:]
         results.append({
             "id": item["id"],
-            "predicted": [e.model_dump() for e in events],
+            "predicted": events,
+            "error": error,
             "seconds": round(seconds, 2),
             "llm_calls": len(calls),
             "models": sorted({c["model"] for c in calls}),
@@ -229,7 +237,8 @@ def predict(items: list[dict], label: str, split: str) -> Path:
         print(f"{item['id']}: {len(events)} entries, {seconds:.1f} s")
     RUNS_DIR.mkdir(exist_ok=True)
     path = RUNS_DIR / f"{label}_{split}.json"
-    run = {"label": label, "split": split, "date": datetime.now().isoformat(timespec="seconds"), "items":results}
+    run = {"label": label, "split": split, "config": options,
+           "date": datetime.now().isoformat(timespec="seconds"), "items":results}
     path.write_text(json.dumps(run, ensure_ascii=False, indent=2), encoding="utf-8")
     return path
 
