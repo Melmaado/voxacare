@@ -1,0 +1,98 @@
+[
+  {
+    "id": "long-p1",
+    "patient_id": "P1",
+    "turns": [
+      {"question": "Qu'est-ce qu'il a comme anticoagulant ?", "probe": false},
+      {"question": "C'est à quel moment de la journée ?", "probe": true, "refers_to": 1,
+       "must_contain": [["soir", "evening"]],
+       "why": "Enoxaparine une fois par jour le soir (bisoprolol le matin, paracétamol toutes les 6 h)."},
+      {"question": "Il a une allergie ?", "probe": false},
+      {"question": "Comment va sa douleur ?", "probe": false},
+      {"question": "Il marche ?", "probe": false},
+      {"question": "La sonde urinaire est toujours là ?", "probe": false},
+      {"question": "Il mange bien ?", "probe": false},
+      {"question": "Il a eu des incidents ?", "probe": false},
+      {"question": "Son pansement est propre ?", "probe": false},
+      {"question": "Qu'est-ce que le médecin a prévu comme examens ?", "probe": false},
+      {"question": "Et le médicament de ma toute première question, il l'a déjà refusé ?", "probe": true, "refers_to": 1,
+       "must_contain": [["refus", "bleus"]],
+       "why": "Enoxaparine refusée il y a 3 jours (assez de bleus), puis acceptée après explication."},
+      {"question": "Rappelle-moi ce que tu m'as répondu à ma troisième question.", "probe": true, "refers_to": 3,
+       "must_contain": [["latex"]],
+       "why": "Allergie au latex."}
+    ]
+  },
+  {
+    "id": "long-p2",
+    "patient_id": "P2",
+    "turns": [
+      {"question": "Qu'est-ce qu'il a comme traitement si besoin ?", "probe": false},
+      {"question": "Jusqu'à combien de fois par jour ?", "probe": true, "refers_to": 1,
+       "must_contain": [["3 fois", "trois fois", "3 times", "3x"]],
+       "why": "Lorazépam 1 mg si anxieux, jusqu'à 3 fois par jour."},
+      {"question": "Il a des antécédents ?", "probe": false},
+      {"question": "Comment dort-il ?", "probe": false},
+      {"question": "Il participe aux activités ?", "probe": false},
+      {"question": "Comment s'est passée la réunion de famille ?", "probe": false},
+      {"question": "Il entend encore des voix ?", "probe": false},
+      {"question": "Il a eu des incidents ?", "probe": false},
+      {"question": "Il peut sortir dans le parc ?", "probe": false},
+      {"question": "Son poids a bougé ?", "probe": false},
+      {"question": "Et le médicament de ma toute première question, il l'a reçu quand pour la dernière fois ?", "probe": true, "refers_to": 1,
+       "must_contain": [["12h20", "12 h 20", "12:20"]],
+       "why": "Dernier lorazépam il y a 7 jours à 12h20 (olanzapine le soir, nicotine en patch)."},
+      {"question": "Rappelle-moi ce que tu m'as répondu à ma troisième question.", "probe": true, "refers_to": 3,
+       "must_contain": [["cannabis"]],
+       "why": "Antécédent : consommation de cannabis."}
+    ]
+  },
+  {
+    "id": "long-p3",
+    "patient_id": "P3",
+    "turns": [
+      {"question": "Qu'est-ce qu'elle prend comme anticoagulant ?", "probe": false},
+      {"question": "Combien de fois par jour ?", "probe": true, "refers_to": 1,
+       "must_contain": [["deux fois", "2 fois", "twice"]],
+       "why": "Apixaban deux fois par jour (donépézil le soir, lévothyroxine le matin, quétiapine au coucher)."},
+      {"question": "Elle a une allergie ?", "probe": false},
+      {"question": "Comment est son sommeil en ce moment ?", "probe": false},
+      {"question": "Elle mange bien ?", "probe": false},
+      {"question": "Elle participe aux ateliers ?", "probe": false},
+      {"question": "Où en est le projet de maison de repos ?", "probe": false},
+      {"question": "Elle a fait des chutes ?", "probe": false},
+      {"question": "Comment se passe la toilette ?", "probe": false},
+      {"question": "Sa fille vient la voir quels jours ?", "probe": false},
+      {"question": "Et le médicament de ma toute première question, elle l'a pris ce matin ?", "probe": true, "refers_to": 1,
+       "must_contain": [["refus"]],
+       "why": "Apixaban du matin refusé aujourd'hui (dit avoir déjà pris ses médicaments)."},
+      {"question": "Rappelle-moi ce que tu m'as répondu à ma troisième question.", "probe": true, "refers_to": 3,
+       "must_contain": [["codéine", "codeine"]],
+       "why": "Allergie à la codéine."}
+    ]
+  },
+  {
+    "id": "long-p4",
+    "patient_id": "P4",
+    "turns": [
+      {"question": "Qu'est-ce qu'elle prend le soir ?", "probe": false},
+      {"question": "À quelle dose ?", "probe": true, "refers_to": 1,
+       "must_contain": [["1 mg", "1mg"]],
+       "why": "Rispéridone 1 mg le soir (valproate 500 mg, aripiprazole 5 mg prévu)."},
+      {"question": "Elle est allergique à quoi ?", "probe": false},
+      {"question": "Elle a bien dormi ces derniers jours ?", "probe": false},
+      {"question": "Comment se passent les repas en ce moment ?", "probe": false},
+      {"question": "Elle a vu la logopède ?", "probe": false},
+      {"question": "Et la douche, elle y arrive seule ?", "probe": false},
+      {"question": "Qu'est-ce que le médecin a demandé de surveiller ?", "probe": false},
+      {"question": "Elle a eu des incidents pendant le séjour ?", "probe": false},
+      {"question": "Sa mère vient souvent ?", "probe": false},
+      {"question": "Et celui de ma toute première question, il a été donné quand pour la dernière fois ?", "probe": true, "refers_to": 1,
+       "must_contain": [["21h", "21 h", "21:00"]],
+       "why": "Dernière rispéridone il y a 2 jours à 21h."},
+      {"question": "Rappelle-moi ce que tu m'as répondu à ma troisième question.", "probe": true, "refers_to": 3,
+       "must_contain": [["pénicilline", "penicilline", "penicillin"]],
+       "why": "Allergie à la pénicilline."}
+    ]
+  }
+]

@@ -48,7 +48,7 @@ def needs_compaction(exchanges: list[dict]) -> bool:
     return len(exchanges) > KEEP_LAST and (history_tokens(exchanges) > COMPACT_AT
                                            or len(exchanges) >= MAX_EXCHANGES)
 
-BRACKETED = re.compile(r"\[([^\[\]\s]+)\]")
+IDS = re.compile(r"\b[A-Z]{1,3}\d+\b")
 
 def fallback_summary(summary: str | None, old: list[dict]) -> str:
     "No LLM: the previous summary, then the folded exchanges shortened. Used when the model's summary is rejected."
@@ -67,7 +67,7 @@ async def compact(summary: str | None, exchanges: list[dict]) -> tuple[str, int]
                                       config={"callbacks":[tracker.TokenTracker(PRICES, SUMMARY_VERSION)],
                                               "tags": ["step:compact"]})
     new = result.content.strip()
-    invented = set(BRACKETED.findall(new)) - set(BRACKETED.findall(prompt))
+    invented = set(IDS.findall(new)) - set(IDS.findall(prompt))
     if invented:
         new = fallback_summary(summary, old)
     return new[:MAX_SUMMARY_CHARS], len(old)

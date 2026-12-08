@@ -30,7 +30,7 @@ def test_compact():
     assert "ancien résumé" in prompt and "q2" in prompt and "q3" not in prompt
 
 def test_invented_id_rejected():
-    memory.summarizer = FakeModel("1. q0 – chute le 15/05/2023 [E99]")
+    memory.summarizer = FakeModel("1. q0 – chute le 15/05/2023 [E99, T1]")
     summary, folded = asyncio.run(memory.compact(None, exchanges(5)))
     assert folded == 2 and "[E99]" not in summary
     assert "q0" in summary and "q1" in summary            # fallback: the folded questions, no LLM
