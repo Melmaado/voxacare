@@ -16,16 +16,23 @@ import asyncio
 import sys
 from pathlib import Path
 from langchain_mcp_adapters.client import MultiServerMCPClient
-from langchain_core.messages import AIMessage, BaseMessage, HumanMessage
+from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, ToolMessage
 from datetime import date, timedelta
 from rank_bm25 import BM25Okapi
 from memory import estimate_tokens
 
 def qa_history(exchanges: list[dict]) -> list[BaseMessage]:
-    "Strategy C: the questions and answers of previous turns only; tool results (file, excerpts) are not kept."
+    """Strategy C: questions and answers of previous turns only, without tool results.
+    Each past answer is written as a call to the Answer tool, the shape the agent itself produces:
+    as plain text, the model re-checked the drugs it mentioned (needless lookups measured in 5b)."""
     messages = []
-    for e in exchanges:
-        messages += [HumanMessage(e["question"]), AIMessage(e["answer"])]
+    for i, e in enumerate(exchanges):
+        call_id = f"past{i}"
+        messages += [HumanMessage(e["question"]),
+                     AIMessage(content="", tool_calls=[{"name": "Answer", "id": call_id,
+                                                        "args": {"found": True, "answer": e["answer"], "citations": []}}]),
+                     ToolMessage(content=f"Returning structured response: answer={e['answer']!r}", tool_call_id=call_id),
+                     AIMessage(e["answer"])]
     return messages
 
 SOURCE_URLS = {s["file"]: s["url"] for s in SOURCES}
@@ -109,7 +116,7 @@ def format_excerpts(docs) -> str:
         f"<excerpt ref='{guideline_ref(d)}' source='{d.metadata['title']} ({d.metadata['year']})'>\n"
         f"{d.page_content}\n</excerpt>" for d in docs)
 
-PROMPT_VERSION = "agent-v16"
+PROMPT_VERSION = "agent-v17"
 
 SYSTEM_PROMPT = (
     "You help the care team of the current patient. The patient file is given below, in <patient_file>: "
