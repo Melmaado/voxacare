@@ -430,7 +430,7 @@ Footprint (footprint.py, per call, mistral-small-latest):
 - What the two runs show: the same prompt and code give 12/16, then 10/16. The check depends on the model's wording, which changes from run to run, and a pattern can be extended without end. I stop extending it here: each extension would fit the misses just seen on the dev set. Prediction confirmed in the first run, only partly in the second.
 - Remaining limits: the check searches with the question's words (a reformulation step or semantic search over the archive would cover "pesée" -> "poids"); it only fires when the model says the fact is missing, not when it answers wrongly from a newer entry; and it depends on French wording. Not done.
 
-### Front: conversation memory (step 6, 08/12/2026)
+### Front: conversation memory (step 6, 08/12/2026) — Commit: 8d1b932
 - The Ask tab is now a conversation, newest at the bottom. The browser keeps the exchanges and the summary in a JavaScript variable (not localStorage, not the server), sends them with each question, and applies what /ask returns: it drops the r.compacted oldest exchanges and keeps the new summary.
 - Cleared by "Nouvelle conversation", on change of patient and on return to the patient list. An answer that arrives after a reset is dropped, so an answer can never land in another patient's conversation.
 - Limits matched to the API so that a later request is never rejected (422): question ≤ 1,000 characters (maxlength), stored answer cut at 2,000, one question at a time.
@@ -439,8 +439,13 @@ Footprint (footprint.py, per call, mistral-small-latest):
 - Summary read by hand: 7 numbered items, ids copied, nothing invented, but one change of meaning: "elle a chanté pendant la toilette" became "acceptée avec chantage" (singing turned into blackmail). Not caught by the id check (no id involved). Harmless for the answers, since facts are taken from the file, but it would mislead a caregiver reading the panel: an error in a summary is never corrected (lecture 6, slide 17). Another argument for letting the code write the questions and limiting what the model rewrites.
 - Seen in the same test: answers 4, 5 and 7 (toilet, daughter's visits, sleep) come from the file but cite no entry. Citation is not enforced; noted for the LLM judge (criterion: are facts from the file cited?).
 
-### Seed translated into French (08/12/2026)
+### Seed translated into French (08/12/2026) — Commit: 8d1b932
 - The seeded patient data was partly in English (pseudonyms, reason for stay, diagnoses, history, allergies, treatment frequencies, doctors' instructions, author titles) while dictations and entries were in French: a mixed file for a French-speaking ward, visible in the demo. Translated in src/seed_data.py; text only (ids, dates, types, domains and statuses unchanged).
 - Drug names in French INN (donépézil, lorazépam, rispéridone...), the same as the SAM table used by extraction and by the drug tool, so seeded and newly extracted entries name drugs the same way.
 - Checked by script: every administered or refused drug is prescribed, one profession per author, every instruction author is a known prescriber; the expected keywords of the three evaluation sets still match (they target dictated facts, or already accepted French variants).
 - Runs before this commit used the English seed; later runs (guardrail, judge) use the French one. Not directly comparable for wording; the facts are the same.
+
+### Non-regression on the French seed (08/12/2026, agent-v18.1) — prediction written before the runs
+- Question: does the language of the seeded file change the agent's behaviour? Two runs, the two modes the app uses: context "all" (the 4 patients are under FILE_BUDGET) and memory strategy D (compaction). References: context all agent-v14 (24/24, 24 calls, 3,388 input tokens per question), compact agent-v17 (11/12 probes, 54 calls, 222,290 input tokens). Limit: the prompt also changed since (v18.1; the v18 changes only concern the archive, absent in both modes), so this tests the current app on the French seed, not the language alone.
+- Prediction: context all 23-24/24 with about 1 call per question; memory D 9-12/12 (run-to-run variation measured at 2-3 probes), about one call per turn. Input tokens within ±10 % (French labels are slightly longer than English ones). Possible effect: fewer drug lookups, since the file now uses the same French INN as the SAM table.
+- Rule: inside these ranges, no regression and nothing changes; outside, read the answers before concluding.
