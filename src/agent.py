@@ -51,8 +51,12 @@ class Answer(BaseModel):
 
 HOT_DAYS = 14
 ARCHIVE_K = 8
-NOT_RECORDED = re.compile(r"pas (été )?(enregistr|mentionn|not|indiqu|document)|aucun\w* (mention|entrée|trace|information)"
-                          r"|not recorded", re.IGNORECASE)
+NOT_RECORDED = re.compile(
+    r"pas (été )?(enregistr|mentionn|not|indiqu|document)"
+    r"|ne (mentionne|contient|précise|indique|signale|rapporte|comporte) (pas|aucun)"
+    r"|ne fait (pas|aucune) (mention|état)"
+    r"|aucun\w* (mention|entrée|trace|information)"
+    r"|not recorded", re.IGNORECASE)
 FILE_BUDGET = 4000 # estimated tokens of entries above which older entries are archived
 
 def split_entries(entries: list[Entry], hot_days: int | None, today: date) -> tuple[list[Entry], list[Entry]]:
@@ -118,7 +122,7 @@ def format_excerpts(docs) -> str:
         f"<excerpt ref='{guideline_ref(d)}' source='{d.metadata['title']} ({d.metadata['year']})'>\n"
         f"{d.page_content}\n</excerpt>" for d in docs)
 
-PROMPT_VERSION = "agent-v18"
+PROMPT_VERSION = "agent-v18.1"
 
 SYSTEM_PROMPT = (
     "You help the care team of the current patient. The patient file is given below, in <patient_file>: "

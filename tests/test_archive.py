@@ -42,7 +42,10 @@ def test_not_recorded():
     assert NOT_RECORDED.search("L'habillage n'est pas mentionné dans le dossier actuel.")
     assert NOT_RECORDED.search("Il n'est pas enregistré que la patiente ait parlé de quelqu'un.")
     assert not NOT_RECORDED.search("Le patient pèse 82 kg selon l'entrée du 7 décembre.")
-
+    assert NOT_RECORDED.search("Le fichier ne mentionne pas de refus de l'enoxaparine.")
+    assert NOT_RECORDED.search("Le dossier ne fait pas mention d'une visite.")
+    assert NOT_RECORDED.search("Le dossier ne contient aucune pesée.")
+    assert not NOT_RECORDED.search("Elle a refusé l'apixaban ce matin.")
 
 if __name__ == "__main__":
     test_split()
