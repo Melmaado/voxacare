@@ -41,7 +41,8 @@ const TYPES = {
 };
 const STATUSES = { done: "Fait", planned: "Prévu", not_done: "Non fait" };
 // Ward names come from the database in English; shown in French when known.
-const WARDS = { psychiatry: "Psychiatrie", cardiology: "Cardiologie", general: "Médecine générale" };
+const WARDS = { psychiatry: "Psychiatrie", "acute psychiatry": "Psychiatrie aiguë", psychogeriatrics: "Psychogériatrie",
+                cardiology: "Cardiologie", general: "Médecine générale" };
 
 // File filters: each one is a test on an entry.
 const FILTERS = {
@@ -159,6 +160,8 @@ function recall(key) { try { return sessionStorage.getItem(key); } catch (e) { r
 const state = {
   patientId: null, patient: null, events: [], dictation: "",
   view: "domain", filter: "all", search: "", days: 2, dictations: {},
+  // Conversation of the Ask tab: only in this variable (never localStorage, never the server).
+  conversation: { exchanges: [], summary: null },
 };
 
 // ---------- Who is dictating ----------
@@ -178,6 +181,7 @@ function lastActivity(p) {
 
 async function showHome() {
   state.patientId = null;
+  resetConversation();
   $("#view-patient").classList.add("hidden");
   $("#view-home").classList.remove("hidden");
   const grid = $("#patient-grid");
@@ -223,7 +227,7 @@ async function openPatient(patientId) {
   $("#dictation").value = "";
   $("#search").value = "";
   $("#review").classList.add("hidden");
-  $("#qa").innerHTML = "";
+  resetConversation();  // never carry a conversation over to another patient
   ["#dictate-status", "#save-status", "#ask-status"].forEach((s) => ($(s).innerHTML = ""));
   await refreshPatient();
   // A file with entries opens on the handover; an empty one on the dictation.
@@ -591,7 +595,68 @@ function clearFilters() {
   renderEntries();
 }
 
-// ---------- Ask ----------
+// ---------- Ask (a conversation) ----------
+// The browser keeps the conversation and sends it with each question; the server stays stateless.
+// It sends back a summary when it has folded the oldest exchanges into it (compaction), and how many it folded.
+const MAX_ANSWER_CHARS = 2000;  // same limit as the API (Exchange.answer): a longer answer would make the next request fail
+
+function resetConversation() {
+  // A new object: an answer still on its way for the old conversation is then ignored (see the submit handler).
+  state.conversation = { exchanges: [], summary: null };
+  $("#qa").innerHTML = "";
+  $("#ask-status").innerHTML = "";
+  $("#question").value = "";
+  renderConversationInfo();
+}
+
+// Summary panel, "new conversation" button and the line saying what is sent with the next question.
+function renderConversationInfo() {
+  const { exchanges, summary } = state.conversation;
+  $("#new-chat-btn").classList.toggle("hidden", !exchanges.length && !summary);
+  $("#chat-summary").classList.toggle("hidden", !summary);
+  $("#chat-summary-text").innerHTML = summary
+    ? summary.split("\n").filter((l) => l.trim()).map((l) => `<p>${esc(l)}</p>`).join("") : "";
+  $("#chat-memory").textContent = exchanges.length || summary
+    ? `Envoyé avec la prochaine question : ${plural(exchanges.length, "échange", "échanges")} mot pour mot${summary ? " + le résumé" : ""}. ` +
+      "Rien n'est enregistré : la conversation s'efface au changement de patient."
+    : "La conversation reste dans cet onglet : elle n'est pas enregistrée et s'efface au changement de patient.";
+}
+
+// What the agent consulted, besides the file shown to it.
+function traceHtml(r) {
+  const parts = [];
+  if (r.archive_queries && r.archive_queries.length) {
+    parts.push(`Archives consultées : ${r.archive_queries.map((q) => `« ${esc(q)} »`).join(", ")}` +
+      (r.archive_fallback ? " (recherche relancée par la vérification)" : ""));
+  }
+  if (r.searched_guidelines) parts.push("Recommandations consultées");
+  return parts.length ? `<div class="trace muted small">${icon("search")}<span>${parts.join(" · ")}</span></div>` : "";
+}
+
+function answerHtml(question, r) {
+  return `
+    <div class="q">${esc(question)}</div>
+    <div class="a ${r.found ? "" : "not-found"}">${esc(r.answer)}</div>
+    ${citationsHtml(r)}
+    ${traceHtml(r)}
+    ${r.invalid_citations.length ? `<div class="notice error">Attention : citation introuvable (${esc(r.invalid_citations.join(", "))}). Vérifiez cette réponse.</div>` : ""}`;
+}
+
+// The oldest exchanges stay on screen but are now only in the summary: dimmed, with a divider under them.
+function markFolded(count) {
+  if (!count) return;
+  const live = [...$("#qa").querySelectorAll(".qa-item:not(.folded):not(.pending)")];
+  live.slice(0, count).forEach((el) => {
+    el.classList.remove("fade-in");  // its animation would override the dimmed opacity
+    el.classList.add("folded");
+    el.title = "Résumé : cet échange n'est plus envoyé mot pour mot";
+  });
+  $("#qa").querySelectorAll(".qa-divider").forEach((d) => d.remove());
+  const last = live[Math.min(count, live.length) - 1];
+  if (last) last.insertAdjacentHTML("afterend",
+    `<div class="qa-divider"><span>Échanges au-dessus résumés</span></div>`);
+}
+
 $("#ask-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const question = $("#question").value.trim();
@@ -601,25 +666,46 @@ $("#ask-form").addEventListener("submit", async (event) => {
     return;
   }
   const btn = $("#ask-btn");
+  if (btn.disabled) return;  // one question at a time: the history must include the previous answer
+  const conv = state.conversation;
+  const patientId = state.patientId;
+
+  // The question appears at once, the answer replaces the spinner.
+  const item = document.createElement("div");
+  item.className = "qa-item pending fade-in";
+  item.innerHTML = `<div class="q">${esc(question)}</div>
+    <div class="a muted"><span class="spinner dark"></span>Recherche dans le dossier…</div>`;
+  $("#qa").append(item);
+  item.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  $("#question").value = "";
   setLoading(btn, true, "Recherche…");
   notice(status, "", "");
   try {
-    const r = await api(`/patients/${encodeURIComponent(state.patientId)}/ask`, { question });
-    const item = document.createElement("div");
-    item.className = "card qa-item fade-in";
-    item.innerHTML = `
-      <div class="q">${esc(question)}</div>
-      <div class="a ${r.found ? "" : "not-found"}">${esc(r.answer)}</div>
-      ${citationsHtml(r)}
-      ${r.invalid_citations.length ? `<div class="notice error">Attention : citation introuvable (${esc(r.invalid_citations.join(", "))}). Vérifiez cette réponse.</div>` : ""}`;
+    const r = await api(`/patients/${encodeURIComponent(patientId)}/ask`,
+      { question, history: conv.exchanges, summary: conv.summary });
+    if (conv !== state.conversation) return;  // new conversation or other patient meanwhile: drop this answer
+    markFolded(r.compacted);
+    conv.exchanges = [...conv.exchanges.slice(r.compacted), { question, answer: r.answer.slice(0, MAX_ANSWER_CHARS) }];
+    conv.summary = r.summary || null;
+    item.classList.remove("pending");
+    item.innerHTML = answerHtml(question, r);
     item.querySelectorAll("[data-ref]").forEach((chip) => chip.addEventListener("click", () => goToRef(chip.dataset.ref)));
-    $("#qa").prepend(item);
-    $("#question").value = "";
+    renderConversationInfo();
+    item.scrollIntoView({ behavior: "smooth", block: "nearest" });
   } catch (err) {
+    if (conv !== state.conversation) return;
+    item.remove();  // a failed question is not part of the conversation
+    $("#question").value = question;
     notice(status, "error", `La question a échoué : ${err.message}`);
   } finally {
     setLoading(btn, false, "Demander");
+    $("#question").focus();
   }
+});
+
+$("#new-chat-btn").addEventListener("click", () => {
+  resetConversation();
+  $("#question").focus();
 });
 
 // Citations: ids of the patient file (click: highlight in the file tab) and guideline refs (link to the PDF page).

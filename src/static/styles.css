@@ -179,10 +179,37 @@ kbd {
 /* Ask */
 .ask-form { display: flex; gap: 10px; }
 .ask-form input { flex: 1; border: 1px solid var(--line); border-radius: 10px; padding: 11px 14px; background: var(--white); }
-.qa { display: grid; gap: 14px; margin-top: 18px; }
-.qa-item .q { font-weight: 600; margin-bottom: 6px; }
-.qa-item .a { font-size: 15px; white-space: pre-line; }
+.chat-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+#new-chat-btn { white-space: nowrap; flex: none; }
+.chat-intro { margin: -6px 0 0; }
+.chat-memory { margin: 8px 0 0; }
+.chat-summary {
+  margin-top: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--mint); padding: 10px 14px;
+}
+.chat-summary summary { cursor: pointer; font-weight: 600; color: var(--teal-dark); font-size: 14px; }
+.chat-summary #chat-summary-text { margin-top: 8px; font-size: 14px; }
+.chat-summary #chat-summary-text p { margin: 0 0 4px; }
+.chat-summary .muted { margin: 8px 0 0; }
+.qa { display: grid; gap: 16px; margin: 18px 0; }
+.qa:empty { margin: 8px 0; }
+/* Question on the right like a chat bubble, answer below it on the left. */
+.qa-item { display: grid; gap: 6px; transition: opacity .3s; }
+.qa-item .q {
+  justify-self: end; max-width: 80%; background: var(--teal); color: var(--white);
+  border-radius: 14px 14px 4px 14px; padding: 8px 14px; font-weight: 500;
+}
+.qa-item .a {
+  justify-self: start; max-width: 90%; font-size: 15px; white-space: pre-line;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 14px 14px 14px 4px; padding: 10px 14px;
+}
 .qa-item .a.not-found { color: var(--muted); font-style: italic; }
+.qa-item .citations { margin-top: 2px; }
+.qa-item .notice { margin-top: 4px; }
+.qa-item.folded { opacity: .55; }
+.trace { display: flex; align-items: center; gap: 6px; }
+.trace .icon { width: 13px; height: 13px; }
+.qa-divider { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; }
+.qa-divider::before, .qa-divider::after { content: ""; flex: 1; border-top: 1px dashed var(--line); }
 .citations { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
 
 .hidden { display: none !important; }
@@ -193,6 +220,8 @@ kbd {
   .event-fields { grid-template-columns: 1fr; }
   .event-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ask-form { flex-direction: column; }
+  .chat-head { flex-direction: column; }
+  .qa-item .q, .qa-item .a { max-width: 100%; }
 }
 
 

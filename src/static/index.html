@@ -124,16 +124,31 @@
 
     <!-- Tab: ask -->
     <div id="tab-ask" class="tab-panel hidden">
-      <div class="card">
-        <h2>Poser une question sur ce dossier</h2>
+      <div class="card chat">
+        <div class="chat-head">
+          <div>
+            <h2>Poser une question sur ce dossier</h2>
+            <p class="muted small chat-intro">L'assistant répond à partir du dossier et des recommandations publiques (HAS, INRS), et cite ses sources. Il ne pose pas de diagnostic.</p>
+          </div>
+          <button class="btn btn-ghost hidden" id="new-chat-btn" type="button">Nouvelle conversation</button>
+        </div>
+
+        <!-- Older exchanges folded by the server into a summary (compaction) -->
+        <details class="chat-summary hidden" id="chat-summary">
+          <summary>Résumé des échanges précédents</summary>
+          <div id="chat-summary-text"></div>
+          <p class="muted small">Résumé automatique, utilisé seulement pour comprendre à quoi renvoie une question courte. Les faits viennent toujours du dossier.</p>
+        </details>
+
+        <div class="qa" id="qa"></div>
+
         <form class="ask-form" id="ask-form">
-          <input id="question" type="text" placeholder="Ex. : Est-ce qu'elle a mangé aujourd'hui ?" autocomplete="off">
+          <input id="question" type="text" maxlength="1000" placeholder="Ex. : Est-ce qu'elle a mangé aujourd'hui ?" autocomplete="off">
           <button class="btn" id="ask-btn" type="submit">Demander</button>
         </form>
-        <p class="muted small" style="margin-bottom:0">L'assistant répond à partir du dossier et des recommandations publiques (HAS, INRS), et cite ses sources. Il ne pose pas de diagnostic.</p>
+        <p class="muted small chat-memory" id="chat-memory">La conversation reste dans cet onglet : elle n'est pas enregistrée et s'efface au changement de patient.</p>
         <div id="ask-status"></div>
       </div>
-      <div class="qa" id="qa"></div>
     </div>
   </section>
 </main>
