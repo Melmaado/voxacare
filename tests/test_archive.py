@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 from datetime import date
-from agent import normalize_citation, split_entries, stems, window_for
+from agent import normalize_citation, split_entries, stems, window_for, NOT_RECORDED
 from schemas import Entry
 
 TODAY = date(2026, 12, 7)
@@ -37,9 +37,17 @@ def test_window_for():
     assert window_for(small, 14, 0) == 14           # forced split (ablation)
     assert window_for(small, None, 0) is None       # "all" stays "all"
 
+def test_not_recorded():
+    assert NOT_RECORDED.search("Aucune mention d'un refus n'est enregistrée dans le dossier.")
+    assert NOT_RECORDED.search("L'habillage n'est pas mentionné dans le dossier actuel.")
+    assert NOT_RECORDED.search("Il n'est pas enregistré que la patiente ait parlé de quelqu'un.")
+    assert not NOT_RECORDED.search("Le patient pèse 82 kg selon l'entrée du 7 décembre.")
+
+
 if __name__ == "__main__":
     test_split()
     test_citation_id()
     test_stems()
     test_window_for()
+    test_not_recorded()
     print("archive tests: all checks passed")

@@ -51,6 +51,8 @@ class Answer(BaseModel):
 
 HOT_DAYS = 14
 ARCHIVE_K = 8
+NOT_RECORDED = re.compile(r"pas (été )?(enregistr|mentionn|not|indiqu|document)|aucun\w* (mention|entrée|trace|information)"
+                          r"|not recorded", re.IGNORECASE)
 FILE_BUDGET = 4000 # estimated tokens of entries above which older entries are archived
 
 def split_entries(entries: list[Entry], hot_days: int | None, today: date) -> tuple[list[Entry], list[Entry]]:
@@ -116,15 +118,15 @@ def format_excerpts(docs) -> str:
         f"<excerpt ref='{guideline_ref(d)}' source='{d.metadata['title']} ({d.metadata['year']})'>\n"
         f"{d.page_content}\n</excerpt>" for d in docs)
 
-PROMPT_VERSION = "agent-v17"
+PROMPT_VERSION = "agent-v18"
 
 SYSTEM_PROMPT = (
     "You help the care team of the current patient. The patient file is given below, in <patient_file>: "
     "base every answer about this patient on it: it is already here, no tool is needed to read it. "
     "It shows the patient's entries and every incident, each "
     "with its date; today's date is in the file tag, use it for 'hier' or 'cette semaine'. "
-    "If the file says older entries are archived, search_archive finds them: use it when the question is about "
-    "earlier in the stay, or before saying that something is not recorded. "
+    "If the file says older entries are archived, search_archive finds them: use it only when the fact asked for "
+    "is not in the file shown above, before saying that it is not recorded. "
     "search_protocols gives excerpts of public care guidelines (French national recommendations, HAS and INRS): "
     "use it when the question asks what to do, what to watch for, or what good practice is. "
     "lookup_drug_substance gives the active substance of a drug named in the question or the file "
@@ -163,7 +165,7 @@ async def get_mcp_tools() -> list:
     return _mcp_tools
 
 def make_agent(patient: PatientFile, extra_tools: list, hot_days: int | None = HOT_DAYS,
-               summary: str | None = None, file_budget: int = FILE_BUDGET):
+               summary: str | None = None, file_budget: int = FILE_BUDGET, archive_tool: bool = True):
     retrieved: dict[str, dict] = {}
     archive_queries: list[str] = []
     today = date.today()
@@ -195,12 +197,13 @@ def make_agent(patient: PatientFile, extra_tools: list, hot_days: int | None = H
                                            "url": SOURCE_URLS.get(d.metadata["file"])}
         return format_excerpts(docs)
 
-    tools = [search_protocols, *extra_tools] + ([search_archive] if archived else [])
+    archive = search_archive if archived else None
+    tools = [search_protocols, *extra_tools] + ([archive] if archive and archive_tool else [])
     context = f"{SYSTEM_PROMPT}\n\n{patient_file}"
     if summary:
         context += f"\n\n<conversation_summary>\n{summary}\n</conversation_summary>"
     agent = create_agent(model=llm, tools=tools, system_prompt=context, response_format=ToolStrategy(Answer))
-    return agent, retrieved, archive_queries
+    return agent, retrieved, archive_queries, archive
 
 
 REF_SHAPE = r"[EIT]\d+|[\w-]+:p\d+"
@@ -220,25 +223,36 @@ def looks_like_ref(c: str) -> bool:
 
 async def answer(patient_id: str, question: str, history: list[BaseMessage] | None = None,
                  summary: str | None = None, verbose: bool = False, hot_days: int | None = HOT_DAYS,
-                 file_budget: int = FILE_BUDGET) -> dict:
+                 file_budget: int = FILE_BUDGET, archive_tool: bool = True, archive_fallback: bool = True) -> dict:
     patient = load_patient(patient_id)
-    agent, retrieved, archive_queries = make_agent(patient, await get_mcp_tools(), hot_days, summary, file_budget)
+    agent, retrieved, archive_queries, archive = make_agent(patient, await get_mcp_tools(), hot_days, summary,
+                                                            file_budget, archive_tool)
     messages = [*(history or []), HumanMessage(question)]
-    result = await agent.ainvoke({"messages": messages},
-                                  config={"callbacks": [tracker.TokenTracker(PRICES, PROMPT_VERSION)], "tags": ["step:agent"]})
+    config = {"callbacks": [tracker.TokenTracker(PRICES, PROMPT_VERSION)], "tags": ["step:agent"]}
+    result = await agent.ainvoke({"messages": messages}, config=config)
     new_messages = result["messages"][len(messages):]
     if verbose:
         for m in new_messages:
             for call in getattr(m, "tool_calls", None) or []:
                 print(f"  -> tool: {call['name']}({call['args']})")
     r: Answer = result["structured_response"]
+    fallback = False
+    if archive_fallback and archive and not archive_queries and (not r.found or NOT_RECORDED.search(r.answer)):
+        hits = archive.invoke({"query": question})
+        if not hits.startswith("No archived entry"):
+            fallback = True
+            retry = [*messages[:-1], HumanMessage(f"{question}\n\n<archive_search_results>\n{hits}\n"
+                                                  "</archive_search_results>")]
+            result = await agent.ainvoke({"messages": retry}, config=config)
+            r = result["structured_response"]
     candidates = (normalize_citation(c) for c in r.citations + inline_refs(r.answer))
     citations = list(dict.fromkeys(c for c in candidates if looks_like_ref(c)))
     invalid = sorted(set(citations) - valid_ids(patient) - set(retrieved))
     sources = {ref: retrieved[ref] for ref in citations if ref in retrieved}
     return {"found": r.found, "answer": r.answer, "citations": citations,
             "invalid_citations": invalid, "sources": sources,
-            "searched_guidelines": bool(retrieved), "archive_queries": archive_queries ,"messages": result["messages"]}
+            "searched_guidelines": bool(retrieved), "archive_queries": archive_queries,
+            "messages": result["messages"], "archive_fallback": fallback}
 
 QUESTIONS = [("P1", "Est-ce que le patient a reçu de la morphine ? À quelle heure ?"),
             ("P1", "Quel est son groupe sanguin ?"),

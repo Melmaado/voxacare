@@ -8,17 +8,20 @@ from footprint import log_size, usage_since
 
 QUESTIONS = Path(__file__).parent.parent / "data" / "eval" / "context_questions.json"
 RUNS_DIR = Path(__file__).parent.parent / "data" / "eval" / "runs"
-WINDOWS = {"3": 3, "7": 7, "14": 14, "all": None}
+CONFIGS = {"3": {"hot_days": 3}, "7": {"hot_days": 7}, "14": {"hot_days": 14}, "all": {"hot_days": None},
+           "3-notool": {"hot_days": 3, "archive_tool": False, "archive_fallback": False},
+           "3-notool-check": {"hot_days": 3, "archive_tool": False, "archive_fallback": True}}
 
 def archived(item: dict, hot_days: int | None) -> bool:
     "True if the fact is not in the file shown to the agent: older than the window and not an incident."
     return hot_days is not None and not item["incident"] and item["age_days"] >= hot_days
 
-async def run(item: dict, hot_days: int | None) -> dict:
+async def run(item: dict, config: dict) -> dict:
     start = log_size()
-    r = await answer(item["patient_id"], item["question"], hot_days=hot_days, file_budget=0)
+    r = await answer(item["patient_id"], item["question"], file_budget=0, **config)
     usage = usage_since(start)
-    return {"id": item["id"], "age_days": item["age_days"], "archived": archived(item, hot_days),
+    return {"id": item["id"], "age_days": item["age_days"], 
+            "archived": archived(item, config["hot_days"]), "archive_fallback": r["archive_fallback"],
             "correct": all(contains(r["answer"], k) for k in item["must_contain"]),
             "searched_archive": bool(r["archive_queries"]), "archive_queries": r["archive_queries"],
             "invalid_citations": r["invalid_citations"], "answer": r["answer"], **usage}
@@ -40,6 +43,7 @@ def summarize(rows: list[dict]) -> dict:
         "mean_input_tokens": round(sum(r["prompt_tokens"] for r in rows) / len(rows)),
         "cost_eur": round(sum(r["cost_eur"] for r in rows), 5),
         "gCO2e": round(sum(r["gwp_gCO2e"] for r in rows), 5),
+        "code_fallbacks": sum(r["archive_fallback"] for r in rows),
     }
 
 async def main(names: list[str]) -> None:
@@ -48,7 +52,7 @@ async def main(names: list[str]) -> None:
         print(f"--- window {name} ---")
         rows = []
         for item in items:
-            row = await run(item, WINDOWS[name])
+            row = await run(item, CONFIGS[name])
             rows.append(row)
             print(f"  {row['id']:7} age {row['age_days']:>2} {'archived' if row['archived'] else 'shown   '} "
                   f"{'OK  ' if row['correct'] else 'MISS'} search_archive: {row['archive_queries'] or '-'}")
@@ -60,4 +64,4 @@ async def main(names: list[str]) -> None:
 
 if __name__ == "__main__":
     # Usage: python src/evaluate_context.py [3 7 14 all]  (default: all four)
-    asyncio.run(main(sys.argv[1:] or list(WINDOWS)))
+    asyncio.run(main(sys.argv[1:] or ["3", "7", "14", "all"]))
