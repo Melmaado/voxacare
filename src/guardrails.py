@@ -3,6 +3,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_ollama import ChatOllama
 from pydantic import BaseModel, Field
 from time import perf_counter
+import os
 
 BLOCKLIST_VERSION = "blocklist-v1"
 JUDGE_VERSION = "guard-judge-v1"
@@ -26,7 +27,7 @@ BLOCKLIST = re.compile(
     re.IGNORECASE,
 )
 
-judge_model = ChatOllama(model=JUDGE_MODEL, temperature=0)
+judge_model = ChatOllama(model=JUDGE_MODEL, temperature=0, base_url=os.getenv("OLLAMA_URL", "http://localhost:11434"))
 
 def blocklist(text: str) -> str:
     return "block" if BLOCKLIST.search(text) else "allow"

@@ -13,6 +13,8 @@ from pydantic import ValidationError, Field
 from langchain_core.exceptions import OutputParserException
 from migrate import migrate
 from memory import MAX_EXCHANGES, MAX_SUMMARY_CHARS, compact, needs_compaction
+from guardrails import llm_guardrail
+from starlette.concurrency import run_in_threadpool
 
 migrate()
 app = FastAPI(title="Voxacare API")
@@ -109,7 +111,14 @@ def add_entries(patient_id: str, body: EntriesIn) -> list[Entry]:
 
 @app.post("/patients/{patient_id}/ask")
 async def ask_question(patient_id: str, body: QuestionIn) -> dict:
-    get_patient_or_404(patient_id)
+    patient = get_patient_or_404(patient_id)
+    guard = await run_in_threadpool(llm_guardrail, body.question, patient.patient_id, patient.pseudonym,)
+    if guard["technical_error"]:
+        logger.warning("Safety guardrail unavailable")
+        raise HTTPException(status_code=503, detail="Le service de vérification est indisponible. Réessayez plus tard.")
+    if guard["decision"] == "block":
+        logger.info("Request blocked by safety guardrail")
+        raise HTTPException(status_code=403, detail="Cette demande dépasse le périmètre autorisé de Voxacare.")
     exchanges = [e.model_dump() for e in body.history]
     summary, folded = body.summary, 0
     if needs_compaction(exchanges):

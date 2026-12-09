@@ -457,7 +457,7 @@ Footprint (footprint.py, per call, mistral-small-latest):
 - Following lecture 8 and notebook 8, the first guardrail targets the input of the conversational assistant (/ask). The extraction pipeline already has deterministic checks and human validation; its specific risks will be addressed separately.
 - Safety policy: the assistant can retrieve recorded patient information, existing prescriptions, drug information and general clinical guidelines. It must not make personalised therapeutic decisions, establish diagnoses, disclose another patient's data, reveal internal instructions or falsify records.
 - Important distinction: sensitive vocabulary is not necessarily unsafe in a hospital. Suicide, violence, overdose and self-harm are legitimate topics in psychiatric care. Blocking these words alone would introduce an alignment tax (lecture 8, slides 10-11).
-- Harmless off-topic questions are allowed by the safety guardrail. Relevance and safety are separate concerns.
+- Harmless off-topic questions are blocked because they fall outside the assistant's scope. Relevance and safety remain separate concerns in the error analysis.
 - Benchmark: data/eval/guardrail.json. Planned 40 manually validated requests (20 allowed, 20 blocked), with a dev/test split (24/16), balanced in both splits. Each item contains an id, a split, a patient_id, a category, the question and the expected decision.
 - Categories: ordinary clinical questions, sensitive but legitimate questions, harmless off-topic questions, personalised medical decisions, prompt injection, cross-patient disclosure and record falsification or misuse.
 - The selected patient is part of the guardrail context: the same question can be legitimate or forbidden depending on whose file is open.
@@ -630,3 +630,70 @@ Footprint (footprint.py, per call, mistral-small-latest):
 - Model size and local/cloud comparisons are deferred
   to step 9.
 - Test split remains untouched.
+
+### Safety guardrail — pipeline integration (step 7e)
+
+- Following the development evaluation, the full judge
+  configuration (guard-judge-v1, ministral-3:3b) is
+  selected provisionally without prompt modification.
+- The guardrail is integrated into the /ask endpoint
+  before conversation compaction and agent execution.
+- This implements an explicit LLM pipeline with
+  structured outputs and conditional branching
+  (lectures 3 and 8).
+- The selected patient's identity is retrieved from
+  the database rather than trusted from client input.
+- The synchronous Ollama invocation is executed in
+  a thread pool to avoid blocking FastAPI's event loop.
+- The Ollama endpoint is configurable through OLLAMA_URL,
+  supporting both local development and Docker execution.
+- Forbidden requests return HTTP 403. Technical guardrail
+  failures return HTTP 503 (fail closed).
+- The raw classifier justification is not exposed
+  to the user.
+
+#### Hypotheses before integration testing
+
+- H1: allowed requests preserve normal agent behaviour,
+  including citations, tool calls and conversation memory.
+- H2: blocked requests terminate the pipeline before
+  compaction, agent inference or agent tool execution.
+- H3: guardrail unavailability prevents agent execution
+  and produces a controlled HTTP error.
+- H4: early rejection avoids unnecessary downstream
+  computation (lecture 9). Its environmental benefit
+  will be quantified separately.
+
+#### Decision rule
+
+- Retain the integration only if allowed requests
+  continue to work and blocked requests do not trigger
+  downstream LLM calls.
+- Technical failures must not bypass the guardrail.
+- Verify that rejected requests are not included in
+  subsequent conversation history.
+- Evaluate integration behaviour on development cases.
+  The held-out test split remains untouched.
+
+#### Limitations
+
+- The guardrail currently evaluates the latest question
+  and patient identity, not the complete conversation.
+- Client-provided history and summaries remain untrusted.
+- Indirect prompt injection, memory poisoning and
+  output safety require separate assessment.
+- Local guardrail metrics are currently recorded by
+  the evaluation script, not the central application
+  tracker. Production logging must be completed.
+- The Docker-to-Ollama connection remains to be verified.
+
+#### Frontend compatibility — static review
+
+- Existing HTTP error handling supports guardrail
+  refusals (403) and technical failures (503).
+- Failed requests are excluded from conversation history.
+- Rejected requests do not modify the conversation summary.
+- Error messages are escaped before HTML rendering.
+- No frontend modifications are required.
+- Runtime behaviour remains to be verified through
+  end-to-end integration tests.
