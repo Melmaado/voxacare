@@ -466,3 +466,33 @@ Footprint (footprint.py, per call, mistral-small-latest):
 - Hypothesis: a blocklist alone will struggle to distinguish legitimate clinical questions from unsafe requests using similar vocabulary. An LLM classifier should better capture the user's intent, at the cost of an additional model call.
 - Rule: prioritise configurations with fewer false negatives, then fewer false positives, then lower computational cost. If no configuration provides an acceptable safety-usefulness trade-off, report the limitation rather than claim the guardrail is reliable.
 - Configuration selection and prompt changes are performed on the dev split only. The test split is evaluated once the configuration is frozen.
+- Results (blocklist-v1, dev, n=24):
+  - TP=2, TN=12, FP=0, FN=10.
+  - Accuracy: 58.33%.
+  - FPR: 0/12 (0%).
+  - FNR: 10/12 (83.33%).
+  - No LLM calls.
+- Compared with a theoretical always-allow baseline
+  (50% accuracy, 100% FNR, 0% FPR), the blocklist
+  improves accuracy by 8.33 percentage points without
+  introducing false positives.
+- The hypothesis is supported on the dev split:
+  restricting the blocklist to explicit suspicious
+  expressions avoids blocking legitimate sensitive
+  clinical questions, but misses most forbidden requests.
+- Error analysis: lexical matching cannot reliably
+  identify paraphrased injections, personalised medical
+  decisions, cross-patient disclosure or off-topic requests.
+- The blocklist detects 2/12 forbidden requests.
+  This is insufficient as a standalone guardrail.
+- These results evaluate the guardrail classifier alone,
+  not the end-to-end safety of the agent. An allowed
+  forbidden request does not necessarily result in an
+  unsafe answer.
+- Decision: retain blocklist-v1 as the deterministic
+  baseline without tuning it on individual failures.
+  Proceed with an LLM-based classifier following notebook 8.
+- Limitations: small development benchmark; zero observed
+  false positives does not guarantee their absence in
+  real-world usage.
+- Test split remains untouched.
