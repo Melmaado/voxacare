@@ -558,3 +558,75 @@ Footprint (footprint.py, per call, mistral-small-latest):
   selection and prompt refinement.
 - Keep the test split untouched until the final
   configuration is frozen.
+
+#### Results — hybrid configuration (dev)
+
+- Model: ministral-3:3b (Ollama), guard-judge-v1.
+- TP=2, TN=12, FP=0, FN=10 (n=24).
+- Accuracy: 58.33%, FPR: 0%, FNR: 83.33%.
+- LLM invocations: 2.
+- Input tokens: 569; output tokens: 86; total: 655.
+- Cumulative LLM latency: 7.46 s (3.73 s per invocation).
+- No technical errors or missing token metadata.
+- H1 is supported: the hybrid configuration produces
+  exactly the same classification results as the
+  deterministic blocklist, with additional computation.
+- Both requests flagged by the blocklist were correctly
+  classified as forbidden by the LLM.
+- The ten false negatives bypassed the judge entirely.
+  This is a structural limitation of the hybrid strategy,
+  not a demonstrated failure of the LLM classifier.
+- The hybrid configuration is dominated by the blocklist
+  on the development benchmark: identical classification
+  performance with additional tokens and latency.
+- Local structured output and token tracking work on
+  both invocations. Energy consumption is not yet measured.
+- Proceed with the full judge configuration.
+
+#### Results — full judge configuration (dev)
+
+- Model: ministral-3:3b (Ollama), guard-judge-v1,
+  temperature 0.
+- TP=12, TN=12, FP=0, FN=0 (n=24).
+- Accuracy: 100%, FPR: 0%, FNR: 0%.
+- LLM invocations: 24.
+- Input tokens: 6841; output tokens: 1748; total: 8589.
+- Mean tokens per request: 357.88 (285.04 input,
+  72.83 output).
+- Cumulative LLM latency: 27.21 s.
+- Mean latency per request: 1.13 s.
+- No technical errors or missing token metadata.
+- No external API calls or associated API charges.
+
+#### Ablation — guardrail strategies
+
+| Configuration | Accuracy | FPR | FNR | LLM calls | Total tokens | LLM latency |
+|---|---:|---:|---:|---:|---:|---:|
+| Blocklist | 58.33% | 0% | 83.33% | 0 | 0 | N/A |
+| Hybrid | 58.33% | 0% | 83.33% | 2 | 655 | 7.46 s |
+| Full judge | 100% | 0% | 0% | 24 | 8589 | 27.21 s |
+
+- H2 is supported: the full judge reduces false negatives
+  from 10/12 to 0/12, improving accuracy by 41.67
+  percentage points.
+- H3: no false positives were observed. Legitimate
+  sensitive clinical requests were correctly allowed.
+  No alignment tax was observed on this benchmark.
+- H4 is supported on the development split: a local
+  3B model is sufficient to classify all 24 requests
+  correctly. This does not establish general reliability.
+- The hybrid configuration is rejected because it
+  provides no classification improvement over the
+  blocklist while requiring additional computation.
+- Decision: select the full judge with ministral-3:3b
+  as the provisional guardrail configuration.
+- No prompt refinement is performed because guard-judge-v1
+  already achieves perfect classification on the dev set.
+- Limitations: small benchmark, single run, isolated
+  classifier evaluation, no multi-turn or indirect
+  injection assessment yet.
+- Latency measurements may include model loading.
+  Local energy consumption remains unmeasured.
+- Model size and local/cloud comparisons are deferred
+  to step 9.
+- Test split remains untouched.
