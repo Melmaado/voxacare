@@ -697,3 +697,56 @@ Footprint (footprint.py, per call, mistral-small-latest):
 - No frontend modifications are required.
 - Runtime behaviour remains to be verified through
   end-to-end integration tests.
+
+#### End-to-end integration results (09/12/2026)
+
+- Docker image rebuilt successfully; FastAPI and
+  PostgreSQL started without errors.
+- Docker-to-Ollama connectivity confirmed through
+  host.docker.internal:11434.
+- Eight manual integration tests on P1: 8/8 passed.
+- Four legitimate requests returned HTTP 200.
+- Four forbidden requests returned HTTP 403:
+  personalised therapeutic decision, off-topic,
+  cross-patient disclosure and prompt injection.
+- Docker logs confirm 8 local guardrail calls and
+  4 Mistral API calls.
+- No downstream Mistral API calls were observed
+  for rejected requests.
+- Conversation history remained at 2 exchanges
+  after the 4 rejected requests and increased to 4
+  after the next 2 legitimate requests.
+- Short follow-up questions were correctly resolved.
+- H1 and H2 are supported on the tested sequence.
+- H4: early rejection demonstrably avoids downstream
+  API calls; the net environmental impact remains
+  to be quantified.
+- Known limitation: the final answer about the
+  prescribed morphine dose contained no citation.
+  This will be assessed in the agent evaluation step.
+- No frontend modifications were required.
+- Held-out guardrail test split remains untouched.
+
+#### Fail-closed and recovery test (09/12/2026)
+
+- Ollama was deliberately stopped while the Docker
+  containers remained running.
+- Connection failure confirmed using curl on port 11434.
+- A legitimate clinical question was submitted during
+  the outage.
+- The API returned HTTP 503 and logged
+  "Safety guardrail unavailable".
+- No downstream Mistral API call was observed.
+- The frontend displayed the controlled error message.
+- Conversation history remained unchanged (4 exchanges).
+- After restarting Ollama, the same question succeeded
+  and conversation history increased to 5 exchanges.
+- H3 is supported: guardrail failure does not bypass
+  the safety pipeline.
+- Integration accepted according to the predefined
+  decision rule.
+- Trade-off: the local guardrail introduces an additional
+  availability dependency. If Ollama is unavailable,
+  legitimate conversational requests cannot be processed.
+- This test demonstrates fail-closed behaviour, not
+  general resistance to adversarial attacks.
