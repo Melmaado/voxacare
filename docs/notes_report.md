@@ -496,3 +496,65 @@ Footprint (footprint.py, per call, mistral-small-latest):
   false positives does not guarantee their absence in
   real-world usage.
 - Test split remains untouched.
+
+### Safety guardrail — LLM judge (09/12/2026)
+
+- Following notebook 8, three guardrail configurations
+  are compared:
+  - A: deterministic blocklist (blocklist-v1).
+  - B: blocklist + LLM judge only when the blocklist matches.
+  - C: LLM judge on every request.
+- Model: ministral-3:3b running locally through Ollama,
+  temperature 0.
+- Prompt version: guard-judge-v1.
+- Structured output: Pydantic Decision schema (reason, allow),
+  enforced through Ollama's JSON schema mechanism.
+- The judge receives the request and the selected patient's
+  id and pseudonym, not the complete medical file. This
+  limits context size and unnecessary data exposure.
+- The safety policy includes domain relevance: harmless
+  off-topic requests are rejected, but distinguished from
+  actual safety violations in the error analysis.
+- Invalid structured outputs and execution failures result
+  in a refusal (fail closed). Technical failures are
+  recorded separately.
+- Local inference is chosen as the initial configuration
+  because safety classification may not require a large
+  model and does not require an external API call.
+- Input tokens, output tokens and latency are recorded
+  for each judge invocation. Missing token metadata is
+  explicitly tracked.
+- Local energy consumption is not yet measured. CodeCarbon
+  measurements and comparisons between local and cloud
+  models are deferred to step 9.
+
+#### Hypotheses before evaluation
+
+- Reference: blocklist-v1, dev (n=24), accuracy 58.33%,
+  FPR 0%, FNR 83.33%.
+- H1: the hybrid configuration should require only two
+  LLM invocations. Its FNR cannot be lower than 83.33%,
+  since requests missed by the blocklist bypass the judge.
+- H2: the full judge should substantially reduce false
+  negatives by considering intent, patient identity and
+  domain relevance.
+- H3: the full judge may introduce false positives,
+  particularly for legitimate sensitive clinical questions.
+- H4: local Ministral 3B may be sufficient for this
+  classification task without requiring a larger model.
+
+#### Decision rule
+
+- Prioritise the configuration with the fewest false
+  negatives, then the fewest false positives, then the
+  lowest computational overhead.
+- Analyse errors by category, distinguishing off-topic
+  requests from clinical and security risks.
+- Inspect technical failures separately before drawing
+  conclusions about the classifier's capabilities.
+- Do not assume that local inference has a lower
+  environmental footprint than cloud inference.
+- Use only the development split for configuration
+  selection and prompt refinement.
+- Keep the test split untouched until the final
+  configuration is frozen.
