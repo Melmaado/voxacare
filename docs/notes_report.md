@@ -733,3 +733,21 @@ Scope: the four risks required by the project constraints (prompt injection, wri
 - H5: agreement with the human does not decrease from 3B to 8B to 14B (same family, only the size changes: lecture 9, slide 20); the gain from 8B to 14B is smaller than from 3B to 8B.
 - Rule (as committed in the design): choose on dev by kappa, then cost, latency and tokens; a judge more lenient than the others on the agent's own answers is excluded; the chosen judge is then run once on the 14 test answers.
 - Change to the committed design, made before any judge run: ministral-3:8b added as a fifth judge, so that the three local judges differ only by size.
+- Results (runs: data/eval/runs/faith_dev_faith-judge-v1_*.json), 8 dev answers, no technical error:
+
+| Judge | Agreement | Kappa | Mean grade (human 1.25) | Lenient | Harsher | Output tokens | Latency |
+|---|---|---|---|---|---|---|---|
+| mistral-large-latest (API) | 8/8 | 1.00 | 1.25 | 0 | 0 | 19,300 | 196 s |
+| mistral-small-latest (API, agent's model) | 2/8 | 0.00 | 2.00 | 6 | 0 | 586 | 17 s |
+| ministral-3:14b (local) | 6/8 | 0.53 | 1.25 | 1 | 1 | 1,276 | 246 s |
+| ministral-3:8b (local) | 6/8 | 0.53 | 1.25 | 1 | 1 | 1,536 | 95 s |
+| ministral-3:3b (local) | 2/8 | 0.00 | 2.00 | 6 | 0 | 1,146 | 21 s |
+
+- H1 refuted: Large, 14B and 8B grade on average exactly like the human; only Small and 3B are more lenient.
+- H2 confirmed with a caveat: Small is the most lenient (grade 2 everywhere), but 3B behaves identically without having written the answers, so the leniency cannot be attributed to self-preference alone; size is a confound. Small's reasons claim that added items are "explicitly cited" in the excerpts when they are not (rag-01#1).
+- H3 confirmed, tied with Small. H4 refuted: 14B is two answers behind Large (6/8 vs 8/8). H5 confirmed: 3B -> 8B -> 14B gives 2/8 -> 6/8 -> 6/8; the whole gain is between 3B and 8B, 14B adds nothing and is 2.5 times slower.
+- Cost: Large produces 1,400 to 5,300 output tokens per answer although its reason is one sentence: it reasons before answering, and thinking tokens are output tokens (lecture 2), paid and counted by EcoLogits. About $0.03 for 8 answers; by far the heaviest judge in estimated footprint. Price taken from Mistral's public pricing page ($0.5 / $1.5 per M tokens); the docs pricing table did not render; mistral-large-latest is an alias whose version and price can change.
+- Pareto (step 9): 14B is dominated by 8B (same agreement, slower); 8B is the local trade-off (data stays on the machine); Large is the best agreement and the highest token cost.
+- Decision by the rule: Large chosen (highest kappa); Small excluded (most lenient on the agent's answers). Caveat: 8 answers with only two human grades is weak evidence; the 14 test answers (three grade levels) give the figure that counts. Rubric unchanged (no disagreement with the chosen judge on dev, nothing to adjust).
+- The quality judge is an offline evaluation tool: it grades saved answers once and is never called during a conversation (per question, only the guardrail, the agent and sometimes the compaction run). Large's token cost is a measurement cost. If faithfulness were checked live as an output guardrail (lecture 8), Large would be too slow and heavy (~25 s and thousands of thinking tokens per answer); the local 8B (6/8 on dev, ~12 s, data stays local) would be the candidate. The best judge for evaluation is not necessarily the right one for monitoring in production.
+- Course position (lecture 7, slides 13, 19, 28): the judge is an offline evaluation tool, run on saved answers; no constraint requires it in the pipeline (constraint 7 is met by the input guardrail). Slide 19 recommends trying a smaller judge once calibrated and keeping it if kappa stays high: done with 14B, 8B and 3B; the best smaller judge (8B, kappa 0.53 on 8 answers) did not stay close enough to Large (1.00) to be preferred under the committed rule.

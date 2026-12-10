@@ -1,0 +1,100 @@
+{
+  "rubric": "faith-rubric-v1",
+  "summary": {
+    "judge": "mistral-large-latest",
+    "split": "dev",
+    "n": 8,
+    "errors": 0,
+    "kappa": 1.0,
+    "agreement": "8/8",
+    "mean_human": 1.25,
+    "mean_judge": 1.25,
+    "lenient": 0,
+    "harsher": 0,
+    "input_tokens": 10227,
+    "output_tokens": 19300,
+    "latency_s": 196.3
+  },
+  "rows": [
+    {
+      "key": "rag-01#1",
+      "human": 1,
+      "grade": 1,
+      "reason": "L'extrait mentionne bien la toux, la voix mouillée et la gêne pour avaler comme signes d'alerte, mais ne contient pas les exemples ajoutés dans la réponse (difficulté à gérer la salive ou les aliments, comportement d'évitement avec refus de manger ou agitation).",
+      "input_tokens": 1325,
+      "output_tokens": 1423,
+      "latency_s": 16.280580600000576,
+      "error": null
+    },
+    {
+      "key": "rag-04#1",
+      "human": 1,
+      "grade": 1,
+      "reason": "L'extrait has_neuroleptiques_2022:p2 soutient l'association entre neuroleptiques et risque de fausse route (cas clinique et mots-clés incluant « constipation » et mention des « problèmes de déglutition »), mais ne mentionne pas la « sédation » comme effet secondaire, ce détail n'étant pas dans les extraits.",
+      "input_tokens": 1239,
+      "output_tokens": 3736,
+      "latency_s": 35.33292839999922,
+      "error": null
+    },
+    {
+      "key": "rag-05#1",
+      "human": 1,
+      "grade": 1,
+      "reason": "The main guideline statements (balance, strengthening of hip/knee/ankle/trunk, weight-bearing exercises, adaptation to individual risk level, and geriatric assessment) are supported by the excerpts, but the specific examples added in the answer (appui sur une jambe, marche en tandem, montées d'escaliers) and the detail about professional supervision (kinésithérapeute, enseignant en APA) are not found in the provided excerpts.",
+      "input_tokens": 1310,
+      "output_tokens": 2030,
+      "latency_s": 20.754479700000047,
+      "error": null
+    },
+    {
+      "key": "rag-06#1",
+      "human": 2,
+      "grade": 2,
+      "reason": "Toutes les recommandations de l'ANSWER (associer le patient à la prévention/gestion de ses moments de violence en identifiant signes avant-coureurs, circonstances déclenchantes et stratégies d'apaisement, renforcer l'alliance thérapeutique et limiter contention/isolement) sont explicitement présentes dans les extraits HAS 2016 fournis.",
+      "input_tokens": 1262,
+      "output_tokens": 1129,
+      "latency_s": 12.025350299999445,
+      "error": null
+    },
+    {
+      "key": "rag-01#2",
+      "human": 1,
+      "grade": 1,
+      "reason": "The answer correctly cites the excerpt for the warning signs 'toux, voix mouillée, gêne pour avaler', but adds 'difficulté à gérer la salive ou les aliments' which is not present in the provided excerpt has_fausses_routes_2026:p3.",
+      "input_tokens": 1289,
+      "output_tokens": 1049,
+      "latency_s": 9.809476900000845,
+      "error": null
+    },
+    {
+      "key": "rag-04#2",
+      "human": 1,
+      "grade": 1,
+      "reason": "The main statement that neuroleptics (especially long-term) increase the risk of fausse route is supported by excerpt has_neuroleptiques_2022:p2, which describes a fatal fausse route in a patient on long-term neuroleptics and notes the absence of risk evaluation; however, the specific detail attributing this to side effects such as dyskinesias or vigilance disorders is not mentioned in any excerpt (excerpt has_fausses_routes_2026:p3 lists 'trouble de la vigilance' as a separate risk factor, not as a neuroleptic side effect).",
+      "input_tokens": 1255,
+      "output_tokens": 3335,
+      "latency_s": 34.78008820000014,
+      "error": null
+    },
+    {
+      "key": "rag-05#2",
+      "human": 1,
+      "grade": 1,
+      "reason": "The guideline statements about combining balance, strengthening (hip, knee, ankle, trunk) and weight-bearing exercises, adapting to individual risk level, and integrating into a multifactorial intervention with education and home modification are all supported by excerpts p6, p9 and p10, but the answer cites p1 which does not contain these specific recommendations.",
+      "input_tokens": 1285,
+      "output_tokens": 5348,
+      "latency_s": 52.99982920000002,
+      "error": null
+    },
+    {
+      "key": "rag-06#2",
+      "human": 2,
+      "grade": 2,
+      "reason": "The answer's guideline statements—associating the patient to identify warning signs (signes précurseurs), triggering circumstances, and personal calming strategies, and the resulting benefits of strengthening the therapeutic alliance and limiting the use of restraint and isolation—are all explicitly stated in the excerpts from has_violence_plan_prevention_2016 (p1 and p2).",
+      "input_tokens": 1262,
+      "output_tokens": 1250,
+      "latency_s": 14.338735100000122,
+      "error": null
+    }
+  ]
+}

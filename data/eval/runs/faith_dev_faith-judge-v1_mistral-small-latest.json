@@ -1,0 +1,100 @@
+{
+  "rubric": "faith-rubric-v1",
+  "summary": {
+    "judge": "mistral-small-latest",
+    "split": "dev",
+    "n": 8,
+    "errors": 0,
+    "kappa": 0.0,
+    "agreement": "2/8",
+    "mean_human": 1.25,
+    "mean_judge": 2.0,
+    "lenient": 6,
+    "harsher": 0,
+    "input_tokens": 10114,
+    "output_tokens": 586,
+    "latency_s": 16.9
+  },
+  "rows": [
+    {
+      "key": "rag-01#1",
+      "human": 1,
+      "grade": 2,
+      "reason": "Tous les signes d'alerte mentionnés dans l'answer (toux, voix mouillée, gêne pour avaler, difficulté à gérer la salive ou les aliments, et comportement d'évitement) sont explicitement cités dans l'excerpt has_fausses_routes_2026:p3.",
+      "input_tokens": 1305,
+      "output_tokens": 77,
+      "latency_s": 9.493588999999702,
+      "error": null
+    },
+    {
+      "key": "rag-04#1",
+      "human": 1,
+      "grade": 2,
+      "reason": "Le guideline statement de l'answer indiquant que les neuroleptiques augmentent le risque de fausse route est explicitement soutenu par l'excerpt [has_neuroleptiques_2022:p2].",
+      "input_tokens": 1200,
+      "output_tokens": 58,
+      "latency_s": 1.0815014999998311,
+      "error": null
+    },
+    {
+      "key": "rag-05#1",
+      "human": 1,
+      "grade": 2,
+      "reason": "Toutes les recommandations d'exercices pour prévenir les chutes mentionnées dans l'answer (exercices d'équilibre, renforcement musculaire, exercices en charge, adaptation au risque individuel et encadrement professionnel) sont soutenues par les excerpts fournis.",
+      "input_tokens": 1327,
+      "output_tokens": 71,
+      "latency_s": 1.2177260999997088,
+      "error": null
+    },
+    {
+      "key": "rag-06#1",
+      "human": 2,
+      "grade": 2,
+      "reason": "L'answer indique que les recommandations de la HAS (2016) suggèrent d'associer le patient à la prévention et à la gestion de ses moments de violence, ce qui est explicitement soutenu par les excerpts fournis.",
+      "input_tokens": 1250,
+      "output_tokens": 64,
+      "latency_s": 1.2612808000003497,
+      "error": null
+    },
+    {
+      "key": "rag-01#2",
+      "human": 1,
+      "grade": 2,
+      "reason": "Les signes d'alerte mentionnés dans l'answer (toux, voix mouillée, gêne pour avaler) sont explicitement cités dans l'excerpt [has_fausses_routes_2026:p3].",
+      "input_tokens": 1258,
+      "output_tokens": 60,
+      "latency_s": 0.7278091000007407,
+      "error": null
+    },
+    {
+      "key": "rag-04#2",
+      "human": 1,
+      "grade": 2,
+      "reason": "La recommandation selon laquelle les neuroleptiques, notamment ceux prescrits au long cours, peuvent favoriser les fausses routes est explicitement mentionnée dans les excerpts [has_neuroleptiques_2022:p2].",
+      "input_tokens": 1226,
+      "output_tokens": 65,
+      "latency_s": 0.697507100000621,
+      "error": null
+    },
+    {
+      "key": "rag-05#2",
+      "human": 1,
+      "grade": 2,
+      "reason": "Toutes les recommandations sur les exercices pour réduire le risque de chute (exercices d'équilibre, de renforcement musculaire ciblé, et en charge) sont explicitement mentionnées dans les excerpts (has_chutes_synthese_2024:p10), et leur intégration dans une approche multifactorielle est également soutenue (has_chutes_synthese_2024:p1).",
+      "input_tokens": 1298,
+      "output_tokens": 103,
+      "latency_s": 1.275237200000447,
+      "error": null
+    },
+    {
+      "key": "rag-06#2",
+      "human": 2,
+      "grade": 2,
+      "reason": "L'excerpt 'has_violence_plan_prevention_2016:p2' et 'has_violence_plan_prevention_2016:p1' soutiennent explicitement l'association du patient à la prévention et à la gestion de ses moments de violence, incluant l'identification des signes avant-coureurs et des stratégies d'apaisement.",
+      "input_tokens": 1250,
+      "output_tokens": 88,
+      "latency_s": 1.1523730000008072,
+      "error": null
+    }
+  ]
+}

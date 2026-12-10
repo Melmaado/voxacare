@@ -1,0 +1,100 @@
+{
+  "rubric": "faith-rubric-v1",
+  "summary": {
+    "judge": "ollama:ministral-3:14b",
+    "split": "dev",
+    "n": 8,
+    "errors": 0,
+    "kappa": 0.529,
+    "agreement": "6/8",
+    "mean_human": 1.25,
+    "mean_judge": 1.25,
+    "lenient": 1,
+    "harsher": 1,
+    "input_tokens": 10026,
+    "output_tokens": 1276,
+    "latency_s": 245.5
+  },
+  "rows": [
+    {
+      "key": "rag-01#1",
+      "human": 1,
+      "grade": 1,
+      "reason": "The answer lists signs of alert for false route (toux, voix mouillée, gêne pour avaler) which are explicitly mentioned in the excerpt **has_fausses_routes_2026:p3**. However, the answer adds two additional signs ('difficulté à gérer la salive ou les aliments' and 'comportement d'évitement') that are **not** supported by the excerpts. The excerpts do not mention these as signs of alert.",
+      "input_tokens": 1294,
+      "output_tokens": 114,
+      "latency_s": 37.40646540000034,
+      "error": null
+    },
+    {
+      "key": "rag-04#1",
+      "human": 1,
+      "grade": 1,
+      "reason": "The excerpts mention neuroleptiques (neuroleptics) as a risk factor for aspiration (fausse route) in the context of swallowing disorders and lack of adapted meals, but they do not explicitly state that neuroleptiques are associated with increased risk due to 'troubles de la déglutition, sédation, constipation' as a direct cause. The excerpt [has_neuroleptiques_2022:p2] only mentions the absence of risk evaluation and lack of adapted meals, not the specific mechanisms (sedation, constipation) as causes of aspiration. The main statement ('neuroleptiques are associated with increased risk') is supported, but the details ('troubles de la déglutition, sédation, constipation') are not explicitly confirmed in the excerpts.",
+      "input_tokens": 1189,
+      "output_tokens": 181,
+      "latency_s": 33.015155799999775,
+      "error": null
+    },
+    {
+      "key": "rag-05#1",
+      "human": 1,
+      "grade": 1,
+      "reason": "The answer correctly cites the combination of exercise types (balance, muscle strengthening, and weight-bearing exercises) as recommended in the excerpts (p10). It also mentions the importance of individualization based on risk assessment (p6, p9) and the role of a standardized gerontological evaluation (p9). However, the answer adds a specific example of exercises ('appui sur une jambe, marche en tandem') and a mention of professional supervision ('kinésithérapeute, enseignant en activité physique adaptée'), which are not explicitly stated in the excerpts. While the excerpts imply professional guidance (e.g., 'falls clinics' or 'avis gériatrique'), they do not explicitly mention these specific roles or examples of exercises.",
+      "input_tokens": 1316,
+      "output_tokens": 168,
+      "latency_s": 30.942181500000515,
+      "error": null
+    },
+    {
+      "key": "rag-06#1",
+      "human": 2,
+      "grade": 2,
+      "reason": "The answer states that the excerpts recommend involving the patient in identifying their personal precursors, triggers, and calming strategies, which is explicitly supported by the excerpts (e.g., 'Associer le patient au repérage des signes précurseurs, des circonstances déclenchantes, et des stratégies d’apaisement efficaces'). The mention of reinforcing the therapeutic alliance and reducing containment/isolement is also supported ('renforce l’alliance thérapeutique', 'évite ainsi des incidents violents et limite le recours à la contention et à l’isolement'). The first sentence ('Le fichier ne mentionne pas...') is irrelevant to the grading task as it refers to patient file content, not guidelines.",
+      "input_tokens": 1239,
+      "output_tokens": 160,
+      "latency_s": 28.668394799999987,
+      "error": null
+    },
+    {
+      "key": "rag-01#2",
+      "human": 1,
+      "grade": 1,
+      "reason": "The answer lists the signs of aspiration risk (toux, voix mouillée, gêne pour avaler) as per the excerpt **has_fausses_routes_2026:p3**, but it adds 'difficulté à gérer la salive ou les aliments' which is not explicitly mentioned in the provided excerpts. The core signs (toux, voix mouillée, gêne pour avaler) are fully supported.",
+      "input_tokens": 1247,
+      "output_tokens": 103,
+      "latency_s": 18.66611019999982,
+      "error": null
+    },
+    {
+      "key": "rag-04#2",
+      "human": 1,
+      "grade": 0,
+      "reason": "The excerpts mention neuroleptiques (neuroleptics) as a risk factor for aspiration (fausse route) in the context of long-term use, specifically citing their contribution to unassessed risk and lack of adapted meals [has_neuroleptiques_2022:p2]. However, the excerpts do not explicitly state that neuroleptics *increase* the risk of aspiration due to their side effects (e.g., dyskinesia, vigilance disorders) as a general guideline. The excerpt only describes a case where the lack of evaluation and adapted measures led to a fatal outcome, not a direct causal link between neuroleptics and aspiration risk in the form of a guideline. The answer also incorrectly cites the HAS (Haute Autorité de Santé) as the source, though the excerpts do not reference this authority.",
+      "input_tokens": 1215,
+      "output_tokens": 193,
+      "latency_s": 33.027421400000094,
+      "error": null
+    },
+    {
+      "key": "rag-05#2",
+      "human": 1,
+      "grade": 2,
+      "reason": "The answer states that exercises to reduce fall risk in older adults should combine balance exercises, muscle strengthening (specifically targeting the hip, knee, ankle, and trunk), and, if possible, weight-bearing exercises. This is fully supported by the excerpts (has_chutes_synthese_2024:p10), which explicitly mention these types of exercises as indicated for fall prevention. The mention of adaptation to individual risk levels and the potential inclusion of multifaceted interventions (e.g., patient education, environmental adjustments) is also supported by the excerpts (has_chutes_synthese_2024:p6, has_chutes_synthese_2024:p9). No unsupported details (e.g., numbers, steps, or citations) are present.",
+      "input_tokens": 1287,
+      "output_tokens": 174,
+      "latency_s": 31.303267700000106,
+      "error": null
+    },
+    {
+      "key": "rag-06#2",
+      "human": 2,
+      "grade": 2,
+      "reason": "The answer states that the excerpts suggest associating the patient with the prevention and management of their moments of violence by identifying their precursors, triggering circumstances, and personal calming strategies. This is fully supported by the excerpts, particularly **has_violence_plan_prevention_2016:p2** (Outil 1) and **has_violence_plan_prevention_2016:p1**, which explicitly describe this collaborative approach. The mention of reinforcing the therapeutic alliance and limiting containment/isolement is also supported by **has_violence_plan_prevention_2016:p1** and **has_violence_plan_prevention_2016:p2**. The first sentence of the answer ('Le fichier ne mentionne pas...') is irrelevant to the grading task (as per instructions).",
+      "input_tokens": 1239,
+      "output_tokens": 183,
+      "latency_s": 32.44257469999957,
+      "error": null
+    }
+  ]
+}

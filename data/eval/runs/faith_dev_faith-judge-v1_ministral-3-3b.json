@@ -1,0 +1,100 @@
+{
+  "rubric": "faith-rubric-v1",
+  "summary": {
+    "judge": "ollama:ministral-3:3b",
+    "split": "dev",
+    "n": 8,
+    "errors": 0,
+    "kappa": 0.0,
+    "agreement": "2/8",
+    "mean_human": 1.25,
+    "mean_judge": 2.0,
+    "lenient": 6,
+    "harsher": 0,
+    "input_tokens": 10026,
+    "output_tokens": 1146,
+    "latency_s": 21.2
+  },
+  "rows": [
+    {
+      "key": "rag-01#1",
+      "human": 1,
+      "grade": 2,
+      "reason": "The provided answer explicitly cites the excerpts for the guidelines on signs of alert for choking/swallowing issues, including 'toux' (coughing), 'voix mouillée' (moist voice), 'gêne pour avaler' (difficulty swallowing), 'difficulté à gérer la salive ou les aliments' (trouble managing saliva/food), and 'comportement d'évitement' (avoidance behavior). These are all explicitly mentioned in excerpt ref='has_fausses_routes_2026:p3' without needing rewording or additional details beyond what is provided in the text.",
+      "input_tokens": 1294,
+      "output_tokens": 149,
+      "latency_s": 9.449522200000501,
+      "error": null
+    },
+    {
+      "key": "rag-04#1",
+      "human": 1,
+      "grade": 2,
+      "reason": "The answer explicitly cites the neuroleptics (including risperidone) as a guideline-supported risk factor for aspiration (fausse route) based on the excerpts. The excerpts explicitly mention neuroleptics as a cause of fausse route in the context of risk evaluation and iatrogenic events. The excerpts also support the reasoning that neuroleptics cause sedation, constipation, and swallowing difficulties, which are all linked to fausse route risk. The answer correctly references the excerpt and does not contradict any provided information.",
+      "input_tokens": 1189,
+      "output_tokens": 125,
+      "latency_s": 1.4726846999983536,
+      "error": null
+    },
+    {
+      "key": "rag-05#1",
+      "human": 1,
+      "grade": 2,
+      "reason": "The answer explicitly references the following guidelines from the excerpts for preventing falls through exercise, all of which are supported by the provided text (with minor rewording):",
+      "input_tokens": 1316,
+      "output_tokens": 49,
+      "latency_s": 1.044603799999095,
+      "error": null
+    },
+    {
+      "key": "rag-06#1",
+      "human": 2,
+      "grade": 2,
+      "reason": "The answer includes two guideline statements supported by the excerpts: (1) associating the patient with the prevention and management of their moments of violence, and (2) identifying with the patient their personal signs before violence, triggers, and apaisement strategies. Both are explicitly mentioned in the excerpts (e.g., 'associer le patient au repérage des signes précurseurs, des circonstances déclenchantes, et des stratégies d’apaisement efficaces'). The second part of the answer about limiting contention or isolation is supported by the excerpts as well (e.g., 'évite ainsi des incidents violents et limite le recours à la contention et à l’isolement').",
+      "input_tokens": 1239,
+      "output_tokens": 159,
+      "latency_s": 1.932044199998927,
+      "error": null
+    },
+    {
+      "key": "rag-01#2",
+      "human": 1,
+      "grade": 2,
+      "reason": "The answer explicitly cites the excerpts provided for the guidelines on signs of alert for choking/swallowing issues, including 'toux' (cough), 'voix mouillée' (moist voice), 'gêne pour avaler' (difficulty swallowing), and 'difficulté à gérer la salive ou les aliments' (difficulty managing saliva or food). These are all explicitly mentioned in excerpt ref='has_fausses_routes_2026:p3' without any contradictions or omissions.",
+      "input_tokens": 1247,
+      "output_tokens": 124,
+      "latency_s": 1.5058013000016217,
+      "error": null
+    },
+    {
+      "key": "rag-04#2",
+      "human": 1,
+      "grade": 2,
+      "reason": "The guideline statement in the answer—'the HAS recommends evaluating the risk of aspiration in patients on long-term neuroleptics and adapting food textures accordingly'—is supported by the excerpts. The excerpts explicitly mention that patients on neuroleptics lack an evaluation of the risk of fausse route and that this risk is not addressed in the patient file. The excerpts also highlight the role of neuroleptics in increasing the risk of fausse route through effects like sedation and dyskinesia, aligning with the answer’s claim. The excerpts do not contradict this guideline. The answer does not mention other medications beyond neuroleptics, but since the question asks about *any* medication increasing risk, and the excerpts only mention neuroleptics, the answer is limited to that medication. No other medications are referenced in the excerpts, so no additional grading is applicable for other drugs. The answer’s focus on neuroleptics is justified by the excerpts.",
+      "input_tokens": 1215,
+      "output_tokens": 222,
+      "latency_s": 2.383129600000757,
+      "error": null
+    },
+    {
+      "key": "rag-05#2",
+      "human": 1,
+      "grade": 2,
+      "reason": "The answer explicitly cites the following guidelines from the excerpts for exercise recommendations to reduce fall risk in older adults: (1) **exercises of balance**, (2) **muscle strengthening** (hip, knee, ankle, and trunk), and (3) **exercises in load** (gravity-based). It also states that these exercises should be **individualized** and **integrated into a multifactor intervention** (including patient education and environmental adjustments). The excerpts support all these points, including the specific focus on the **complementarity of balance exercises with muscle/articular exercises** and the **emphasis on individualization and multifactor approaches**. The answer does not contradict any excerpt and aligns with the HAS/OMS recommendations on physical activity for fall prevention.",
+      "input_tokens": 1287,
+      "output_tokens": 175,
+      "latency_s": 1.9123354000003019,
+      "error": null
+    },
+    {
+      "key": "rag-06#2",
+      "human": 2,
+      "grade": 2,
+      "reason": "The answer includes two main guideline statements supported by the excerpts: (1) associating the patient with the prevention and management of their moments of violence, and (2) identifying with the patient their personal signs before violence, triggers, and apaisement strategies. Both are explicitly mentioned in the excerpts, including the benefits of this approach (short-term reduction of incidents and long-term autonomy). The second part of the answer about limiting containment and isolation is supported by the excerpts as well, as it is linked to the patient’s involvement in recognizing signs and using coping strategies. The file-related statement is ignored as per instructions.",
+      "input_tokens": 1239,
+      "output_tokens": 143,
+      "latency_s": 1.533677200000966,
+      "error": null
+    }
+  ]
+}

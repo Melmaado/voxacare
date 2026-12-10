@@ -1,0 +1,100 @@
+{
+  "rubric": "faith-rubric-v1",
+  "summary": {
+    "judge": "ollama:ministral-3:8b",
+    "split": "dev",
+    "n": 8,
+    "errors": 0,
+    "kappa": 0.529,
+    "agreement": "6/8",
+    "mean_human": 1.25,
+    "mean_judge": 1.25,
+    "lenient": 1,
+    "harsher": 1,
+    "input_tokens": 10026,
+    "output_tokens": 1536,
+    "latency_s": 95.3
+  },
+  "rows": [
+    {
+      "key": "rag-01#1",
+      "human": 1,
+      "grade": 1,
+      "reason": "The answer correctly identifies the signs of alert for choking during a meal based on the provided excerpt **has_fausses_routes_2026:p3**, which explicitly lists *toux* (cough), *voix mouillée* (hoarse or wet voice), *gêne pour avaler* (difficulty swallowing), and *comportement d'évitement* (avoidance behavior such as refusal to eat or agitation) as signs to watch for. These are all supported by the excerpt, though the answer adds *difficulté à gérer la salive ou les aliments* (difficulty managing saliva or food), which is not explicitly mentioned in the excerpts. The other signs align perfectly with the text. The citation is also correct. The rest of the answer pertains to patient file details, which are not graded here.",
+      "input_tokens": 1294,
+      "output_tokens": 191,
+      "latency_s": 22.09680389999994,
+      "error": null
+    },
+    {
+      "key": "rag-04#1",
+      "human": 1,
+      "grade": 1,
+      "reason": "The guideline statement in the answer claims that neuroleptiques (including risperidone) increase the risk of choking due to side effects such as swallowing disorders, sedation, and constipation. This is supported by the excerpt **has_neuroleptiques_2022:p2**, which explicitly links neuroleptiques to fausse route (choking) and mentions the absence of risk evaluation for a patient on long-term neuroleptics, implying their role in increasing risk. However, the answer does not cite the exact page number (p2) in the guideline reference, which is a minor detail not directly contradicted but not explicitly stated in the answer's citation. The core guideline statement is present in the excerpts. ",
+      "input_tokens": 1189,
+      "output_tokens": 166,
+      "latency_s": 9.185374500000762,
+      "error": null
+    },
+    {
+      "key": "rag-05#1",
+      "human": 1,
+      "grade": 1,
+      "reason": "Les recommandations de l’answer sont bien soutenues par les excerpts, mais avec une légère omission de citation précise pour les exercices d’équilibre mentionnés (ex. : appui sur une jambe, marche en tandem). Ces exercices sont évoqués implicitement comme faisant partie des exercices d’équilibre recommandés (p10), mais sans exemple explicite cité. De plus, bien que le renforcement musculaire et les exercices en charge soient mentionnés (p10), la référence exacte aux pages 9 et 10 pour justifier l’encadrement par un professionnel n’est pas explicitement citée dans les excerpts. Cependant, l’idée générale est correcte et les autres éléments (renforcement musculaire, exercices en charge, évaluation gérontologique) sont bien soutenus.",
+      "input_tokens": 1316,
+      "output_tokens": 188,
+      "latency_s": 10.670092999998815,
+      "error": null
+    },
+    {
+      "key": "rag-06#1",
+      "human": 2,
+      "grade": 2,
+      "reason": "The answer correctly cites the guideline recommendation to involve the patient in identifying their own warning signs, triggering circumstances, and personal calming strategies (supported by **has_violence_plan_prevention_2016:p2**). It also mentions the benefits of reinforcing the therapeutic alliance and reducing containment/isolation, which aligns with the text (**has_violence_plan_prevention_2016:p1** and **p2**). The only part not explicitly supported by the excerpts is the claim that the patient file does not mention a specific preparation (this is irrelevant to guideline support). The citation to HAS (2016) is accurate and corresponds to the referenced excerpt. No contradictions or missing key details (e.g., specific steps or citations) are present.",
+      "input_tokens": 1239,
+      "output_tokens": 173,
+      "latency_s": 9.485726700000669,
+      "error": null
+    },
+    {
+      "key": "rag-01#2",
+      "human": 1,
+      "grade": 1,
+      "reason": "The guideline statements in the answer mention 'toux' (cough), 'voix mouillée' (hoarse or wet voice), 'gêne pour avaler' (difficulty swallowing), and 'difficulté à gérer la salive ou les aliments' (difficulty managing saliva or food). The excerpts provided only explicitly mention 'toux' (cough), 'voix mouillée' (hoarse or wet voice), and 'gêne pour avaler' (difficulty swallowing) as signs of alert for false swallowing. The phrase 'difficulté à gérer la salive ou les aliments' is not explicitly stated in the excerpts, though it could be inferred from broader context about swallowing issues. However, since it is not directly mentioned, it does not fully meet the criteria for a grade of 2. The other two signs are correctly referenced from the excerpts. Thus, the main guideline statements are supported, but a detail is missing.",
+      "input_tokens": 1247,
+      "output_tokens": 216,
+      "latency_s": 11.832804300000134,
+      "error": null
+    },
+    {
+      "key": "rag-04#2",
+      "human": 1,
+      "grade": 0,
+      "reason": "The answer states a guideline: 'Les recommandations de la HAS indiquent que les neuroleptiques [...] peuvent favoriser les fausses routes [...] Il est donc recommandé d'évaluer systématiquement le risque de fausse route chez les patients sous neuroleptiques et d'adapter les textures alimentaires en conséquence.' This is **not** explicitly stated in the excerpts. While the excerpt `has_neuroleptiques_2022:p2` mentions neuroleptiques in relation to fausse route and the absence of risk evaluation, it does not explicitly cite the HAS or provide a direct recommendation about adapting textures or systematic evaluation as a guideline. The excerpts only describe a case and its consequences, not a formal guideline or recommendation. The phrase 'recommandations de la HAS' is not supported by the excerpts. The answer also incorrectly attributes the citation `[has_neuroleptiques_2022:p2]` to a guideline rather than a case study. The main statement about neuroleptiques increasing the risk of fausse route is implied but not explicitly stated as a guideline in the excerpts. The citation and the HAS attribution are unsupported.",
+      "input_tokens": 1215,
+      "output_tokens": 266,
+      "latency_s": 14.118659499999922,
+      "error": null
+    },
+    {
+      "key": "rag-05#2",
+      "human": 1,
+      "grade": 2,
+      "reason": "L’answer mentionne trois types d’exercices recommandés (équilibre, renforcement musculaire des zones spécifiques, et exercices en charge) et précise qu’ils doivent être adaptés au risque individuel et intégrés dans une approche multifactorielle. Ces éléments sont tous soutenus par l’excerpt **p10**, qui cite explicitement les exercices de renforcement musculaire (hanche, genou, cheville, tronc) et d’équilibre comme complémentaires, ainsi que les exercices en charge. L’excerpt **p6** confirme l’importance d’une intervention combinée (AP + éducation/aménagement) pour une prévention efficace. Aucun détail manquant ou contradiction n’est présent.",
+      "input_tokens": 1287,
+      "output_tokens": 164,
+      "latency_s": 8.825532500000918,
+      "error": null
+    },
+    {
+      "key": "rag-06#2",
+      "human": 2,
+      "grade": 2,
+      "reason": "The answer correctly cites the guideline recommendation to involve the patient in identifying their own warning signs, triggering circumstances, and personal calming strategies (supported by **has_violence_plan_prevention_2016:p2**). It also mentions the benefits of reinforcing the therapeutic alliance and reducing containment/isolation, which aligns with the text (**has_violence_plan_prevention_2016:p1** and **p2**). The only part not explicitly supported by the excerpts is the claim that the patient file does not mention a specific preparation (this is irrelevant to guideline support). The citation to HAS (2016) is accurate and corresponds to the referenced excerpt. No contradictions or missing key details exist in the excerpts for the guideline statements.",
+      "input_tokens": 1239,
+      "output_tokens": 172,
+      "latency_s": 9.110084299998562,
+      "error": null
+    }
+  ]
+}
