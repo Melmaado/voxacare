@@ -850,3 +850,25 @@ Scope: the four risks required by the project constraints (prompt injection, wri
 - Two locations for the API (lecture 9, slide 13): Sweden, the EcoLogits default (35 gCO2e/kWh), and Belgium (150). Only the electricity part changes, the hardware part stays the same. The local guardrail always runs on the Belgian grid.
 - Input tokens: EcoLogits ignores them. Range from lecture 9 (slide 14): one output token costs as much as 145 input tokens (low) or 11 (high). These ratios come from other models and servers: an order of magnitude only.
 - Comparison: 96.7 gCO2/km, average of new cars registered in Europe in 2025 (EEA, provisional data, exhaust emissions only).
+- Results (src/footprint_report.py, run: data/eval/runs/footprint_projection.json; assumptions committed in c0788b8):
+
+| Request | Input / output tokens | Wh | Wh with input tokens | gCO2e, API in Sweden | gCO2e, API in Belgium |
+|---|---|---|---|---|---|
+| dictation | 1,413 / 156 | 0.036 | 0.038-0.066 | 0.0020 | 0.0062 |
+| simple question | 4,163 / 152 | 0.035 | 0.042-0.118 | 0.0036 | 0.0060 |
+| question with a tool | 7,852 / 236 | 0.056 | 0.069-0.222 | 0.0050 | 0.0098 |
+| refused question | 475 / 68 | 0.015 | 0.015 (measured) | 0.0022 | 0.0022 |
+
+| One year | kWh | kWh with input tokens | gCO2e, API in Sweden | gCO2e, API in Belgium | API cost |
+|---|---|---|---|---|---|
+| unit, 25 beds | 1.81 | 2.0-4.7 | 133 | 310 | 21 EUR |
+| unit, 2 dictations per day | 1.48 | 1.7-4.1 | 114 | 254 | 18 EUR |
+| unit, 6 dictations per day | 2.80 | 3.1-6.6 | 188 | 479 | 28 EUR |
+| hospital, 255 beds | 18.5 | 20.8-48.4 | 1,355 | 3,167 | 210 EUR |
+
+- Comparison: one unit for one year equals 1.4 km (API in Sweden) to 3.2 km (Belgium) with an average new car; the whole hospital, 14 to 33 km.
+- Reading: the location changes the result more (x2.3) than the number of dictations (2 to 6: x1.6 in Sweden, x1.9 in Belgium). Input tokens could multiply the energy of one agent call by 1.3 to 5, because it reads about 3,700 tokens and writes 84. The order of magnitude holds (a few kWh per unit and per year), not the digits.
+- The local guardrail weighs about 40 g of the 133 g (30 %) when the API is in Sweden. The same model through the API would weigh about 3 g (EcoLogits, a different perimeter). It was chosen for latency and independence from an external service, not for its footprint.
+- Development versus usage: the 1,655 logged API calls used 177 Wh and 10.2 gCO2e, about 28 days of one unit. The 21 calls to Mistral Large as a judge are 83 % of that energy (148 Wh) and about 23 days of one unit in gCO2e. Evaluation has a footprint too: a large reasoning judge should be used rarely.
+- Limits: the volumes are assumptions; query embeddings (mistral-embed) are not logged; local calls made during development, model training, the network and the caregivers' devices are not counted; the laptop's idle consumption and manufacture are excluded, while EcoLogits includes a share of the server's manufacture. Water and materials are not projected: with EcoLogits, Sweden is better for carbon but worse for water (lecture 9, slide 13), and materials come mostly from making the servers (slide 11).
+- Rebound effect: the footprint per unit is small, so the risk is growth in use. Easier dictation can mean more and longer entries, which the agent then reads again at every question; a cheap assistant invites more questions, larger models, or features that run continuously. Sobriety choices: dictation and questions only on demand, the smallest model that passes the benchmark, compaction and archiving to bound the context, and no large model in production.
