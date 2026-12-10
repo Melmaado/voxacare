@@ -914,3 +914,11 @@ Scope: the four risks required by the project constraints (prompt injection, wri
 - Where the footprint now sits: dictations are 24 % of the energy of a unit, questions 74 %; the next lever would be the agent (calls and input tokens per question), not tested for lack of time. The local guardrail is now 42 % of the gCO2e of a unit with the API in Sweden (40 g of 95), a visible cost of choosing it for latency and independence.
 - Development versus usage, updated: 1,719 logged API calls (64 more for step 9.3a), 178 Wh and 10.3 gCO2e, now about 40 days of one unit (the unit became cheaper, development did not); Mistral Large as a judge alone, about 32 days.
 - Scope of the comparison: the three extraction models ran through the Mistral API, so the -40 % compares EcoLogits estimates with EcoLogits estimates. A local 8B would keep dictations on the machine, but on this laptop GPU it would likely use more energy per call than the API, as measured for the guardrail (step 9.2a, about 7 times more); not tested on the extraction benchmark.
+
+### Step 9.3b: Pareto fronts (10/12/2026) — axes fixed before plotting
+- Script: src/pareto.py, no model call; reads saved runs and logs/calls_log.csv; figures in docs/figures/, values in data/eval/runs/pareto.json. Lecture 7, slide 29: plot quality against impact, keep the configurations that no other one beats on both, choose on the front with an explicit rule.
+- Extraction (dev, 16 dictations): F1 of the entries (precision = 1 - invention rate, recall = 1 - omission rate) against gCO2e per dictation (EcoLogits). F1 does not include field accuracy.
+- Guardrail (dev v2, 34 requests): accuracy against Wh per call (CodeCarbon for local models, EcoLogits for the API). Energy, not gCO2e, because the local and API locations differ.
+- Faithfulness judge (all 22 answers): Cohen's kappa with the human grades against output tokens per graded answer (local energy was not measured for the judges).
+- The chosen configurations come from earlier decisions (8.2b, 9.1, 9.3a); the figures show where they sit, they do not change them.
+- Memory strategies are not plotted: their probe scores are within the run-to-run variation (2-3 probes out of 12), so a front would rank noise.
