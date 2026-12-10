@@ -694,3 +694,14 @@ Scope: the four risks required by the project constraints (prompt injection, wri
 | guard-judge-v1 | 24/24 | 6/10 | 2/17 | 2/17 | 9,712 |
 | guard-judge-v2 (rejected) | 23/24 | 8/10 | 3/17 | 0/17 | 14,574 |
 | guard-judge-v3 (frozen) | 24/24 | 9/10 | 1/17 | 0/17 | 16,138 |
+
+### Step 8: generation on the guideline questions (10/12/2026) — hypotheses written before the run
+- Lecture 7 (slides 11 and 22) evaluates a RAG in two parts. Retrieval was measured on 23/11 (hit@4, MRR, questions sent straight to the retriever). Generation is measured here: the agent answers the 13 questions of data/eval/rag_qa.jsonl (11 answerable, 2 unanswerable), twice each (26 answers), on P4 (the patient does not matter for guideline questions). The test split was used for a retrieval decision (stopwords), not for generation, which was never tuned on these questions.
+- Scored by code (src/evaluate_generation.py): retrieval_hit (the agent's own search reached an expected page: the gap seen with SAED, invisible to the retrieval benchmark), cited_expected (an expected page is cited), keyword_hit (one of the annotated keywords is in the answer; weak correctness), abstained (unanswerable: found false and no source). The excerpts the agent saw are saved with each answer, so the faithfulness judge (8.2) grades the saved answers without calling the agent again.
+- agent.py now also returns the excerpts' text (behaviour unchanged, version kept at agent-v18.1); the API drops it before answering the browser.
+- H1: retrieval_hit on at least 18/22 answers; rag-02 (SAED) missed in both runs (the stable query-writing problem seen in v12-v13).
+- H2: keyword_hit below retrieval_hit: reaching the page does not guarantee that the answer states the key fact.
+- H3: cited_expected below retrieval_hit: some correct answers cite nothing (seen in the front test and the integration test).
+- H4: abstained 4/4 (both runs), as in agent-v12.
+- H5: the two runs differ on at least one question.
+- Rule: measurement only, no change to the agent after this run; the 26 answers are the material for the judge and its calibration.

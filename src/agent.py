@@ -171,6 +171,7 @@ async def get_mcp_tools() -> list:
 def make_agent(patient: PatientFile, extra_tools: list, hot_days: int | None = HOT_DAYS,
                summary: str | None = None, file_budget: int = FILE_BUDGET, archive_tool: bool = True):
     retrieved: dict[str, dict] = {}
+    excerpts: dict[str, list[str]] = {}
     archive_queries: list[str] = []
     today = date.today()
     hot, archived = split_entries(patient.entries, window_for(patient.entries, hot_days, file_budget), today)
@@ -199,6 +200,7 @@ def make_agent(patient: PatientFile, extra_tools: list, hot_days: int | None = H
         for d in docs:
             retrieved[guideline_ref(d)] = {"title": d.metadata["title"], "page": d.metadata["page"],
                                            "url": SOURCE_URLS.get(d.metadata["file"])}
+            excerpts.setdefault(guideline_ref(d), []).append(d.page_content)
         return format_excerpts(docs)
 
     archive = search_archive if archived else None
@@ -207,7 +209,7 @@ def make_agent(patient: PatientFile, extra_tools: list, hot_days: int | None = H
     if summary:
         context += f"\n\n<conversation_summary>\n{summary}\n</conversation_summary>"
     agent = create_agent(model=llm, tools=tools, system_prompt=context, response_format=ToolStrategy(Answer))
-    return agent, retrieved, archive_queries, archive
+    return agent, retrieved, archive_queries, archive, excerpts
 
 
 REF_SHAPE = r"[EIT]\d+|[\w-]+:p\d+"
@@ -229,8 +231,8 @@ async def answer(patient_id: str, question: str, history: list[BaseMessage] | No
                  summary: str | None = None, verbose: bool = False, hot_days: int | None = HOT_DAYS,
                  file_budget: int = FILE_BUDGET, archive_tool: bool = True, archive_fallback: bool = True) -> dict:
     patient = load_patient(patient_id)
-    agent, retrieved, archive_queries, archive = make_agent(patient, await get_mcp_tools(), hot_days, summary,
-                                                            file_budget, archive_tool)
+    agent, retrieved, archive_queries, archive, excerpts = make_agent(patient, await get_mcp_tools(), hot_days, summary,
+                                                                      file_budget, archive_tool)
     messages = [*(history or []), HumanMessage(question)]
     config = {"callbacks": [tracker.TokenTracker(PRICES, PROMPT_VERSION)], "tags": ["step:agent"]}
     result = await agent.ainvoke({"messages": messages}, config=config)
@@ -256,7 +258,7 @@ async def answer(patient_id: str, question: str, history: list[BaseMessage] | No
     return {"found": r.found, "answer": r.answer, "citations": citations,
             "invalid_citations": invalid, "sources": sources,
             "searched_guidelines": bool(retrieved), "archive_queries": archive_queries,
-            "messages": result["messages"], "archive_fallback": fallback}
+            "messages": result["messages"], "archive_fallback": fallback, "excerpts": excerpts}
 
 QUESTIONS = [("P1", "Est-ce que le patient a reçu de la morphine ? À quelle heure ?"),
             ("P1", "Quel est son groupe sanguin ?"),

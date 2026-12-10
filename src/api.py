@@ -126,6 +126,7 @@ async def ask_question(patient_id: str, body: QuestionIn) -> dict:
         exchanges = exchanges[folded:]
     result = await call_llm_async(answer, patient_id, body.question, qa_history(exchanges), summary)
     result.pop("messages", None)
+    result.pop("excerpts", None)
     return {**result, "summary": summary, "compacted": folded}
 
 ROOT = Path(__file__).parent.parent
