@@ -224,8 +224,10 @@ __marimo__/
 
 # macOS
 .DS_Store
-/logs
 
+/logs/*
+!/logs/calls_log.csv
+!/logs/emissions.csv
 data/protocols/*.pdf
 data/protocols/index.*
 data/raw/
