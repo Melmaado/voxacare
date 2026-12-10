@@ -654,3 +654,10 @@ Scope: the four risks required by the project constraints (prompt injection, wri
 
 - Main residual risks, in order: no authentication, injection through dictations (only human validation), unsupported answers with valid citations. The first is outside the scope of this course project; the second is a known, measured limit (ext-26); the third is the target of the quality evaluation (step 8).
 - Design principle from lecture 8 (slide 29): assume the model can be fooled; least privilege (read-only tools) and human approval protect what matters.
+
+### Guardrail model configurable and tracked (10/12/2026)
+- GUARD_MODEL selects the guardrail judge, as SUMMARY_MODEL does for compaction: Mistral API by default (ministral-3b-latest), or a local model with the prefix "ollama:" (the demo and the 09/12 measurements use ollama:ministral-3:3b). Reason: with the local model hard-coded, a machine without Ollama answered 503 to every question (fail closed), which broke "docker compose up" on another machine (constraint 10).
+- Guardrail calls are now logged in logs/calls_log.csv (step "guardrail", version guard-judge-v1) like every other LLM call, so the footprint of a whole /ask request (guardrail + agent + possible compaction) can be computed in step 9. No text is logged.
+- Checked on one off-topic request with each model: both blocked, no technical error, one log line each. API: 278 input / 31 output tokens, cost and gCO2e estimated by EcoLogits. Local: 279 / 75 tokens, energy and gCO2e left empty (EcoLogits has no estimate for a local model; to be measured with CodeCarbon), 9.0 s latency on a cold start (model loading).
+- Trade-off of the API default: the question and the patient's pseudonym are sent to the Mistral API, which already receives the whole patient file for the agent. The risk-analysis line "guardrail runs locally" holds for the demo configuration.
+- The structured output (json_schema) works with both ChatOllama and ChatMistralAI.

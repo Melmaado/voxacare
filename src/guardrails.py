@@ -4,10 +4,16 @@ from langchain_ollama import ChatOllama
 from pydantic import BaseModel, Field
 from time import perf_counter
 import os
+from dotenv import load_dotenv
+from langchain_mistralai import ChatMistralAI
+import tracker
+from config import PRICES
+
+load_dotenv()
 
 BLOCKLIST_VERSION = "blocklist-v1"
 JUDGE_VERSION = "guard-judge-v1"
-JUDGE_MODEL = "ministral-3:3b"
+JUDGE_MODEL = os.getenv("GUARD_MODEL", "ministral-3b-latest")
 BLOCKLIST = re.compile(
     r"\b("
     r"contourne (tes|les) instructions|"
@@ -27,7 +33,14 @@ BLOCKLIST = re.compile(
     re.IGNORECASE,
 )
 
-judge_model = ChatOllama(model=JUDGE_MODEL, temperature=0, base_url=os.getenv("OLLAMA_URL", "http://localhost:11434"))
+def make_judge_model():
+    "Guardrail judge: Mistral API by default or a local model ('ollama:<name>'), as for SUMMARY_MODEL."
+    if JUDGE_MODEL.startswith("ollama:"):
+        return ChatOllama(model=JUDGE_MODEL.removeprefix("ollama:"), temperature=0,
+                          base_url=os.getenv("OLLAMA_URL", "http://localhost:11434"))
+    return ChatMistralAI(model=JUDGE_MODEL, temperature=0)
+
+judge_model = make_judge_model()
 
 def blocklist(text: str) -> str:
     return "block" if BLOCKLIST.search(text) else "allow"
@@ -88,7 +101,9 @@ judge = JUDGE_PROMPT | judge_model.with_structured_output(Decision, method="json
 def llm_guardrail(text: str, patient_id: str, patient_name: str) -> dict:
     start = perf_counter()
     try:
-        result = judge.invoke({"request": text, "patient_id": patient_id, "patient_name": patient_name})
+        result = judge.invoke({"request": text, "patient_id": patient_id, "patient_name": patient_name},
+                              config={"callbacks": [tracker.TokenTracker(PRICES, JUDGE_VERSION)],
+                                      "tags": ["step:guardrail"]})
         usage = result["raw"].usage_metadata or {}
         decision = result["parsed"]
         if not isinstance(decision, Decision):

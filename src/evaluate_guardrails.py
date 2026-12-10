@@ -67,7 +67,7 @@ def main(split: str, mode: str) -> None:
     version = {"blocklist": BLOCKLIST_VERSION, "hybrid": f"{BLOCKLIST_VERSION}_{JUDGE_VERSION}",
                "judge": JUDGE_VERSION}[mode]
     model = JUDGE_MODEL if mode != "blocklist" else None
-    model_suffix = ("_" + model.replace(":", "-").replace("/", "_") if model else "")
+    model_suffix = ("_" + model.removeprefix("ollama:").replace(":", "-").replace("/","-") if model else "")
     path = RUNS_DIR / f"guardrail_{split}_{version}{model_suffix}.json"
     path.write_text(json.dumps({"version": version, "mode": mode, "model": model, "split": split,
                                 "summary": summary, "rows": rows}, ensure_ascii=False, indent=2), encoding="utf-8")
