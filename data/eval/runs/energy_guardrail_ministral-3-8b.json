@@ -1,0 +1,25 @@
+{
+  "model": "ollama:ministral-3:8b",
+  "calls": 68,
+  "run": {
+    "label": "guardrail ollama:ministral-3:8b",
+    "duration_s": 111.5,
+    "energy_kWh": 0.003247462860150057,
+    "gpu_kWh": 0.0015425504007059998,
+    "cpu_kWh": 0.0013961006083330002,
+    "ram_kWh": 0.00030881185111105775,
+    "gCO2e": 0.48653488570768155
+  },
+  "idle": {
+    "label": "idle",
+    "duration_s": 111.5,
+    "energy_kWh": 0.0008457398815557783,
+    "gpu_kWh": 0.000232847686278001,
+    "cpu_kWh": 0.0003035763625,
+    "ram_kWh": 0.0003093158327777777,
+    "gCO2e": 0.12670874905468668
+  },
+  "net_Wh": 2.4017,
+  "net_Wh_per_call": 0.03532,
+  "gCO2e_per_call": 0.005292
+}

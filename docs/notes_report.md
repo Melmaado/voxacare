@@ -828,3 +828,16 @@ Scope: the four risks required by the project constraints (prompt injection, wri
 - H1: local 3B uses about 0.01 to 0.05 Wh per call (a laptop GPU at a few tens of watts, about 1 s per call).
 - H2: per call, local 3B uses more energy than EcoLogits estimates for API ministral-3b-latest (about 0.002 Wh per guardrail call in calls_log.csv): a laptop GPU is far less efficient than a data-centre GPU serving many requests in batches. Local is not assumed greener (lecture 9).
 - H3: energy per call grows with size: 8B above 3B, 14B well above 8B (partly on the CPU, 9 s per call).
+- Results (runs: data/eval/runs/energy_guardrail_ministral-3-{3b,8b,14b}.json), 68 guardrail calls each, idle of the same length subtracted:
+
+| Model | Wh per call | gCO2e per call | Time per call | Power run / idle | CPU share of net energy |
+|---|---|---|---|---|---|
+| local ministral-3:3b | 0.0147 | 0.0022 | 0.84 s | 92 W / 29 W | ~29 % |
+| local ministral-3:8b | 0.0353 (x2.4) | 0.0053 | 1.64 s | 105 W / 27 W | ~46 % |
+| local ministral-3:14b | 0.1355 (x9.2) | 0.0203 | 9.2 s | 78 W / 25 W | ~70 % |
+| API ministral-3b-latest (EcoLogits estimate, calls_log.csv) | ~0.002 | ~0.0002 | ~0.5 s | - | - |
+
+- H1 confirmed: 3B uses 0.015 Wh per call. H2 confirmed: local 3B uses about 7 times the energy EcoLogits estimates for the API 3B and emits about 12 times the CO2e (different grid intensities): a laptop GPU serving one request at a time is far less efficient than a data-centre GPU serving batches. Local is not greener here (lecture 9).
+- H3 confirmed and explained: 14B uses 9 times the energy of 3B although its average power is lower (78 W vs 92 W): it does not fit in 8 GB of VRAM, so about 70 % of its net energy goes to the CPU, which is much slower; each call lasts 9 s. Energy follows time, not power: a model too large for the hardware pays twice, in latency and in energy. The rising CPU share already shows for 8B.
+- Limits: GPU energy is read from the NVIDIA driver; CPU (AMD, Windows) and RAM are estimated by CodeCarbon. Scope: laptop usage only, versus EcoLogits including data-centre overheads and part of hardware manufacture: an order of magnitude, not an exact comparison. Grid intensity: CodeCarbon's value for Belgium. One run per model.
+- Consequence for the choice of local 3B: it was chosen for latency and independence from an external service; per call it is not the greenest option (the API 3B is estimated lower). Absolute values are tiny (0.002 g per question); what matters is the projection at the scale of a ward (step 9.2b).
