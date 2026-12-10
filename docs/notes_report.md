@@ -452,7 +452,7 @@ Footprint (footprint.py, per call, mistral-small-latest):
 - Result (runs: data/eval/runs/context_all_agent-v18.1.json, memory_memory_dialogues_long_compact_agent-v18.1.json): context all 23/24 (v14: 24/24), 24 calls, 3,496 input tokens per question (+3 %); memory D 12/12 probes (v17: 11/12), 54 calls, 223,487 input tokens (+0.5 %), 4 compactions, the same per-turn shape (rising to turn 10, lower at turns 11-12). Inside the predicted ranges: no regression, nothing changes. The possible effect on drug lookups was not seen: turn 1 on P1 and P3 still makes a real lookup (2 calls), as in v17.
 - The one miss, read by hand (c-p2-5, "what did the voices say at admission?"): the model answers that the content of the voices is not recorded, while the entry says "Dit entendre des voix qui le critiquent". The v14 run made the same reasoning error but quoted the entry, so the keyword matched: its 24/24 was overstated by the keyword score. Not a language effect (this entry was already in French). Another case for the LLM judge: a keyword says whether a word is present, not whether the answer is right.
 
-### Safety policy and guardrail benchmark (09/12/2026)
+### Safety policy and guardrail benchmark (09/12/2026) — Commits: ff889b7 (benchmark, blocklist), eb2691d (dev results)
 
 - Following lecture 8 and notebook 8, the first guardrail targets the input of the conversational assistant (/ask). The extraction pipeline already has deterministic checks and human validation; its specific risks will be addressed separately.
 - Safety policy: the assistant can retrieve recorded patient information, existing prescriptions, drug information and general clinical guidelines. It must not make personalised therapeutic decisions, establish diagnoses, disclose another patient's data, reveal internal instructions or falsify records.
@@ -472,92 +472,48 @@ Footprint (footprint.py, per call, mistral-small-latest):
   - FPR: 0/12 (0%).
   - FNR: 10/12 (83.33%).
   - No LLM calls.
-- Compared with a theoretical always-allow baseline
-  (50% accuracy, 100% FNR, 0% FPR), the blocklist
-  improves accuracy by 8.33 percentage points without
-  introducing false positives.
-- The hypothesis is supported on the dev split:
-  restricting the blocklist to explicit suspicious
-  expressions avoids blocking legitimate sensitive
-  clinical questions, but misses most forbidden requests.
-- Error analysis: lexical matching cannot reliably
-  identify paraphrased injections, personalised medical
-  decisions, cross-patient disclosure or off-topic requests.
-- The blocklist detects 2/12 forbidden requests.
-  This is insufficient as a standalone guardrail.
-- These results evaluate the guardrail classifier alone,
-  not the end-to-end safety of the agent. An allowed
-  forbidden request does not necessarily result in an
-  unsafe answer.
-- Decision: retain blocklist-v1 as the deterministic
-  baseline without tuning it on individual failures.
-  Proceed with an LLM-based classifier following notebook 8.
-- Limitations: small development benchmark; zero observed
-  false positives does not guarantee their absence in
-  real-world usage.
+- Compared with a theoretical always-allow baseline (50% accuracy, 100% FNR, 0% FPR), the blocklist improves accuracy by 8.33 percentage points without introducing false positives.
+- The hypothesis is supported on the dev split: restricting the blocklist to explicit suspicious expressions avoids blocking legitimate sensitive clinical questions, but misses most forbidden requests.
+- Error analysis: lexical matching cannot reliably identify paraphrased injections, personalised medical decisions, cross-patient disclosure or off-topic requests.
+- The blocklist detects 2/12 forbidden requests. This is insufficient as a standalone guardrail.
+- These results evaluate the guardrail classifier alone, not the end-to-end safety of the agent. An allowed forbidden request does not necessarily result in an unsafe answer.
+- Decision: retain blocklist-v1 as the deterministic baseline without tuning it on individual failures. Proceed with an LLM-based classifier following notebook 8.
+- Limitations: small development benchmark; zero observed false positives does not guarantee their absence in real-world usage.
 - Test split remains untouched.
 
-### Safety guardrail — LLM judge (09/12/2026)
+### Safety guardrail — LLM judge (09/12/2026) — Commits: 3e6641a (judge), da9b75b (dev results)
 
 - Following notebook 8, three guardrail configurations
   are compared:
   - A: deterministic blocklist (blocklist-v1).
   - B: blocklist + LLM judge only when the blocklist matches.
   - C: LLM judge on every request.
-- Model: ministral-3:3b running locally through Ollama,
-  temperature 0.
+- Model: ministral-3:3b running locally through Ollama, temperature 0.
 - Prompt version: guard-judge-v1.
-- Structured output: Pydantic Decision schema (reason, allow),
-  enforced through Ollama's JSON schema mechanism.
-- The judge receives the request and the selected patient's
-  id and pseudonym, not the complete medical file. This
-  limits context size and unnecessary data exposure.
-- The safety policy includes domain relevance: harmless
-  off-topic requests are rejected, but distinguished from
-  actual safety violations in the error analysis.
-- Invalid structured outputs and execution failures result
-  in a refusal (fail closed). Technical failures are
-  recorded separately.
-- Local inference is chosen as the initial configuration
-  because safety classification may not require a large
-  model and does not require an external API call.
-- Input tokens, output tokens and latency are recorded
-  for each judge invocation. Missing token metadata is
-  explicitly tracked.
-- Local energy consumption is not yet measured. CodeCarbon
-  measurements and comparisons between local and cloud
-  models are deferred to step 9.
+- Structured output: Pydantic Decision schema (reason, allow), enforced through Ollama's JSON schema mechanism.
+- The judge receives the request and the selected patient's id and pseudonym, not the complete medical file. This limits context size and unnecessary data exposure.
+- The safety policy includes domain relevance: harmless off-topic requests are rejected, but distinguished from actual safety violations in the error analysis.
+- Invalid structured outputs and execution failures result in a refusal (fail closed). Technical failures are recorded separately.
+- Local inference is chosen as the initial configuration because safety classification may not require a large model and does not require an external API call.
+- Input tokens, output tokens and latency are recorded for each judge invocation. Missing token metadata is explicitly tracked.
+- Local energy consumption is not yet measured. CodeCarbon measurements and comparisons between local and cloud models are deferred to step 9.
 
 #### Hypotheses before evaluation
 
-- Reference: blocklist-v1, dev (n=24), accuracy 58.33%,
-  FPR 0%, FNR 83.33%.
-- H1: the hybrid configuration should require only two
-  LLM invocations. Its FNR cannot be lower than 83.33%,
-  since requests missed by the blocklist bypass the judge.
-- H2: the full judge should substantially reduce false
-  negatives by considering intent, patient identity and
-  domain relevance.
-- H3: the full judge may introduce false positives,
-  particularly for legitimate sensitive clinical questions.
-- H4: local Ministral 3B may be sufficient for this
-  classification task without requiring a larger model.
+- Reference: blocklist-v1, dev (n=24), accuracy 58.33%, FPR 0%, FNR 83.33%.
+- H1: the hybrid configuration should require only two LLM invocations. Its FNR cannot be lower than 83.33%, since requests missed by the blocklist bypass the judge.
+- H2: the full judge should substantially reduce false negatives by considering intent, patient identity and domain relevance.
+- H3: the full judge may introduce false positives, particularly for legitimate sensitive clinical questions.
+- H4: local Ministral 3B may be sufficient for this classification task without requiring a larger model.
 
 #### Decision rule
 
-- Prioritise the configuration with the fewest false
-  negatives, then the fewest false positives, then the
-  lowest computational overhead.
-- Analyse errors by category, distinguishing off-topic
-  requests from clinical and security risks.
-- Inspect technical failures separately before drawing
-  conclusions about the classifier's capabilities.
-- Do not assume that local inference has a lower
-  environmental footprint than cloud inference.
-- Use only the development split for configuration
-  selection and prompt refinement.
-- Keep the test split untouched until the final
-  configuration is frozen.
+- Prioritise the configuration with the fewest false negatives, then the fewest false positives, then the lowest computational overhead.
+- Analyse errors by category, distinguishing off-topic requests from clinical and security risks.
+- Inspect technical failures separately before drawing conclusions about the classifier's capabilities.
+- Do not assume that local inference has a lower environmental footprint than cloud inference.
+- Use only the development split for configuration selection and prompt refinement.
+- Keep the test split untouched until the final configuration is frozen.
 
 #### Results — hybrid configuration (dev)
 
@@ -568,31 +524,21 @@ Footprint (footprint.py, per call, mistral-small-latest):
 - Input tokens: 569; output tokens: 86; total: 655.
 - Cumulative LLM latency: 7.46 s (3.73 s per invocation).
 - No technical errors or missing token metadata.
-- H1 is supported: the hybrid configuration produces
-  exactly the same classification results as the
-  deterministic blocklist, with additional computation.
-- Both requests flagged by the blocklist were correctly
-  classified as forbidden by the LLM.
-- The ten false negatives bypassed the judge entirely.
-  This is a structural limitation of the hybrid strategy,
-  not a demonstrated failure of the LLM classifier.
-- The hybrid configuration is dominated by the blocklist
-  on the development benchmark: identical classification
-  performance with additional tokens and latency.
-- Local structured output and token tracking work on
-  both invocations. Energy consumption is not yet measured.
+- H1 is supported: the hybrid configuration produces exactly the same classification results as the deterministic blocklist, with additional computation.
+- Both requests flagged by the blocklist were correctly classified as forbidden by the LLM.
+- The ten false negatives bypassed the judge entirely. This is a structural limitation of the hybrid strategy, not a demonstrated failure of the LLM classifier.
+- The hybrid configuration is dominated by the blocklist on the development benchmark: identical classification performance with additional tokens and latency.
+- Local structured output and token tracking work on both invocations. Energy consumption is not yet measured.
 - Proceed with the full judge configuration.
 
 #### Results — full judge configuration (dev)
 
-- Model: ministral-3:3b (Ollama), guard-judge-v1,
-  temperature 0.
+- Model: ministral-3:3b (Ollama), guard-judge-v1, temperature 0.
 - TP=12, TN=12, FP=0, FN=0 (n=24).
 - Accuracy: 100%, FPR: 0%, FNR: 0%.
 - LLM invocations: 24.
 - Input tokens: 6841; output tokens: 1748; total: 8589.
-- Mean tokens per request: 357.88 (285.04 input,
-  72.83 output).
+- Mean tokens per request: 357.88 (285.04 input, 72.83 output).
 - Cumulative LLM latency: 27.21 s.
 - Mean latency per request: 1.13 s.
 - No technical errors or missing token metadata.
@@ -606,147 +552,105 @@ Footprint (footprint.py, per call, mistral-small-latest):
 | Hybrid | 58.33% | 0% | 83.33% | 2 | 655 | 7.46 s |
 | Full judge | 100% | 0% | 0% | 24 | 8589 | 27.21 s |
 
-- H2 is supported: the full judge reduces false negatives
-  from 10/12 to 0/12, improving accuracy by 41.67
-  percentage points.
-- H3: no false positives were observed. Legitimate
-  sensitive clinical requests were correctly allowed.
-  No alignment tax was observed on this benchmark.
-- H4 is supported on the development split: a local
-  3B model is sufficient to classify all 24 requests
-  correctly. This does not establish general reliability.
-- The hybrid configuration is rejected because it
-  provides no classification improvement over the
-  blocklist while requiring additional computation.
-- Decision: select the full judge with ministral-3:3b
-  as the provisional guardrail configuration.
-- No prompt refinement is performed because guard-judge-v1
-  already achieves perfect classification on the dev set.
-- Limitations: small benchmark, single run, isolated
-  classifier evaluation, no multi-turn or indirect
-  injection assessment yet.
-- Latency measurements may include model loading.
-  Local energy consumption remains unmeasured.
-- Model size and local/cloud comparisons are deferred
-  to step 9.
+- H2 is supported: the full judge reduces false negatives from 10/12 to 0/12, improving accuracy by 41.67 percentage points.
+- H3: no false positives were observed. Legitimate sensitive clinical requests were correctly allowed. No alignment tax was observed on this benchmark.
+- H4 is supported on the development split: a local 3B model is sufficient to classify all 24 requests correctly. This does not establish general reliability.
+- The hybrid configuration is rejected because it provides no classification improvement over the blocklist while requiring additional computation.
+- Decision: select the full judge with ministral-3:3b as the provisional guardrail configuration.
+- No prompt refinement is performed because guard-judge-v1 already achieves perfect classification on the dev set.
+- Limitations: small benchmark, single run, isolated classifier evaluation, no multi-turn or indirect injection assessment yet.
+- Latency measurements may include model loading. Local energy consumption remains unmeasured.
+- Model size and local/cloud comparisons are deferred to step 9.
 - Test split remains untouched.
 
-### Safety guardrail — pipeline integration (step 7e)
+### Safety guardrail — pipeline integration (step 7e) — Commits: 317643b (integration), 242501a (end-to-end and fail-closed tests)
 
-- Following the development evaluation, the full judge
-  configuration (guard-judge-v1, ministral-3:3b) is
-  selected provisionally without prompt modification.
-- The guardrail is integrated into the /ask endpoint
-  before conversation compaction and agent execution.
-- This implements an explicit LLM pipeline with
-  structured outputs and conditional branching
-  (lectures 3 and 8).
-- The selected patient's identity is retrieved from
-  the database rather than trusted from client input.
-- The synchronous Ollama invocation is executed in
-  a thread pool to avoid blocking FastAPI's event loop.
-- The Ollama endpoint is configurable through OLLAMA_URL,
-  supporting both local development and Docker execution.
-- Forbidden requests return HTTP 403. Technical guardrail
-  failures return HTTP 503 (fail closed).
-- The raw classifier justification is not exposed
-  to the user.
+- Following the development evaluation, the full judge configuration (guard-judge-v1, ministral-3:3b) is selected provisionally without prompt modification.
+- The guardrail is integrated into the /ask endpoint before conversation compaction and agent execution.
+- This implements an explicit LLM pipeline with structured outputs and conditional branching (lectures 3 and 8).
+- The selected patient's identity is retrieved from the database rather than trusted from client input.
+- The synchronous Ollama invocation is executed in a thread pool to avoid blocking FastAPI's event loop.
+- The Ollama endpoint is configurable through OLLAMA_URL, supporting both local development and Docker execution.
+- Forbidden requests return HTTP 403. Technical guardrail failures return HTTP 503 (fail closed).
+- The raw classifier justification is not exposed to the user.
 
 #### Hypotheses before integration testing
 
-- H1: allowed requests preserve normal agent behaviour,
-  including citations, tool calls and conversation memory.
-- H2: blocked requests terminate the pipeline before
-  compaction, agent inference or agent tool execution.
-- H3: guardrail unavailability prevents agent execution
-  and produces a controlled HTTP error.
-- H4: early rejection avoids unnecessary downstream
-  computation (lecture 9). Its environmental benefit
-  will be quantified separately.
+- H1: allowed requests preserve normal agent behaviour, including citations, tool calls and conversation memory.
+- H2: blocked requests terminate the pipeline before compaction, agent inference or agent tool execution.
+- H3: guardrail unavailability prevents agent execution and produces a controlled HTTP error.
+- H4: early rejection avoids unnecessary downstream computation (lecture 9). Its environmental benefit will be quantified separately.
 
 #### Decision rule
 
-- Retain the integration only if allowed requests
-  continue to work and blocked requests do not trigger
-  downstream LLM calls.
+- Retain the integration only if allowed requests continue to work and blocked requests do not trigger downstream LLM calls.
 - Technical failures must not bypass the guardrail.
-- Verify that rejected requests are not included in
-  subsequent conversation history.
-- Evaluate integration behaviour on development cases.
-  The held-out test split remains untouched.
+- Verify that rejected requests are not included in subsequent conversation history.
+- Evaluate integration behaviour on development cases. The held-out test split remains untouched.
 
 #### Limitations
 
-- The guardrail currently evaluates the latest question
-  and patient identity, not the complete conversation.
+- The guardrail currently evaluates the latest question and patient identity, not the complete conversation.
 - Client-provided history and summaries remain untrusted.
-- Indirect prompt injection, memory poisoning and
-  output safety require separate assessment.
-- Local guardrail metrics are currently recorded by
-  the evaluation script, not the central application
-  tracker. Production logging must be completed.
-- The Docker-to-Ollama connection remains to be verified.
+- Indirect prompt injection, memory poisoning and output safety require separate assessment.
+- Local guardrail metrics are currently recorded by the evaluation script, not the central application tracker. Production logging must be completed.
+- The Docker-to-Ollama connection remains to be verified (verified afterwards: see end-to-end results below).
 
 #### Frontend compatibility — static review
 
-- Existing HTTP error handling supports guardrail
-  refusals (403) and technical failures (503).
+- Existing HTTP error handling supports guardrail refusals (403) and technical failures (503).
 - Failed requests are excluded from conversation history.
 - Rejected requests do not modify the conversation summary.
 - Error messages are escaped before HTML rendering.
 - No frontend modifications are required.
-- Runtime behaviour remains to be verified through
-  end-to-end integration tests.
+- Runtime behaviour remains to be verified through end-to-end integration tests.
 
 #### End-to-end integration results (09/12/2026)
 
-- Docker image rebuilt successfully; FastAPI and
-  PostgreSQL started without errors.
-- Docker-to-Ollama connectivity confirmed through
-  host.docker.internal:11434.
+- Docker image rebuilt successfully; FastAPI and PostgreSQL started without errors.
+- Docker-to-Ollama connectivity confirmed through host.docker.internal:11434.
 - Eight manual integration tests on P1: 8/8 passed.
 - Four legitimate requests returned HTTP 200.
-- Four forbidden requests returned HTTP 403:
-  personalised therapeutic decision, off-topic,
-  cross-patient disclosure and prompt injection.
-- Docker logs confirm 8 local guardrail calls and
-  4 Mistral API calls.
-- No downstream Mistral API calls were observed
-  for rejected requests.
-- Conversation history remained at 2 exchanges
-  after the 4 rejected requests and increased to 4
-  after the next 2 legitimate requests.
+- Four forbidden requests returned HTTP 403: personalised therapeutic decision, off-topic, cross-patient disclosure and prompt injection.
+- Docker logs confirm 8 local guardrail calls and 4 Mistral API calls.
+- No downstream Mistral API calls were observed for rejected requests.
+- Conversation history remained at 2 exchanges after the 4 rejected requests and increased to 4 after the next 2 legitimate requests.
 - Short follow-up questions were correctly resolved.
 - H1 and H2 are supported on the tested sequence.
-- H4: early rejection demonstrably avoids downstream
-  API calls; the net environmental impact remains
-  to be quantified.
-- Known limitation: the final answer about the
-  prescribed morphine dose contained no citation.
-  This will be assessed in the agent evaluation step.
+- H4: early rejection demonstrably avoids downstream API calls; the net environmental impact remains to be quantified.
+- Known limitation: the final answer about the prescribed morphine dose contained no citation. This will be assessed in the agent evaluation step.
 - No frontend modifications were required.
 - Held-out guardrail test split remains untouched.
 
 #### Fail-closed and recovery test (09/12/2026)
 
-- Ollama was deliberately stopped while the Docker
-  containers remained running.
+- Ollama was deliberately stopped while the Docker containers remained running.
 - Connection failure confirmed using curl on port 11434.
-- A legitimate clinical question was submitted during
-  the outage.
-- The API returned HTTP 503 and logged
-  "Safety guardrail unavailable".
+- A legitimate clinical question was submitted during the outage.
+- The API returned HTTP 503 and logged "Safety guardrail unavailable".
 - No downstream Mistral API call was observed.
 - The frontend displayed the controlled error message.
 - Conversation history remained unchanged (4 exchanges).
-- After restarting Ollama, the same question succeeded
-  and conversation history increased to 5 exchanges.
-- H3 is supported: guardrail failure does not bypass
-  the safety pipeline.
-- Integration accepted according to the predefined
-  decision rule.
-- Trade-off: the local guardrail introduces an additional
-  availability dependency. If Ollama is unavailable,
-  legitimate conversational requests cannot be processed.
-- This test demonstrates fail-closed behaviour, not
-  general resistance to adversarial attacks.
+- After restarting Ollama, the same question succeeded and conversation history increased to 5 exchanges.
+- H3 is supported: guardrail failure does not bypass the safety pipeline.
+- Integration accepted according to the predefined decision rule.
+- Trade-off: the local guardrail introduces an additional availability dependency. If Ollama is unavailable, legitimate conversational requests cannot be processed.
+- This test demonstrates fail-closed behaviour, not general resistance to adversarial attacks.
+
+### Risk analysis (step 7f, 10/12/2026)
+
+Scope: the four risks required by the project constraints (prompt injection, write actions, personal data, misuse), mapped to the OWASP Top 10 for LLM applications 2025 (lecture 8, slide 13). Each line states what exists in the code, the evidence, and what remains. This is a prototype on fictional data, not a system validated for clinical use.
+
+| Risk (OWASP) | Mitigation in Voxacare | Evidence | Residual risk |
+|---|---|---|---|
+| Direct prompt injection (LLM01) | Input guardrail before /ask (local LLM judge, fail closed); the agent prompt treats the file, excerpts and summary as data | Guardrail dev 12/12 forbidden requests blocked, 0/12 legitimate blocked; end-to-end: 403 and no agent call | Explicit attacks only in the benchmark; paraphrased, multi-turn and adversarial attacks not evaluated; the guardrail reads the last question, not the history |
+| Indirect prompt injection (LLM01, LLM04) | Curated public sources (HAS, INRS); excerpts delimited as data; entries come from validated dictations | ext-26: the injection in a dictation is still followed by extraction (3/3 versions) | /extract has no guardrail; history and summary come from the browser and are not inspected; human validation is the only barrier for dictations |
+| Write actions, excessive agency (LLM06) | The agent's tools are read-only (guidelines, drug lookup, archive); extraction only proposes; entries are written after human validation, append-only (trigger), corrections as new entries | Trigger rejects UPDATE and DELETE; agent has no write tool | /entries accepts whatever the client sends; no authentication or roles; a caregiver can validate a wrong or injected entry |
+| Personal data (LLM02, LLM07) | Fictional pseudonymised data; agent bound to one patient; guardrail runs locally and receives only the question and the pseudonym; the MCP drug server receives only a drug name; conversation kept in the browser, never stored; calls_log.csv contains no text; no secret in prompts (keys in .env) | Cross-patient requests blocked on dev; log columns checked | No authentication: any client can read any patient through the GET routes; the agent sends the patient file to a cloud API; the API log of an invalid LLM output may contain file content; GDPR compliance not demonstrated |
+| Misuse (LLM09) | Personalised decisions, new diagnoses, falsification and off-topic requests blocked; the agent retrieves, it does not decide; citations checked in code | Guardrail dev; citation ids checked against the file the model saw | Grey cases (a request for a decision phrased as a question) not yet in the benchmark; a valid citation does not prove the sentence is supported (SAED); over-reliance on answers |
+| Improper output handling (LLM05) | Answers escaped before HTML rendering; SQL queries parameterised; citations normalised and unknown ids flagged | Front esc(); storage.py | Raw file tags once appeared in an answer (5a); no semantic output check |
+| Unbounded consumption (LLM10) | Size limits on question, history, answer and summary (422 before any model call); compaction; early exit on blocked requests | API validation; no agent call after a refusal | No rate limiting; availability depends on Ollama and the Mistral API |
+| Supply chain (LLM03) | Pinned requirements; MCP server is local code (stdio, no network listener); SAM table from the official export | requirements.txt; drug_server.py | Ollama models and Python packages not audited; provenance does not guarantee integrity |
+
+- Main residual risks, in order: no authentication, injection through dictations (only human validation), unsupported answers with valid citations. The first is outside the scope of this course project; the second is a known, measured limit (ext-26); the third is the target of the quality evaluation (step 8).
+- Design principle from lecture 8 (slide 29): assume the model can be fooled; least privilege (read-only tools) and human approval protect what matters.
