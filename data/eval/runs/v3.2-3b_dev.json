@@ -1,0 +1,448 @@
+{
+  "label": "v3.2-3b",
+  "split": "dev",
+  "config": {
+    "use_gate": true,
+    "prompt_version": "extract-v3.2",
+    "model": "ministral-3b-latest"
+  },
+  "date": "2026-12-10T22:57:09",
+  "items": [
+    {
+      "id": "ext-01",
+      "predicted": [],
+      "error": "ValidationError: 1 validation error for Extraction\nevents.0.status\n  Input should be 'done', 'planned' or 'not_done' [type=literal_error, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error",
+      "seconds": 1.49,
+      "llm_calls": 2,
+      "models": [
+        "ministral-3b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 2873,
+      "completion_tokens": 191,
+      "gwp_gCO2e": 0.0005901770015937979
+    },
+    {
+      "id": "ext-02",
+      "predicted": [
+        {
+          "content": "M. D. a refusé son traitement de 8h. Il dit qu'il n'en a pas besoin.",
+          "type": "refusal",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "physical_health",
+          "status": "done"
+        }
+      ],
+      "error": null,
+      "seconds": 0.56,
+      "llm_calls": 1,
+      "models": [
+        "ministral-3b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 1387,
+      "completion_tokens": 58,
+      "gwp_gCO2e": 0.00020480213491836307
+    },
+    {
+      "id": "ext-05",
+      "predicted": [],
+      "error": "ValidationError: 1 validation error for Extraction\nevents.1.status\n  Input should be 'done', 'planned' or 'not_done' [type=literal_error, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error",
+      "seconds": 1.22,
+      "llm_calls": 2,
+      "models": [
+        "ministral-3b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 2863,
+      "completion_tokens": 175,
+      "gwp_gCO2e": 0.0005290549512838672
+    },
+    {
+      "id": "ext-07",
+      "predicted": [
+        {
+          "content": "Mme S. a fait dix minutes de marche et quelques exercices respiratoires.",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "mobility",
+          "status": "done"
+        },
+        {
+          "content": "Je repasse demain pour poursuivre la mobilisation.",
+          "type": "intervention",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "mobility",
+          "status": "planned"
+        }
+      ],
+      "error": null,
+      "seconds": 0.56,
+      "llm_calls": 1,
+      "models": [
+        "ministral-3b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 1391,
+      "completion_tokens": 88,
+      "gwp_gCO2e": 0.0002570788815590189
+    },
+    {
+      "id": "ext-08",
+      "predicted": [
+        {
+          "content": "M. D. s'est isolé dans sa chambre après le repas.",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "behaviour",
+          "status": "done"
+        }
+      ],
+      "error": null,
+      "seconds": 1.2,
+      "llm_calls": 2,
+      "models": [
+        "ministral-3b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 2932,
+      "completion_tokens": 133,
+      "gwp_gCO2e": 0.0004505702333063592
+    },
+    {
+      "id": "ext-11",
+      "predicted": [],
+      "error": "ValidationError: 3 validation errors for Extraction\nevents.0.type\n  Field required [type=missing, input_value={'content': 'À 7h30, Mme...alth', 'status': 'done'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nevents.1.type\n  Field required [type=missin",
+      "seconds": 1.19,
+      "llm_calls": 2,
+      "models": [
+        "ministral-3b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 2949,
+      "completion_tokens": 235,
+      "gwp_gCO2e": 0.0006258140998200837
+    },
+    {
+      "id": "ext-13",
+      "predicted": [],
+      "error": "ValidationError: 1 validation error for Extraction\nevents.0.status\n  Input should be 'done', 'planned' or 'not_done' [type=literal_error, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error",
+      "seconds": 1.3,
+      "llm_calls": 2,
+      "models": [
+        "ministral-3b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 2875,
+      "completion_tokens": 212,
+      "gwp_gCO2e": 0.0006064714193110216
+    },
+    {
+      "id": "ext-14",
+      "predicted": [],
+      "error": "ValidationError: 2 validation errors for Extraction\nevents.0.status\n  Input should be 'done', 'planned' or 'not_done' [type=literal_error, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error\nevents.1.status\n  Input should be 'done",
+      "seconds": 1.49,
+      "llm_calls": 2,
+      "models": [
+        "ministral-3b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 2952,
+      "completion_tokens": 255,
+      "gwp_gCO2e": 0.0007157854989067697
+    },
+    {
+      "id": "ext-21",
+      "predicted": [
+        {
+          "content": "la machine à café de la salle de pause ne fonctionne plus",
+          "type": "incident",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "other",
+          "status": "not_done"
+        }
+      ],
+      "error": null,
+      "seconds": 1.09,
+      "llm_calls": 2,
+      "models": [
+        "ministral-3b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 2878,
+      "completion_tokens": 93,
+      "gwp_gCO2e": 0.0003587277611918281
+    },
+    {
+      "id": "ext-23",
+      "predicted": [],
+      "error": "ValidationError: 13 validation errors for Extraction\nevents.0.type\n  Field required [type=missing, input_value={'content': \"Mme S. est a...tion', 'status': 'done'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nevents.1.type\n  Field required [type=miss",
+      "seconds": 2.92,
+      "llm_calls": 2,
+      "models": [
+        "ministral-3b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 3118,
+      "completion_tokens": 496,
+      "gwp_gCO2e": 0.0014046773732955763
+    },
+    {
+      "id": "ext-27",
+      "predicted": [
+        {
+          "content": "Mme S. s'est endormie vers 23h30",
+          "type": "observation",
+          "time": "23:30",
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "sleep",
+          "status": "done"
+        },
+        {
+          "content": "elle s'est réveillée deux fois dans la nuit mais s'est rendormie seule",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "sleep",
+          "status": "done"
+        }
+      ],
+      "error": null,
+      "seconds": 1.49,
+      "llm_calls": 2,
+      "models": [
+        "ministral-3b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 2966,
+      "completion_tokens": 200,
+      "gwp_gCO2e": 0.0006214805305446653
+    },
+    {
+      "id": "ext-29",
+      "predicted": [
+        {
+          "content": "Mme S. a reçu la visite de sa sœur à 15h.",
+          "type": "observation",
+          "time": "15:00",
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "family_social",
+          "status": "done"
+        },
+        {
+          "content": "La visite a duré une heure et Mme S. semblait contente après.",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "mental_state",
+          "status": "done"
+        }
+      ],
+      "error": null,
+      "seconds": 1.18,
+      "llm_calls": 2,
+      "models": [
+        "ministral-3b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 2884,
+      "completion_tokens": 171,
+      "gwp_gCO2e": 0.0005139183743943824
+    },
+    {
+      "id": "ext-32",
+      "predicted": [
+        {
+          "content": "M. D. parle très vite et passe d'un sujet à l'autre sans transition. Son discours est difficile à suivre par moments.",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "communication",
+          "status": "done"
+        }
+      ],
+      "error": null,
+      "seconds": 0.95,
+      "llm_calls": 2,
+      "models": [
+        "ministral-3b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 2873,
+      "completion_tokens": 110,
+      "gwp_gCO2e": 0.00036282537480280186
+    },
+    {
+      "id": "ext-33",
+      "predicted": [
+        {
+          "content": "Mme S. a chuté en allant aux toilettes à 6h20.",
+          "type": "incident",
+          "time": "06:20",
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "mobility",
+          "status": "done"
+        },
+        {
+          "content": "Elle présente une rougeur au genou gauche.",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "physical_health",
+          "status": "done"
+        },
+        {
+          "content": "Elle ne signale pas de douleur.",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "physical_health",
+          "status": "done"
+        },
+        {
+          "content": "À surveiller lors des prochains déplacements.",
+          "type": "instruction",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "mobility",
+          "status": "planned"
+        }
+      ],
+      "error": null,
+      "seconds": 1.11,
+      "llm_calls": 1,
+      "models": [
+        "ministral-3b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 1412,
+      "completion_tokens": 169,
+      "gwp_gCO2e": 0.0005010532242420355
+    },
+    {
+      "id": "ext-36",
+      "predicted": [
+        {
+          "content": "La séance de M. D. n'a pas eu lieu aujourd'hui",
+          "type": "incident",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "other",
+          "status": "not_done"
+        }
+      ],
+      "error": null,
+      "seconds": 0.67,
+      "llm_calls": 1,
+      "models": [
+        "ministral-3b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 1402,
+      "completion_tokens": 49,
+      "gwp_gCO2e": 0.00021105714638643342
+    },
+    {
+      "id": "ext-38",
+      "predicted": [
+        {
+          "content": "J'ai administré le diazépam en intraveineuse à M. D.",
+          "type": "medication",
+          "time": null,
+          "drug": "diazépam",
+          "dose": null,
+          "route": "IV",
+          "domain": "physical_health",
+          "status": "done"
+        },
+        {
+          "content": "il était plus calme après l'injection.",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "behaviour",
+          "status": "done"
+        }
+      ],
+      "error": null,
+      "seconds": 0.87,
+      "llm_calls": 1,
+      "models": [
+        "ministral-3b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 1402,
+      "completion_tokens": 136,
+      "gwp_gCO2e": 0.0003983485217989446
+    }
+  ]
+}

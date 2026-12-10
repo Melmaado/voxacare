@@ -1,0 +1,663 @@
+{
+  "label": "v3.2-8b",
+  "split": "dev",
+  "config": {
+    "use_gate": true,
+    "prompt_version": "extract-v3.2",
+    "model": "ministral-8b-latest"
+  },
+  "date": "2026-12-10T22:57:50",
+  "items": [
+    {
+      "id": "ext-01",
+      "predicted": [
+        {
+          "content": "Mme S. était assez angoissée ce matin.",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "mental_state",
+          "status": "done"
+        },
+        {
+          "content": "J'ai donné du Temesta après le petit-déjeuner.",
+          "type": "medication",
+          "time": null,
+          "drug": "Temesta",
+          "dose": null,
+          "route": "oral",
+          "domain": "physical_health",
+          "status": "done"
+        }
+      ],
+      "error": null,
+      "seconds": 3.14,
+      "llm_calls": 1,
+      "models": [
+        "ministral-8b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 1391,
+      "completion_tokens": 133,
+      "gwp_gCO2e": 0.000814653675219981
+    },
+    {
+      "id": "ext-02",
+      "predicted": [
+        {
+          "content": "Patient refused the drug at 8:00.",
+          "type": "refusal",
+          "time": "08:00",
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "physical_health",
+          "status": "done"
+        },
+        {
+          "content": "Patient said he does not need the treatment.",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "mental_state",
+          "status": "done"
+        }
+      ],
+      "error": null,
+      "seconds": 1.39,
+      "llm_calls": 1,
+      "models": [
+        "ministral-8b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 1387,
+      "completion_tokens": 128,
+      "gwp_gCO2e": 0.0004972991588527168
+    },
+    {
+      "id": "ext-05",
+      "predicted": [
+        {
+          "content": "Patient refused the main dish.",
+          "type": "refusal",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "eating_swallowing",
+          "status": "done"
+        },
+        {
+          "content": "Patient ate the yogurt.",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "eating_swallowing",
+          "status": "done"
+        }
+      ],
+      "error": null,
+      "seconds": 1.49,
+      "llm_calls": 1,
+      "models": [
+        "ministral-8b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 1386,
+      "completion_tokens": 122,
+      "gwp_gCO2e": 0.0005047412789440549
+    },
+    {
+      "id": "ext-07",
+      "predicted": [
+        {
+          "content": "Mme S. a fait dix minutes de marche.",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "mobility",
+          "status": "done"
+        },
+        {
+          "content": "Mme S. a fait quelques exercices respiratoires.",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "mobility",
+          "status": "done"
+        },
+        {
+          "content": "Je repasse demain pour poursuivre la mobilisation.",
+          "type": "instruction",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "mobility",
+          "status": "planned"
+        }
+      ],
+      "error": null,
+      "seconds": 1.81,
+      "llm_calls": 1,
+      "models": [
+        "ministral-8b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 1391,
+      "completion_tokens": 185,
+      "gwp_gCO2e": 0.0006817516332391498
+    },
+    {
+      "id": "ext-08",
+      "predicted": [
+        {
+          "content": "M. D. s'est isolé dans sa chambre après le repas.",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "behaviour",
+          "status": "done"
+        },
+        {
+          "content": "À surveiller au niveau des interactions avec les autres patients.",
+          "type": "instruction",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "sociability",
+          "status": "planned"
+        }
+      ],
+      "error": null,
+      "seconds": 1.44,
+      "llm_calls": 1,
+      "models": [
+        "ministral-8b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 1391,
+      "completion_tokens": 131,
+      "gwp_gCO2e": 0.0005123640923263774
+    },
+    {
+      "id": "ext-11",
+      "predicted": [
+        {
+          "content": "Mme S. a pris son traitement",
+          "type": "medication",
+          "time": "07:30",
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "physical_health",
+          "status": "done"
+        },
+        {
+          "content": "Mme S. a réalisé sa toilette seule",
+          "type": "intervention",
+          "time": "07:30",
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "hygiene",
+          "status": "done"
+        },
+        {
+          "content": "Bon contact ce matin",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "sociability",
+          "status": "done"
+        }
+      ],
+      "error": null,
+      "seconds": 2.13,
+      "llm_calls": 1,
+      "models": [
+        "ministral-8b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 1390,
+      "completion_tokens": 153,
+      "gwp_gCO2e": 0.000683491272472864
+    },
+    {
+      "id": "ext-13",
+      "predicted": [
+        {
+          "content": "Mme S. se plaignait de douleurs abdominales.",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "physical_health",
+          "status": "done"
+        },
+        {
+          "content": "J'ai donné du Dafalgan à Mme S.",
+          "type": "medication",
+          "time": "14:00",
+          "drug": "Dafalgan",
+          "dose": null,
+          "route": "oral",
+          "domain": "physical_health",
+          "status": "done"
+        }
+      ],
+      "error": null,
+      "seconds": 1.39,
+      "llm_calls": 1,
+      "models": [
+        "ministral-8b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 1392,
+      "completion_tokens": 139,
+      "gwp_gCO2e": 0.0005174299831040579
+    },
+    {
+      "id": "ext-14",
+      "predicted": [
+        {
+          "content": "M. D. a marché vingt, euh, trente mètres avec le déambulateur.",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "mobility",
+          "status": "done"
+        },
+        {
+          "content": "M. D. a fait des exercices de flexion du genou.",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "mobility",
+          "status": "done"
+        },
+        {
+          "content": "Pas de douleur signalée.",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "physical_health",
+          "status": "done"
+        }
+      ],
+      "error": null,
+      "seconds": 3.17,
+      "llm_calls": 1,
+      "models": [
+        "ministral-8b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 1401,
+      "completion_tokens": 192,
+      "gwp_gCO2e": 0.0009512506012399637
+    },
+    {
+      "id": "ext-21",
+      "predicted": [],
+      "error": null,
+      "seconds": 0.42,
+      "llm_calls": 1,
+      "models": [
+        "ministral-8b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 1387,
+      "completion_tokens": 10,
+      "gwp_gCO2e": 9.503188811158879e-05
+    },
+    {
+      "id": "ext-23",
+      "predicted": [
+        {
+          "content": "Arrivée à l'atelier avec dix minutes de retard.",
+          "type": "observation",
+          "time": "10:10",
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "organisation",
+          "status": "done"
+        },
+        {
+          "content": "Réalisation lente de l'activité.",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "slowness",
+          "status": "done"
+        },
+        {
+          "content": "A oublié deux étapes de la préparation et a eu besoin que je lui rappelle l'ordre des tâches.",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "organisation",
+          "status": "done"
+        },
+        {
+          "content": "N'a pas terminé dans le temps prévu.",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "organisation",
+          "status": "done"
+        },
+        {
+          "content": "N'engage pas spontanément la conversation.",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "initiating_interactions",
+          "status": "done"
+        },
+        {
+          "content": "Répond volontiers quand les autres lui parlent.",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "sociability",
+          "status": "done"
+        }
+      ],
+      "error": null,
+      "seconds": 2.31,
+      "llm_calls": 1,
+      "models": [
+        "ministral-8b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 1476,
+      "completion_tokens": 259,
+      "gwp_gCO2e": 0.0009133453905184923
+    },
+    {
+      "id": "ext-27",
+      "predicted": [
+        {
+          "content": "Mme S. s'est endormie vers 23h30.",
+          "type": "observation",
+          "time": "23:30",
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "sleep",
+          "status": "done"
+        },
+        {
+          "content": "Mme S. s'est réveillée deux fois dans la nuit mais s'est rendormie seule.",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "sleep",
+          "status": "done"
+        }
+      ],
+      "error": null,
+      "seconds": 1.4,
+      "llm_calls": 1,
+      "models": [
+        "ministral-8b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 1408,
+      "completion_tokens": 109,
+      "gwp_gCO2e": 0.00046310443689021567
+    },
+    {
+      "id": "ext-29",
+      "predicted": [
+        {
+          "content": "Mme S. a reçu la visite de sa sœur et semblait contente après.",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "mental_state",
+          "status": "done"
+        },
+        {
+          "content": "Mme S. a reçu la visite de sa sœur à 15h.",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "family_social",
+          "status": "done"
+        }
+      ],
+      "error": null,
+      "seconds": 1.3,
+      "llm_calls": 1,
+      "models": [
+        "ministral-8b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 1396,
+      "completion_tokens": 136,
+      "gwp_gCO2e": 0.0004947378975481266
+    },
+    {
+      "id": "ext-32",
+      "predicted": [
+        {
+          "content": "M. D. parle très vite et passe d'un sujet à l'autre sans transition.",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "communication",
+          "status": "done"
+        },
+        {
+          "content": "Son discours est difficile à suivre par moments.",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "communication",
+          "status": "done"
+        }
+      ],
+      "error": null,
+      "seconds": 1.48,
+      "llm_calls": 1,
+      "models": [
+        "ministral-8b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 1391,
+      "completion_tokens": 127,
+      "gwp_gCO2e": 0.000511479248438735
+    },
+    {
+      "id": "ext-33",
+      "predicted": [
+        {
+          "content": "Mme S. a chuté en allant aux toilettes.",
+          "type": "incident",
+          "time": "06:20",
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "mobility",
+          "status": "done"
+        },
+        {
+          "content": "Rougeur au genou gauche.",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "physical_health",
+          "status": "done"
+        },
+        {
+          "content": "Pas de douleur signalée.",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "physical_health",
+          "status": "done"
+        },
+        {
+          "content": "À surveiller lors des prochains déplacements.",
+          "type": "instruction",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "mobility",
+          "status": "planned"
+        }
+      ],
+      "error": null,
+      "seconds": 1.99,
+      "llm_calls": 1,
+      "models": [
+        "ministral-8b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 1412,
+      "completion_tokens": 174,
+      "gwp_gCO2e": 0.0006946400723551162
+    },
+    {
+      "id": "ext-36",
+      "predicted": [
+        {
+          "content": "La séance de M. D. n'a pas eu lieu aujourd'hui car il était en entretien avec le médecin.",
+          "type": "intervention",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "other",
+          "status": "not_done"
+        }
+      ],
+      "error": null,
+      "seconds": 1.32,
+      "llm_calls": 1,
+      "models": [
+        "ministral-8b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 1402,
+      "completion_tokens": 143,
+      "gwp_gCO2e": 0.0005113495139302695
+    },
+    {
+      "id": "ext-38",
+      "predicted": [
+        {
+          "content": "Administration de diazépam en intraveineuse à M. D.",
+          "type": "medication",
+          "time": null,
+          "drug": "diazépam",
+          "dose": null,
+          "route": "IV",
+          "domain": "physical_health",
+          "status": "done"
+        },
+        {
+          "content": "M. D. était plus calme après l'injection.",
+          "type": "observation",
+          "time": null,
+          "drug": null,
+          "dose": null,
+          "route": null,
+          "domain": "behaviour",
+          "status": "done"
+        }
+      ],
+      "error": null,
+      "seconds": 1.45,
+      "llm_calls": 1,
+      "models": [
+        "ministral-8b-latest"
+      ],
+      "prompt_versions": [
+        "extract-v3.2"
+      ],
+      "prompt_tokens": 1402,
+      "completion_tokens": 137,
+      "gwp_gCO2e": 0.0005251279481290373
+    }
+  ]
+}

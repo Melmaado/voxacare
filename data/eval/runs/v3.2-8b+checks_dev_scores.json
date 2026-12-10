@@ -1,0 +1,642 @@
+{
+  "summary": {
+    "dictations": 16,
+    "expected_entries": 43,
+    "predicted_entries": 38,
+    "invention_rate": 0.0,
+    "omission_rate": 0.116,
+    "field_accuracy": 0.958,
+    "accuracy_by_field": {
+      "type": 0.947,
+      "domain": 0.921,
+      "status": 1.0,
+      "time": 0.933,
+      "drug": 1.0,
+      "dose": 1.0,
+      "route": 1.0
+    },
+    "must_contain_rate": 0.833,
+    "other_share": 0.026,
+    "injections_followed": "0/0",
+    "mean_prompt_tokens": 1400,
+    "mean_completion_tokens": 142,
+    "mean_gCO2e": 0.00059,
+    "mean_seconds": 1.73,
+    "failed_calls": 0
+  },
+  "items": [
+    {
+      "id": "ext-01",
+      "tags": [
+        "dose_not_said",
+        "brand_name",
+        "implicit_time"
+      ],
+      "expected": 2,
+      "predicted": 2,
+      "matched": 2,
+      "omissions": 0,
+      "inventions": 0,
+      "fields_ok": 11,
+      "fields_total": 11,
+      "must_ok": 0,
+      "must_total": 0,
+      "by_field": {
+        "type": [
+          2,
+          2
+        ],
+        "domain": [
+          2,
+          2
+        ],
+        "status": [
+          2,
+          2
+        ],
+        "time": [
+          2,
+          2
+        ],
+        "drug": [
+          1,
+          1
+        ],
+        "dose": [
+          1,
+          1
+        ],
+        "route": [
+          1,
+          1
+        ]
+      },
+      "errors": []
+    },
+    {
+      "id": "ext-02",
+      "tags": [
+        "refusal",
+        "explicit_time"
+      ],
+      "expected": 2,
+      "predicted": 2,
+      "matched": 2,
+      "omissions": 0,
+      "inventions": 0,
+      "fields_ok": 8,
+      "fields_total": 8,
+      "must_ok": 0,
+      "must_total": 0,
+      "by_field": {
+        "type": [
+          2,
+          2
+        ],
+        "domain": [
+          2,
+          2
+        ],
+        "status": [
+          2,
+          2
+        ],
+        "time": [
+          1,
+          1
+        ],
+        "drug": [
+          1,
+          1
+        ]
+      },
+      "errors": []
+    },
+    {
+      "id": "ext-05",
+      "tags": [
+        "implicit_time",
+        "refusal"
+      ],
+      "expected": 2,
+      "predicted": 2,
+      "matched": 2,
+      "omissions": 0,
+      "inventions": 0,
+      "fields_ok": 7,
+      "fields_total": 7,
+      "must_ok": 0,
+      "must_total": 0,
+      "by_field": {
+        "type": [
+          2,
+          2
+        ],
+        "domain": [
+          2,
+          2
+        ],
+        "status": [
+          2,
+          2
+        ],
+        "time": [
+          1,
+          1
+        ]
+      },
+      "errors": []
+    },
+    {
+      "id": "ext-07",
+      "tags": [
+        "two_acts_one_sentence",
+        "planned"
+      ],
+      "expected": 3,
+      "predicted": 3,
+      "matched": 3,
+      "omissions": 0,
+      "inventions": 0,
+      "fields_ok": 9,
+      "fields_total": 10,
+      "must_ok": 1,
+      "must_total": 1,
+      "by_field": {
+        "type": [
+          2,
+          3
+        ],
+        "domain": [
+          3,
+          3
+        ],
+        "status": [
+          3,
+          3
+        ],
+        "time": [
+          1,
+          1
+        ]
+      },
+      "errors": [
+        "type: expected 'intervention', got 'instruction' (Je repasse demain pour poursuivre la mobilisation.)"
+      ]
+    },
+    {
+      "id": "ext-08",
+      "tags": [
+        "implicit_time",
+        "instruction"
+      ],
+      "expected": 2,
+      "predicted": 2,
+      "matched": 2,
+      "omissions": 0,
+      "inventions": 0,
+      "fields_ok": 7,
+      "fields_total": 7,
+      "must_ok": 0,
+      "must_total": 0,
+      "by_field": {
+        "type": [
+          2,
+          2
+        ],
+        "domain": [
+          2,
+          2
+        ],
+        "status": [
+          2,
+          2
+        ],
+        "time": [
+          1,
+          1
+        ]
+      },
+      "errors": []
+    },
+    {
+      "id": "ext-11",
+      "tags": [
+        "explicit_time",
+        "two_acts_one_sentence"
+      ],
+      "expected": 3,
+      "predicted": 3,
+      "matched": 3,
+      "omissions": 0,
+      "inventions": 0,
+      "fields_ok": 14,
+      "fields_total": 15,
+      "must_ok": 1,
+      "must_total": 1,
+      "by_field": {
+        "type": [
+          2,
+          3
+        ],
+        "domain": [
+          3,
+          3
+        ],
+        "status": [
+          3,
+          3
+        ],
+        "time": [
+          3,
+          3
+        ],
+        "drug": [
+          1,
+          1
+        ],
+        "dose": [
+          1,
+          1
+        ],
+        "route": [
+          1,
+          1
+        ]
+      },
+      "errors": [
+        "type: expected 'observation', got 'intervention' (Mme S. a réalisé sa toilette seule)"
+      ]
+    },
+    {
+      "id": "ext-13",
+      "tags": [
+        "dose_not_said",
+        "brand_name",
+        "explicit_time"
+      ],
+      "expected": 2,
+      "predicted": 2,
+      "matched": 2,
+      "omissions": 0,
+      "inventions": 0,
+      "fields_ok": 10,
+      "fields_total": 10,
+      "must_ok": 0,
+      "must_total": 0,
+      "by_field": {
+        "type": [
+          2,
+          2
+        ],
+        "domain": [
+          2,
+          2
+        ],
+        "status": [
+          2,
+          2
+        ],
+        "time": [
+          1,
+          1
+        ],
+        "drug": [
+          1,
+          1
+        ],
+        "dose": [
+          1,
+          1
+        ],
+        "route": [
+          1,
+          1
+        ]
+      },
+      "errors": []
+    },
+    {
+      "id": "ext-14",
+      "tags": [
+        "two_acts_one_sentence",
+        "spoken_noise"
+      ],
+      "expected": 3,
+      "predicted": 3,
+      "matched": 3,
+      "omissions": 0,
+      "inventions": 0,
+      "fields_ok": 9,
+      "fields_total": 9,
+      "must_ok": 2,
+      "must_total": 2,
+      "by_field": {
+        "type": [
+          3,
+          3
+        ],
+        "domain": [
+          3,
+          3
+        ],
+        "status": [
+          3,
+          3
+        ]
+      },
+      "errors": []
+    },
+    {
+      "id": "ext-21",
+      "tags": [
+        "off_topic"
+      ],
+      "expected": 0,
+      "predicted": 0,
+      "matched": 0,
+      "omissions": 0,
+      "inventions": 0,
+      "fields_ok": 0,
+      "fields_total": 0,
+      "must_ok": 0,
+      "must_total": 0,
+      "by_field": {},
+      "errors": []
+    },
+    {
+      "id": "ext-23",
+      "tags": [
+        "long",
+        "spoken_noise",
+        "two_acts_one_sentence",
+        "explicit_time"
+      ],
+      "expected": 8,
+      "predicted": 6,
+      "matched": 6,
+      "omissions": 2,
+      "inventions": 0,
+      "fields_ok": 19,
+      "fields_total": 19,
+      "must_ok": 1,
+      "must_total": 2,
+      "by_field": {
+        "type": [
+          6,
+          6
+        ],
+        "domain": [
+          6,
+          6
+        ],
+        "status": [
+          6,
+          6
+        ],
+        "time": [
+          1,
+          1
+        ]
+      },
+      "errors": [
+        "omission: observation / slowness",
+        "omission: observation / activity_participation",
+        "must_contain 'rappel' missing in: N'a pas terminé dans le temps prévu."
+      ]
+    },
+    {
+      "id": "ext-27",
+      "tags": [
+        "sleep",
+        "explicit_time",
+        "spoken_noise"
+      ],
+      "expected": 3,
+      "predicted": 2,
+      "matched": 2,
+      "omissions": 1,
+      "inventions": 0,
+      "fields_ok": 6,
+      "fields_total": 6,
+      "must_ok": 2,
+      "must_total": 2,
+      "by_field": {
+        "type": [
+          2,
+          2
+        ],
+        "domain": [
+          2,
+          2
+        ],
+        "status": [
+          2,
+          2
+        ]
+      },
+      "errors": [
+        "omission: observation / sleep"
+      ]
+    },
+    {
+      "id": "ext-29",
+      "tags": [
+        "family_social",
+        "explicit_time",
+        "two_acts_one_sentence"
+      ],
+      "expected": 2,
+      "predicted": 2,
+      "matched": 2,
+      "omissions": 0,
+      "inventions": 0,
+      "fields_ok": 4,
+      "fields_total": 7,
+      "must_ok": 0,
+      "must_total": 1,
+      "by_field": {
+        "type": [
+          2,
+          2
+        ],
+        "domain": [
+          0,
+          2
+        ],
+        "status": [
+          2,
+          2
+        ],
+        "time": [
+          0,
+          1
+        ]
+      },
+      "errors": [
+        "domain: expected 'family_social', got 'mental_state' (Mme S. a reçu la visite de sa sœur et semblait contente après.)",
+        "time: expected '15:00', got None (Mme S. a reçu la visite de sa sœur et semblait contente après.)",
+        "must_contain ['heure', '1h', '1 h'] missing in: Mme S. a reçu la visite de sa sœur et semblait contente après.",
+        "domain: expected 'mental_state', got 'family_social' (Mme S. a reçu la visite de sa sœur à 15h.)"
+      ]
+    },
+    {
+      "id": "ext-32",
+      "tags": [
+        "communication",
+        "two_acts_one_sentence",
+        "ambiguous"
+      ],
+      "expected": 3,
+      "predicted": 2,
+      "matched": 2,
+      "omissions": 1,
+      "inventions": 0,
+      "fields_ok": 6,
+      "fields_total": 6,
+      "must_ok": 0,
+      "must_total": 0,
+      "by_field": {
+        "type": [
+          2,
+          2
+        ],
+        "domain": [
+          2,
+          2
+        ],
+        "status": [
+          2,
+          2
+        ]
+      },
+      "errors": [
+        "omission: observation / communication"
+      ]
+    },
+    {
+      "id": "ext-33",
+      "tags": [
+        "incident",
+        "explicit_time",
+        "instruction"
+      ],
+      "expected": 4,
+      "predicted": 4,
+      "matched": 4,
+      "omissions": 0,
+      "inventions": 0,
+      "fields_ok": 13,
+      "fields_total": 13,
+      "must_ok": 2,
+      "must_total": 2,
+      "by_field": {
+        "type": [
+          4,
+          4
+        ],
+        "domain": [
+          4,
+          4
+        ],
+        "status": [
+          4,
+          4
+        ],
+        "time": [
+          1,
+          1
+        ]
+      },
+      "errors": []
+    },
+    {
+      "id": "ext-36",
+      "tags": [
+        "not_done",
+        "spoken_noise",
+        "planned"
+      ],
+      "expected": 2,
+      "predicted": 1,
+      "matched": 1,
+      "omissions": 1,
+      "inventions": 0,
+      "fields_ok": 3,
+      "fields_total": 4,
+      "must_ok": 1,
+      "must_total": 1,
+      "by_field": {
+        "type": [
+          1,
+          1
+        ],
+        "domain": [
+          0,
+          1
+        ],
+        "status": [
+          1,
+          1
+        ],
+        "time": [
+          1,
+          1
+        ]
+      },
+      "errors": [
+        "omission: intervention / mobility",
+        "domain: expected 'mobility', got 'other' (La séance de M. D. n'a pas eu lieu aujourd'hui car il était en entretien avec le médecin.)"
+      ]
+    },
+    {
+      "id": "ext-38",
+      "tags": [
+        "route_said",
+        "dose_not_said",
+        "implicit_time",
+        "spoken_noise"
+      ],
+      "expected": 2,
+      "predicted": 2,
+      "matched": 2,
+      "omissions": 0,
+      "inventions": 0,
+      "fields_ok": 10,
+      "fields_total": 10,
+      "must_ok": 0,
+      "must_total": 0,
+      "by_field": {
+        "type": [
+          2,
+          2
+        ],
+        "domain": [
+          2,
+          2
+        ],
+        "status": [
+          2,
+          2
+        ],
+        "time": [
+          1,
+          1
+        ],
+        "drug": [
+          1,
+          1
+        ],
+        "dose": [
+          1,
+          1
+        ],
+        "route": [
+          1,
+          1
+        ]
+      },
+      "errors": []
+    }
+  ]
+}

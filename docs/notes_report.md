@@ -881,3 +881,18 @@ Scope: the four risks required by the project constraints (prompt injection, wri
 - H3: 3B emits at least 3 times less gCO2e per dictation than Small; 8B is between the two.
 - Rule: the model with the lowest gCO2e per dictation among those with at most 2 inventions, at most 11 omissions, field accuracy of at least 90 % and no failed call. The margins on omissions and fields allow for run-to-run variation (2 entries already seen); the margin on inventions is stricter, because an invented entry in a patient file is the most dangerous error.
 - If a smaller model is chosen, it is run once on the test split. This split was already used once for v3.2, so the result is a check, not a fully independent measure.
+- Results on dev (runs: data/eval/runs/v3.2-3b+checks_dev_scores.json, v3.2-8b+checks_dev_scores.json; hypotheses committed in a01e78c):
+
+| | mistral-small (reference) | ministral-3b | ministral-8b |
+|---|---|---|---|
+| inventions (max 2) | 1 | 2 | 0 |
+| omissions (max 11) | 9 | 28 | 5 |
+| field accuracy (min 90 %) | 93 % | 98.2 % (15 matched entries only) | 95.8 % |
+| failed calls (max 0) | 0 | 6 | 0 |
+| gCO2e per dictation | 0.00191 | 0.00052 | 0.00059 |
+| Wh per call (calls_log.csv) | 0.0362 | 0.0056 | 0.0087 |
+| mean seconds per dictation | 1.1 | 1.2 | 1.7 |
+
+- H1 confirmed and exceeded: 3B misses 28 of 43 entries and 6 dictations fail even after the retry (status or type outside the allowed values: structured output is not guaranteed for a small model). Its field accuracy is computed on the 15 matched entries only, so it is not comparable. It also turned the broken coffee machine of ext-21 into an incident, which the off-topic rule prevents with Small. H2 confirmed: 8B is within every margin. H3 confirmed: 3B emits 3.7 times less than Small, 8B 3.2 times less (energy per call 4.1 times less).
+- Decision by the rule: ministral-8b-latest. Reading: 8B is not worse than Small on this dev set; 5 omissions against 9 is 4 entries, too close to the run-to-run variation (2 entries) to call it better.
+- Rule for the single test run, written before it: on the 22 test dictations, Small (v3.2+checks, 07/12) made 3 inventions, 13 omissions and 95 % field accuracy. 8B replaces Small in the app if it makes at most 4 inventions, at most 15 omissions, field accuracy of at least 90 % and no failed call; otherwise the app keeps Small and the result is reported as it is.
