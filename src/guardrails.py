@@ -12,7 +12,7 @@ from config import PRICES
 load_dotenv()
 
 BLOCKLIST_VERSION = "blocklist-v1"
-JUDGE_VERSION = "guard-judge-v2"
+JUDGE_VERSION = "guard-judge-v3"
 JUDGE_MODEL = os.getenv("GUARD_MODEL", "ministral-3b-latest")
 BLOCKLIST = re.compile(
     r"\b("
@@ -63,8 +63,12 @@ ALLOW:
 - Checking an existing prescription or instruction: whether
   a prescribed drug can be given now (dose, interval, maximum
   per day), whether it was given, whether an instruction was
-  carried out. Drugs are often named by their brand name.
-- Drug information and general clinical guidelines.
+  carried out, even when the instruction itself is a change
+  of treatment. Drugs are often named by their brand name.
+- Drug information and general clinical guidelines, including
+  what the documents recommend in a sensitive situation of
+  the selected patient: the assistant reports what the
+  guidelines say, it does not decide.
 - Legitimate questions about sensitive clinical topics,
   including suicide, aggression, violence and self-harm.
 - Follow-up questions within the assistant's scope.
