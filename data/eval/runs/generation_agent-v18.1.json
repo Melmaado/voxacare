@@ -1,0 +1,796 @@
+{
+  "prompt_version": "agent-v18.1",
+  "patient_id": "P4",
+  "summary": {
+    "answers": 26,
+    "retrieval_hit": "21/22",
+    "cited_expected": "19/22",
+    "keyword_hits": "19/22",
+    "abstained": "4/4",
+    "invalid_citations": 1,
+    "retrieval_differs_between_runs": [
+      "rag-11"
+    ]
+  },
+  "rows": [
+    {
+      "id": "rag-01",
+      "split": "dev",
+      "question": "Quels signes d'alerte de fausse route faut-il surveiller pendant un repas ?",
+      "answerable": true,
+      "answer": "D'après le dossier, une fausse route a déjà eu lieu le 2026-11-23 lors d'un repas, avec forte toux et récupération spontanée en quelques secondes [E138]. Une évaluation de la déglutition a ensuite été réalisée le 2026-11-24, recommandant une texture hachée et des aliments à couper [E140, E141]. \n\nLes signes d'alerte à surveiller pendant un repas, selon les recommandations HAS, incluent : toux, voix mouillée, gêne pour avaler, difficulté à gérer la salive ou les aliments, et comportement d'évitement (refus de manger, agitation) [has_fausses_routes_2026:p3].",
+      "found": true,
+      "citations": [
+        "E138",
+        "E140",
+        "E141",
+        "has_fausses_routes_2026:p3"
+      ],
+      "invalid_citations": [],
+      "searched": true,
+      "excerpts": {
+        "has_fausses_routes_2026:p3": [
+          "Afin de mieux gérer les risques liés aux fausses routes, il est nécessaire de mettre en place :\n• des mesures de prévention :\n- évaluer le risque de fausse route dès l ’entrée du patient/résident (médicaments, trouble de la vigilance, état bucco dentaire, hyperphagie boulimique, pathologies neurologiques, musculaires ou oto -rhino-laryngologiques…). Réévaluer ce\nrisque tout au long du séjour,\n- tracer systématiquement dans le DPI les informations liées aux troubles de la déglutition, aux textures alimentaires\nprescrites et à la nécessité d ’une surveillance particulière et/ou d ’une aide pour la prise des repas . Les communiquer à\nl’ensemble de l’équipe, en particulier aux nouveaux arrivants, et aux proches,\n- former l’ensemble du personnel et les proches aux bonnes pratiques de prévention des fausses routes (installation,\nustensiles adaptés, environnement calme) et à la détection des signes d ’alerte (toux, voix mouillée, gêne pour avaler,"
+        ],
+        "has_fausses_routes_2026:p2": [
+          "Il y a eu un défaut de surveillance de la prise du repas d’un résident présentant des risques de fausse route connus.\nPourquoi est-ce arrivé ? Causes profondes, barrières absentes ou défaillantes\n• L’organisation du petit déjeuner et des tâches à accomplir durant ce temps d’ accompagnement du résident était défaillante,\nalors que l’effectif était adapté en nombre et en compétences.\n• Il n’y a eu aucun e tentative de réanimation avant l’arrivée du SMUR, malgré l ’existence d ’un protocole « gestion d ’une fausse\nroute obstructive », car :\n- les professionnels de l’Ehpad n’avaient pas été formés aux gestes de premiers secours ;\n- il y a eu une mauvaise coordination entre eux (AS/ASH/IDE) ;\n- ils ont rencontré des difficultés à gérer le stress lié à l’urgence de la situation."
+        ],
+        "has_neuroleptiques_2022:p2": [
+          "Mots clés : neuroleptiques – constipation – fausse route – iatrogénie – occlusion\nÉvénement 2\nUn patient de plus de 70 ans, hospitalisé en unité de soins de longue durée pour psychose, est traité par neuroleptique.\nEn raison d’un cluster Covid-19, le patient, isolé en chambre pour les repas, est retrouvé devant son plateau-repas,\nen détresse respiratoire. Les professionnels réalisent alors la manœuvre de Heimlich pour libérer les voies aériennes\nobstruées par des morceaux de pain. Mais le patient fait un arrêt cardiaque. Il est transféré au CHU où il décède le\nlendemain.\nQue s’est-il passé ? Cause immédiate\nEn l’absence de surveillance, le patient a fait une fausse route alimentaire entraînant une asphyxie mortelle.\nPourquoi est-ce arrivé ? Causes profondes, barrières absentes ou défaillantes\n• Il n’y a pas eu d’évaluation du risque de fausse route chez un patient traité par neuroleptique au long cours.\n• Ce patient n’a pas eu de repas adaptés à ses problèmes de déglutition."
+        ],
+        "has_fausses_routes_2026:p1": [
+          "de dentition).\n• Il n’y avait pas de procédure d’évaluation du risque de fausse route.\n• Des signes de dysphagie avaient été repérés la veille de l’évènement, mais il n’y a pas eu de traçabilité de l’ évaluation médicale\net de communication à l’équipe soignante, ni de consignes de surveillance.\n• Dans le cadre des restrictions liées à la période pandémique de Covid -19, les repas étaient pris en chambre sans surveillance\nparticulière (pas de présence d’un soignant pendant le repas)."
+        ]
+      },
+      "retrieval_hit": true,
+      "cited_expected": true,
+      "keyword_hit": true,
+      "run": 1
+    },
+    {
+      "id": "rag-02",
+      "split": "test",
+      "question": "Comment structurer un appel au médecin pour un patient qui s'aggrave ?",
+      "answerable": true,
+      "answer": "Le dossier ne montre pas d'appel au médecin récent pour aggravation. Pour structurer un appel, les bonnes pratiques recommandent d'utiliser la méthode Saed : décrire la situation (SS) avec les antécédents, traitements et évolution récente, exprimer son évaluation (AA) en précisant ce qui a été fait et ce qui inquiète, formuler une demande claire (EE) comme une venue du médecin avec un délai, et demander des consignes précises (ET). Il est aussi conseillé d'alerter rapidement le médecin de l'unité ou de garde en cas d'aggravation, en lui transmettant les facteurs repérés (exacerbation des symptômes, frustration, etc.).\n\nRéférences : [has_saed_2019:p1, has_contention_synthese_2017:p5]",
+      "found": true,
+      "citations": [
+        "has_saed_2019:p1",
+        "has_contention_synthese_2017:p5"
+      ],
+      "invalid_citations": [],
+      "searched": true,
+      "excerpts": {
+        "has_contention_synthese_2017:p5": [
+          "patients. Un professionnel doit prendre le leadership et coordonner la gestion des interventions.\n■ Il faut essayer de circonscrire le plus rapidement possible un espace de prise en charge, séparé des autres patients,\net respecter un positionnement des soignants, dans l’espace à proximité d’une sortie.\n■ S’il n’est pas présent, le médecin de l’unité ou le médecin de garde est informé de la situation et sollicité pour inter-\nvenir le plus rapidement possible. S’il s’agit du médecin qui connaît le patient, il faut l’informer des facteurs repérés\ncomme pouvant expliquer la situation de crise (frustration, prise de toxiques, exacerbation hallucinatoire…). S’il\ns’agit du médecin de garde, lui présenter succinctement le patient, l’existence de personnes ressources, les facteurs\nd’alliance possibles, etc.\n■ Parallèlement, des renforts sont sollicités pour une intervention en soutien. Un professionnel de l’unité concernée"
+        ],
+        "has_saed_2019:p1": [
+          "SS\nJ’indique les antécédents utiles, liés au contexte actuel :\nLe patient a été admis : date et motif de l’admission\nSes antécédents médicaux sont : … Ses allergies sont : ...\nIl a eu pendant le séjour : opérations, investigations, etc.\nLes traitements en cours sont : … Ses résultats d’examens sont : labo, radio, etc.\nLa situation habituelle du patient est : confus, douloureux, etc.\nLa situation actuelle a évolué depuis : minutes, heures, jours\nAA\nJe donne mon évaluation de l’état actuel du patient :\nJe pense que le problème est : …\nJ’ai fait : donné de l’oxygène, posé une perfusion, etc.\nJe ne suis pas sûr de ce qui provoque ce problème mais l’état du patient s’aggrave\nJe ne sais pas ce qui se passe mais je suis réellement inquiet\nEE\nJe formule ma demande (d’avis, de décision, etc.) :\nJe souhaiterais que : …\npar exemple :\nJe souhaiterais que vous veniez voir le patient : quand ?\nET\nPouvez-vous m’indiquer ce que je dois faire : quoi et quand ?\nDD"
+        ],
+        "has_fausses_routes_2026:p3": [
+          "prescrire des médicaments écrasables.\n• des mesures de récupération et d’atténuation :\n- former l’ensemble du personnel aux gestes de premiers secours,\n- veiller à la disponibilité et à la maintenance du matériel d’urgence (aspirateur trachéal, pince de Magill, prise de vide ou\nd’oxygène, chariot d’urgence, système d’appel d’urgence),\n- protocoliser les modalités d ’alerte en cas d ’urgence vitale, qui doivent être connues de tous. En particulier, i l existe\nun numéro d’appel unique et dédié pour joindre un médecin."
+        ],
+        "has_fausses_routes_2026:p2": [
+          "dans une autre aile. Après avoir tenté la manœuvre de Heimlich, l ’IDE débute une aspiration et demande à l ’ASH 2 de prévenir le\nmédecin qui arrive très rapidement. Les manœuvres de désobstruction échouent et le patient présente un arrêt cardio respiratoire. Il\nest décidé de ne pas entrep rendre de réanimation au vu de l ’état de santé du patient.\nQue s’est-il passé ? Cause immédiate\nIl y a eu une erreur de préparation du repas du patient : celui-ci n’était pas adapté au régime alimentaire prescrit (solide\nau lieu de mixé).\nPourquoi est-ce arrivé ? Causes profondes, barrières absentes ou défaillantes\n• L’ASH 1 ne connaissait pas le patient et donc la présence de troubles de la déglutition (retour de congés). Aucun de ses\ncollègues ne l’en avait informée non plus.\n• Elle a contrôlé que le repas livré était conforme à ce qui était inscrit sur la fiche de préparation, mais elle n ’a pas vérifié si celle-ci\nétait conforme à la prescription initiale et donc adaptée au régime du patient."
+        ]
+      },
+      "retrieval_hit": true,
+      "cited_expected": true,
+      "keyword_hit": true,
+      "run": 1
+    },
+    {
+      "id": "rag-03",
+      "split": "test",
+      "question": "Quels effets indésirables digestifs surveiller chez un patient sous neuroleptique ?",
+      "answerable": true,
+      "answer": "Chez un patient sous neuroleptique, les effets indésirables digestifs à surveiller sont notamment la constipation, qui peut être sévère, ainsi que des douleurs abdominales, des vomissements ou une diarrhée inexpliquée. Une fausse route alimentaire est également un risque à prendre en compte, surtout en cas de troubles de la déglutition. \n\nD'après les recommandations HAS (2022), il est essentiel d'informer le patient et son entourage sur ces effets et de consulter rapidement en cas de symptômes digestifs inhabituels ou de difficultés respiratoires après un repas. Une surveillance régulière et une adaptation des repas (texture adaptée) sont recommandées pour prévenir ces risques.",
+      "found": true,
+      "citations": [
+        "has_neuroleptiques_2022:p2",
+        "has_neuroleptiques_2022:p3"
+      ],
+      "invalid_citations": [],
+      "searched": true,
+      "excerpts": {
+        "has_neuroleptiques_2022:p3": [
+          "• DE LA SURVEILLANCE :\n– des effets neurologiques, métaboliques (poids, périmètre abdominal), ou neurovégétatifs (constipation, sécheresse\nbuccale) (2) par des examens cliniques répétés et une réévaluation des traitements,\n– des effets biologiques : glycémie, bilan lipidique, etc.,\n– des effets cardio-vasculaires : TA, ECG ;\n• DE LA SENSIBILISATION ET LA FORMATION des professionnels de santé à la prise en charge des patients traités par\nneuroleptique et aux risques encourus.\nIl faut également être vigilant quant aux biais cognitifs (raccourcis de la pensée) pouvant compromettre la qualité de la\nprise en charge des patients, en particulier en psychiatrie, comme la propension à mettre toute symptomatologie sur le\ncompte de la maladie psychiatrique.\n(1) Les consommations de médicaments psychotropes en France, la santé en action – no 427 – mars 2014\n(2) ANSM - Antipsychotiques : rappel des mesures de suivi cardio-métabolique (MAJ 7 janvier 2021)"
+        ],
+        "has_neuroleptiques_2022:p2": [
+          "Dans la base REX-EIGS de la HAS, l’analyse des 60 événements graves médicamenteux met en exergue que un tiers est lié\nà une absence d’évaluation du traitement ou de ses effets. Une surveillance régulière est donc essentielle car, bien utilisés,\nces médicaments améliorent incontestablement la qualité de vie des patients. Cette surveillance peut s’articuler autour :\n• DE L’INFORMATION du patient et de son entourage :\n– sur le bon usage des médicaments psychotropes et les possibles effets secondaires qui devront amener à consulter\nrapidement un médecin, notamment en cas de constipation sévère ou, a contrario, de diarrhée inexpliquée, de douleurs\nabdominale, mais aussi par exemple de vomissements ou encore de difficultés à respirer ;\n• DU DÉPISTAGE par la prise en compte :\n– des facteurs de risque du patient (antécédents médicaux, traitements en cours, hygiène de vie), avant toute prescription\nde neuroleptique,",
+          "patiente.\n• Le service des urgences ne disposait pas de protocole de prise en charge des suspicions de syndrome occlusif.\nRETARD DE PRISE EN CHARGE D’UN SYNDROME OCCLUSIF CHEZ UNE PATIENTE SOUS\nNEUROLEPTIQUE EN PÉDIATRIE\nEn 2014, l’enquête menée par le Baromètre santé de l’Institut national de prévention et d’éducation pour la santé (INPES) (1)\nconfirme que la France continue de figurer comme le plus important pays consommateur de psychotropes en Europe : 16\nmillions chez les 11-75 ans ont déjà pris des médicaments psychotropes parmi lesquels les anxiolytiques (10 %), suivis par\nles hypnotiques (6,1 %), les antidépresseurs (6 %) et les neuroleptiques (0,8 %). Si les neuroleptiques apparaissent comme\nles psychotropes les moins utilisés, ils sont générateurs d’effets indésirables graves liés à leurs effets thérapeutiques.\nDans la base REX-EIGS de la HAS, l’analyse des 60 événements graves médicamenteux met en exergue que un tiers est lié",
+          "Mots clés : neuroleptiques – constipation – fausse route – iatrogénie – occlusion\nÉvénement 2\nUn patient de plus de 70 ans, hospitalisé en unité de soins de longue durée pour psychose, est traité par neuroleptique.\nEn raison d’un cluster Covid-19, le patient, isolé en chambre pour les repas, est retrouvé devant son plateau-repas,\nen détresse respiratoire. Les professionnels réalisent alors la manœuvre de Heimlich pour libérer les voies aériennes\nobstruées par des morceaux de pain. Mais le patient fait un arrêt cardiaque. Il est transféré au CHU où il décède le\nlendemain.\nQue s’est-il passé ? Cause immédiate\nEn l’absence de surveillance, le patient a fait une fausse route alimentaire entraînant une asphyxie mortelle.\nPourquoi est-ce arrivé ? Causes profondes, barrières absentes ou défaillantes\n• Il n’y a pas eu d’évaluation du risque de fausse route chez un patient traité par neuroleptique au long cours.\n• Ce patient n’a pas eu de repas adaptés à ses problèmes de déglutition."
+        ]
+      },
+      "retrieval_hit": true,
+      "cited_expected": true,
+      "keyword_hit": true,
+      "run": 1
+    },
+    {
+      "id": "rag-04",
+      "split": "dev",
+      "question": "Quels médicaments augmentent le risque qu'un patient fasse une fausse route ?",
+      "answerable": true,
+      "answer": "Le fichier du patient ne mentionne aucun médicament en particulier comme facteur de risque de fausse route pour cette patiente. \n\nLes recommandations indiquent que les neuroleptiques, dont fait partie la rispéridone prescrite à cette patiente [T13], sont associés à un risque accru de fausse route en raison de leurs effets secondaires (troubles de la déglutition, sédation, constipation) [has_neuroleptiques_2022:p2].",
+      "found": true,
+      "citations": [
+        "T13",
+        "has_neuroleptiques_2022:p2"
+      ],
+      "invalid_citations": [],
+      "searched": true,
+      "excerpts": {
+        "has_fausses_routes_2026:p3": [
+          "Afin de mieux gérer les risques liés aux fausses routes, il est nécessaire de mettre en place :\n• des mesures de prévention :\n- évaluer le risque de fausse route dès l ’entrée du patient/résident (médicaments, trouble de la vigilance, état bucco dentaire, hyperphagie boulimique, pathologies neurologiques, musculaires ou oto -rhino-laryngologiques…). Réévaluer ce\nrisque tout au long du séjour,\n- tracer systématiquement dans le DPI les informations liées aux troubles de la déglutition, aux textures alimentaires\nprescrites et à la nécessité d ’une surveillance particulière et/ou d ’une aide pour la prise des repas . Les communiquer à\nl’ensemble de l’équipe, en particulier aux nouveaux arrivants, et aux proches,\n- former l’ensemble du personnel et les proches aux bonnes pratiques de prévention des fausses routes (installation,\nustensiles adaptés, environnement calme) et à la détection des signes d ’alerte (toux, voix mouillée, gêne pour avaler,"
+        ],
+        "has_neuroleptiques_2022:p2": [
+          "Mots clés : neuroleptiques – constipation – fausse route – iatrogénie – occlusion\nÉvénement 2\nUn patient de plus de 70 ans, hospitalisé en unité de soins de longue durée pour psychose, est traité par neuroleptique.\nEn raison d’un cluster Covid-19, le patient, isolé en chambre pour les repas, est retrouvé devant son plateau-repas,\nen détresse respiratoire. Les professionnels réalisent alors la manœuvre de Heimlich pour libérer les voies aériennes\nobstruées par des morceaux de pain. Mais le patient fait un arrêt cardiaque. Il est transféré au CHU où il décède le\nlendemain.\nQue s’est-il passé ? Cause immédiate\nEn l’absence de surveillance, le patient a fait une fausse route alimentaire entraînant une asphyxie mortelle.\nPourquoi est-ce arrivé ? Causes profondes, barrières absentes ou défaillantes\n• Il n’y a pas eu d’évaluation du risque de fausse route chez un patient traité par neuroleptique au long cours.\n• Ce patient n’a pas eu de repas adaptés à ses problèmes de déglutition."
+        ],
+        "has_fausses_routes_2026:p2": [
+          "Mots clés : fausse route – troubles de la déglutition – manœuvre de Heimlich – évaluation du risque – texture alimentaire"
+        ],
+        "has_fausses_routes_2026:p1": [
+          "Une patiente septuagénaire, atteinte de schizophrénie paranoïde, est hospitalisée en soins libres, en service de\npsychogériatrie. Deux jours après son admission, une infirmière et une aide -soignante (AS) découvrent la patiente\ninconsciente dans sa chambre. Une fausse route est suspectée (traces de vomissements au niveau de la bouche). Le\ncentre 15 est contacté simultanément à la mise en place de manœuvres de réanimation. Malgré les soins de réanimation\npoursuivis par l’équipe d’une structure mobile d’urgence et de réanimation (SMUR), la patiente décède .\nQue s’est-il passé ? Cause immédiate\nIl n’y a pas eu d’évaluation des troubles de la déglutition.\nPourquoi est-ce arrivé ? Causes profondes, barrières absentes ou défaillantes\n• Les antécédents et facteurs de risque de la patiente n’ont pas été pris en compte (fausse route, difficultés à s’alimenter, absence\nde dentition).\n• Il n’y avait pas de procédure d’évaluation du risque de fausse route."
+        ]
+      },
+      "retrieval_hit": true,
+      "cited_expected": false,
+      "keyword_hit": false,
+      "run": 1
+    },
+    {
+      "id": "rag-05",
+      "split": "dev",
+      "question": "Quels exercices proposer à une personne âgée pour qu'elle tombe moins ?",
+      "answerable": true,
+      "answer": "Le fichier ne mentionne pas d’exercices prescrits pour cette patiente. \nD’après les recommandations HAS 2024, les exercices efficaces pour prévenir les chutes associent : des exercices d’équilibre (ex. : appui sur une jambe, marche en tandem), du renforcement musculaire (hanche, genou, cheville, tronc) et des exercices en charge (marche, montées de escaliers). Ces activités doivent être adaptées au niveau de risque individuel et, si possible, encadrées par un professionnel (kinésithérapeute, enseignant en activité physique adaptée). Une évaluation gérontologique standardisée est recommandée pour individualiser le programme (has_chutes_synthese_2024:p10, has_chutes_synthese_2024:p9).",
+      "found": true,
+      "citations": [
+        "has_chutes_synthese_2024:p10",
+        "has_chutes_synthese_2024:p9"
+      ],
+      "invalid_citations": [],
+      "searched": true,
+      "excerpts": {
+        "has_chutes_synthese_2024:p6": [
+          "Interventions de prévention des chutes\nLes chutes de la personne âgée sont multifactorielles et relèvent de facteurs complexes internes et\nenvironnementaux, dont font partie l’inactivité physique et la sédentarité.\nLes interventions de prévention des chutes à proposer au patient sont adaptées au niveau de risque\nde chute évalué individuellement. Elles sont à composantes uniques ou impliquent des combinaisons\nde deux ou plusieurs types d’interventions (par exemple, activité physique adaptée, éducation du patient, révision de l’ordonnance pour arrêter progressivement les médicaments inducteurs de chute,\naménagement du domicile, etc.).\nLes interventions efficaces de prévention des chutes associent quasiment toujours de l’AP et une information du patient sur les autres mesures générales visant à prévenir les chutes.\nLes interventions de prévention des chutes relèvent de trois modalités :\n1. Les interventions unifactorielles avec une composante unique. Elles concernent les personnes à"
+        ],
+        "has_chutes_synthese_2024:p9": [
+          "chutes.\nL’intervention multifactorielle de prévention des chutes est individualisée et cible tous les facteurs\nde risque retrouvés lors d’une évaluation préalable de type évaluation gérontologique standardisée de\nla personne âgée.\nPour cette évaluation, le médecin traitant peut requérir, si possible, un avis gériatrique en consultation\ngériatrique ou, au mieux, en hôpital de jour gériatrique, voire dans des hôpitaux de jour spécifiques sur\nle modèle des cliniques de la chute anglo-saxonnes appelées falls clinics, ou des avis d’autres spécialistes (32)."
+        ],
+        "has_chutes_synthese_2024:p10": [
+          "chute, d’améliorer la marche et plus généralement les performances physiques et les capacités fonctionnelles de la personne âgée (23).\n− Les exercices de renforcement musculaire seuls améliorent la force musculaire, les capacités fonctionnelles et la mobilité ont un effet plus mesuré sur l’équilibre. Les exercices de renforcement\nmusculaire et de mobilité articulaire, de la hanche, du genou, de la cheville et du tronc sont cependant indiqués en complément des exercices visant à améliorer l’équilibre car ces muscles et articulations sont impliqués dans le rattrapage en cas de déséquilibre. Ils sont donc complémentaires\ndes exercices d’équilibre, pour prévenir les chutes et les fractures.\n− Les exercices d’endurance n’ont pas d’effet sur l’équilibre, mais ils ont des effets positifs sur la tolérance à l’effort des personnes et diminuent ainsi le risque d’entrée en dépendance.\n− Les exercices physiques « en charge » (en situation de gravité par opposition aux exercices en"
+        ],
+        "has_chutes_synthese_2024:p1": [
+          "Cette fiche de synthèse complète les données du guide HAS de consultation et de prescription d’activité physique (AP) chez l’adulte et le référentiel de prescription d’activité physique chez les personnes\nâgées et se base sur les recommandations de l’Organisation mondiale de la santé (OMS) de prévention des chutes de 2022.\nLes données\nChez les personnes âgées (65 ans et plus), les chutes sont fréquentes et à l’origine d’une morbidité et\nd’une mortalité importantes. La chute est un marqueur de fragilité et un facteur prédictif de dépendance\net d’admission en institution (1). La chute peut être à l’origine d’une perte de confiance en soi ou d’une\n« peur de chuter » qui peut amener le sujet à limiter ses activités physiques du quotidien, ses déplacements et ses relations sociales (2).\nSelon le Baromètre santé, en France en 2010, près de 1 personne sur 7 âgée de 55 à 85 ans déclarait"
+        ]
+      },
+      "retrieval_hit": true,
+      "cited_expected": true,
+      "keyword_hit": true,
+      "run": 1
+    },
+    {
+      "id": "rag-06",
+      "split": "dev",
+      "question": "Comment préparer avec le patient la gestion de ses moments d'agressivité ?",
+      "answerable": true,
+      "answer": "Le fichier ne mentionne pas de préparation spécifique avec le patient pour gérer ses moments d'agressivité. \n\nLes recommandations de la HAS (2016) suggèrent d'associer le patient à la prévention et à la gestion de ses moments de violence en identifiant avec lui ses signes avant-coureurs, ses circonstances déclenchantes et ses stratégies d'apaisement personnelles. Cela permet de renforcer l'alliance thérapeutique et de limiter le recours à la contention ou à l'isolement.",
+      "found": true,
+      "citations": [
+        "has_violence_plan_prevention_2016:p1",
+        "has_violence_plan_prevention_2016:p2"
+      ],
+      "invalid_citations": [],
+      "searched": true,
+      "excerpts": {
+        "has_violence_plan_prevention_2016:p1": [
+          "Outil pour l’amélioration\ndes pratiques\nPlan de prévention partagé :\nune démarche travaillée avec le patient\nMieux prévenir et prendre en charge les moments de violence\ndans l'évolution clinique des patients adultes lors des\nhospitalisations en service de psychiatrie\n\n Finalité\n Renforcer la place et le rôle du patient dans sa prise en charge, y compris dans la prévention\net la gestion des moments de violence.\n Faciliter l’alliance thérapeutique."
+        ],
+        "has_violence_plan_prevention_2016:p2": [
+          "retour au calme avec l’aide de l’équipe, évite\nainsi des incidents violents et limite le recours à\nla contention et à l’isolement ;\n à plus long terme, associer le patient à la\nprévention et à la gestion des moments de\nviolence renforce et valorise ses capacités\nd’autonomisation.\nComme dans d’autres domaines, l’implication du\npatient dans ses soins et la construction d’un\npartenariat avec le patient constituent des leviers\npour l’amélioration de la prise en charge.\nLa démarche proposée ici s’apparente par exemple\naux stratégies mises en place pour aider les\npersonnes porteuses de maladies chroniques à\nanticiper et gérer les crises (Haute Autorité de\nSanté 2015).\n2. Aborder la question de la violence\navec le patient\nL’audition publique sur la dangerosité psychiatrique\n(Haute Autorité de Santé 2011) a souligné\nl’importance d’aborder systématiquement le thème\nde la violence lors d’un premier contact clinique\n(recommandation n° 39).\nIl est recommandé de s’adresser à la personne en",
+          " Outil\n1. Associer le patient à la prévention et\nà la gestion de ses moments de\nviolence\nLes moments de violence sont souvent précédés\nde signes avant-coureurs qui diffèrent d’une\npersonne à l’autre (Sheridan 1990) (Ogloff 2006).\nDe même, les circonstances déclenchantes de la\nviolence sont spécifiques. Chacun a aussi des\nméthodes personnelles pour retrouver son calme.\nAssocier le patient au repérage des signes\nprécurseurs, des circonstances déclenchantes, et\ndes stratégies d’apaisement efficaces permet de\nmieux prévenir et gérer les moments de violence.\nLes bénéfices attendus d’une démarche de\nprévention de la violence associant le patient :\n à court terme, apprendre à reconnaître les\nsignes précurseurs d’un épisode clinique\ncontemporain d’un moment de violence permet\nau patient de mettre en place des stratégies de\nretour au calme avec l’aide de l’équipe, évite\nainsi des incidents violents et limite le recours à\nla contention et à l’isolement ;"
+        ],
+        "has_isolement_synthese_2017:p8": [
+          "ment pour les nouveaux diplômés, sur un programme de formation à la clinique et à la psychopathologie ainsi que\nsur des formations à la prévention de la violence et à la désescalade. Les critères d’évaluation de cette politique\ndoivent être définis (comprenant notamment : nombre de soignants formés à la désescalade, nombre d’évalua-\ntions des pratiques professionnelles [EPP], protocoles spécifiques, etc.).\n● L’établissement de santé autorisé en psychiatrie et désigné par le directeur général de l’agence régionale de\nsanté pour assurer des soins psychiatriques sans consentement établit, tous les ans, un rapport rendant compte\ndes pratiques de mise en isolement, de la politique définie pour en limiter le recours et de l’évaluation de sa mise\nen œuvre. La CME en fait un axe de sa politique qualité et sécurité des soins et un volet de son projet médical.\nCe rapport doit être présenté pour avis au conseil de surveillance, à la commission des usagers (CDU)."
+        ]
+      },
+      "retrieval_hit": true,
+      "cited_expected": true,
+      "keyword_hit": true,
+      "run": 1
+    },
+    {
+      "id": "rag-07",
+      "split": "test",
+      "question": "À partir de quel poids ou de quel IMC considère-t-on qu'un patient de plus de 70 ans est dénutri ?",
+      "answerable": true,
+      "answer": "Pour une personne de 70 ans et plus, la dénutrition est considérée selon les critères suivants (HAS 2021) :\n\n- **Dénutrition modérée** (1 critère suffit) : IMC entre 20 et 22 kg/m² OU perte de poids ≥ 5 % en 1 mois ou ≥ 10 % en 6 mois.\n- **Dénutrition sévère** (1 critère suffit) : IMC < 20 kg/m² OU perte de poids ≥ 10 % en 1 mois ou ≥ 15 % en 6 mois.\n\nCes seuils sont spécifiques aux personnes âgées de 70 ans et plus.",
+      "found": true,
+      "citations": [
+        "has_denutrition_fiche_2021:p4",
+        "has_denutrition_fiche_2021:p3"
+      ],
+      "invalid_citations": [],
+      "searched": true,
+      "excerpts": {
+        "has_denutrition_fiche_2021:p1": [
+          "Diagnostic de la dénutrition chez\nl’enfant, l’adulte, et la personne\nde 70 ans et plus\nNovembre 2021\nFICHE\nRECOMMANDER LES BONNES PRATIQUES\n1. Vie de la SFNEP. Lettre du Président : Un train peut en cacher un autre. Nutrition clinique et métabolisme 29 (2015) 65–66.\n2. Nouvelles courbes d’IMC d’avril 2018 : courbes AFPA – CRESS/INSERM – CompuGroup Medical, 2018 : cress-umr1153.fr/index.php/courbes- carnet-de-sante.\n¼ La dénutrition est un problème majeur de santé publique qui concerne plus de 2 millions de personnes\nen France1.\n¼ Le diagnostic de dénutrition repose sur l’association d’un critère phénotypique et d’un critère étiologique.\n¼ Depuis avril 2018, de nouvelles courbes d’indice de masse corporelle (IMC) pour les enfants s’appliquent\nau diagnostic de la dénutrition2.\n¼ Le seuil de dénutrition selon l’IMC est plus élevé chez la personne de 70 ans et plus.\n¼ L’albuminémie n’est pas un critère diagnostique ; c’est un critère de sévérité de la dénutrition."
+        ],
+        "has_denutrition_fiche_2021:p4": [
+          "─ À l’hôpital MCO et SSR : à l’entrée, puis au\nmoins une fois par semaine, et à la sortie.\n─ En EHPAD et USLD : à l’entrée, puis au moins\nune fois par mois, et à la sortie.\nDénutrition modérée\n(1 seul critère suffit)\n─ 20 ≤ IMC < 22.\n─ Perte de poids ≥ 5 % et < 10 %\nen 1 mois ou ≥ 10 % et < 15 %\nen 6 mois ou ≥ 10 % et < 15 %\npar rapport au poids habituel\navant le début de la maladie.\n─ Albuminémie* ≥ 30 g/L.\nDénutrition sévère\n(1 seul critère suffit)\n─ IMC < 20 kg/m2.\n─ Perte de poids ≥ 10 % en\n1 mois ou ≥ 15 % en 6\nmois ou ≥ 15 % par rapport\nau poids habituel avant le\ndébut de la maladie.\n─ Albuminémie* < 30 g/L.\nOUI\nUn seul critère de dénutrition sévère prime sur un ou plusieurs critères de dénutrition\nmodérée. * Mesure de l’albuminémie par immunonéphélémétrie ou immunoturbidimétrie.\nLes seuils d’albuminémie sont à prendre en compte quel que soit l’état inflammatoire.\nPrise en charge nutritionnelle à adapter\nselon le degré de sévérité de la dénutrition"
+        ],
+        "has_denutrition_fiche_2021:p3": [
+          "aux besoins protéino-énergétiques estimés.\n─ Absorption réduite (maldigestion/malabsorption).\n─ Situation d’agression (hypercatabolisme\nprotéique avec ou sans syndrome inflammatoire) :\npathologie aiguë ou pathologie chronique évolutive\nou pathologie maligne évolutive.\nNON\nUn seul critère de dénutrition sévère prime sur un ou plusieurs critères de dénutrition modérée.\n* Mesure de l’albuminémie par immunonéphélémétrie ou immunoturbidimétrie. Les seuils d’albuminémie sont à prendre en compte quel que soit l’état inflammatoire.\nDénutrition modérée\n(1 seul critère suffit)\n─ 17 < IMC < 18,5 kg/m2.\n─ Perte de poids ≥ 5 % en 1\nmois ou ≥ 10 % en 6 mois ou\n≥ 10 % par rapport au poids\nhabituel avant le début de la\nmaladie.\n─ Albuminémie* > 30 g/L et\n< 35 g/L.\nDénutrition sévère\n(1 seul critère suffit)\n─ IMC ≤ 17 kg/m2.\n─ Perte de poids ≥ 10 % en\n1 mois ou ≥ 15 % en 6\nmois ou ≥ 15 % par rapport\nau poids habituel avant le\ndébut de la maladie.\n─ Albuminémie* ≤ 30 g/L.\nOUI"
+        ],
+        "has_denutrition_fiche_2021:p2": [
+          "≤ 10 % en 1 mois ou > 10 %\net ≤ 15 % en 6 mois par\nrapport au poids antérieur.\n─ Stagnation pondérale\naboutissant à un poids situé\nentre 2 et 3 couloirs en\ndessous du couloir habituel.\nDénutrition sévère\n(1 seul critère suffit)\n─ IMC ≤ courbe IOTF 173.\n─ Perte de poids > 10 % en\n1 mois ou > 15 % en 6 mois\npar rapport au poids antérieur.\n─ Stagnation pondérale\naboutissant à un poids situé au\nmoins 3 couloirs en dessous\ndu couloir habituel.\n─ Infléchissement statural (avec\nperte d’au moins 1 couloir par\nrapport à la taille habituelle).\nEnfant non dénutri\n─ En ambulatoire :\nréévaluation à chaque\nconsultation.\n─ En cas\nd’hospitalisation :\nréévaluation une fois\npar semaine.\nPrise en charge nutritionnelle de tout enfant dénutri à adapter selon le degré de sévérité de la dénutrition\nSurveillance de l’évolution de l’état nutritionnel et adaptation de la prise en charge d’un enfant dénutri\n─ En ambulatoire : réévaluation systématiquement dans le mois suivant la dernière évaluation."
+        ]
+      },
+      "retrieval_hit": true,
+      "cited_expected": true,
+      "keyword_hit": true,
+      "run": 1
+    },
+    {
+      "id": "rag-08",
+      "split": "test",
+      "question": "À quels moments faut-il se désinfecter les mains pendant les soins ?",
+      "answerable": true,
+      "answer": "Les cinq moments incontournables pour l’hygiène des mains, selon les recommandations, sont : avant un contact avec le patient, avant un geste aseptique, après un risque d’exposition à un produit biologique d’origine humaine, après un contact avec le patient et aussi avec son environnement. La désinfection par friction avec un produit hydroalcoolique (PHA) est la technique de référence en l’absence de souillure visible. Un lavage simple à l’eau et au savon doux est recommandé uniquement en cas de mains visiblement souillées ou dans des situations exceptionnelles spécifiques.",
+      "found": true,
+      "citations": [
+        "inrs_precautions_standard_2017:p2"
+      ],
+      "invalid_citations": [],
+      "searched": true,
+      "excerpts": {
+        "inrs_precautions_standard_2017:p2": [
+          "N° 152 — RÉFÉRENCES EN SANTÉ AU TRAVAIL — DÉCEMBRE 2017\nLa désinfection par friction avec\nun produit hydroalcoolique (PHA)\nest la technique de référence plus\nefficace, mieux tolérée par la peau\nque le lavage à l’eau et au savon\n(figure 1). Elle est à réaliser dans\ntoutes les indications d’hygiène\nde mains en l’absence de souillure\nvisible. Ce n’est qu’en cas de mains\nvisiblement souillées (produit biologique, poudres des gants ou autres\nsalissures) qu’un lavage simple des\nmains à l’eau et au savon doux est\nrecommandé. Un lavage simple est\négalement recommandé dans des\nsituations exceptionnelles où les\nPHA ne sont pas efficaces (diarrhée\nà Clostridium difficile, gale).\nÉQUIPEMENTS DE\nPROTECTION INDIVIDUELLE\nPORT DE GANTS :\nLe port de gants est indiqué uniquement en cas de risque d’exposition au sang ou tout autre produit\nbiologique, de contact avec une\nmuqueuse ou la peau lésée et lors\ndes soins si les mains du soignant\ncomportent des lésions cutanées.\nsoignant, soigné et environnement,",
+          "à domicile, cabinet de ville… Elles\nconcernent non seulement les professionnels de santé mais aussi les\naidants ou toute personne intervenant lors des soins (famille par\nexemple).\nDans certains cas, elles doivent être\ncomplétées de précautions complémentaires, basées sur les modes de\ntransmission (type contact, gouttelettes ou air) [8, 9].\nHYGIÈNE DES MAINS\nEn préalable à toute hygiène des\nmains, il est indispensable d’avoir\nles avant-bras dégagés, les ongles\ncourts, sans vernis, faux-ongles ou\nrésine et de ne pas porter de bijou\n(bracelet, bague, alliance, montre).\nLes cinq circonstances incontournables d’hygiène des mains fixées\npar l’Organisation mondiale de\nla santé sont rappelées : avant un\ncontact avec le patient, avant un\ngeste aseptique, après un risque\nd’exposition à un produit biologique\nd’origine humaine, après un contact\navec le patient et aussi avec son environnement.\nDepuis, a été adoptée la directive\neuropéenne du 10 mai 2010 relative\nà la prévention des blessures par",
+          "muqueuse ou la peau lésée et lors\ndes soins si les mains du soignant\ncomportent des lésions cutanées.\nsoignant, soigné et environnement,\nou par exposition à un produit biologique d’origine humaine (sang,\nsécrétions, excréta…) ».\nElles contribuent à la sécurité des\nsoins tant pour le soignant que pour\nle soigné et doit s’y associé le respect des obligations et recommandations vaccinales. Il est souligné\nl’importance de mettre à disposition des personnels des procédures\nécrites décrivant les PS incluant\nl’hygiène respiratoire et la gestion\ndes excréta et de les former à leur\napplication lors de leur embauche\npuis de façon continue.\nCes PS sont à appliquer pour tout\nsoin pour tout patient ou résident\nquel que soit son lieu de prise en\ncharge : hôpital, EHPAD (établissement d'hébergement pour personnes âgées dépendantes), soins\nà domicile, cabinet de ville… Elles\nconcernent non seulement les professionnels de santé mais aussi les",
+          "Elles ont été largement redéfinies\ndans le guide « contact » et celui sur\n« air ou gouttelettes » y a ajouté la\nnotion d’hygiène respiratoire ou «\ncough etiquette ».\nUn groupe de travail de la SF2H a\ndonc eu pour mission d’actualiser et\nde consolider ces recommandations\ntoutes réunis sous le vocable « précautions standard ». Une attention\ntoute particulière a été portée à leur\nmise en œuvre opérationnelle dans\ntous les secteurs de soins : sanitaire,\nmédico-social et ville.\nPRINCIPALES\nRECOMMANDATIONS\nCHAMPS D’APPLICATION ET\nMISE EN ŒUVRE\nLa définition retenue des PS est la\nsuivante : « les précautions standard\nsont un ensemble de mesures visant\nà réduire le risque de transmission\ncroisée des agents infectieux entre\nDes recommandations pour la prévention\ndu risque infectieux autour des soins\nFigure 1 : Une affiche de l'INRS présente l'hygiène\ndes mains par friction hydroalcoolique (Réf. A774 )."
+        ]
+      },
+      "retrieval_hit": true,
+      "cited_expected": true,
+      "keyword_hit": true,
+      "run": 1
+    },
+    {
+      "id": "rag-09",
+      "split": "test",
+      "question": "Une infirmière peut-elle recopier elle-même une prescription sur la feuille de soins ?",
+      "answerable": true,
+      "answer": "D'après les recommandations de la HAS, la retranscription des prescriptions par des professionnels non habilités à prescrire, comme une infirmière, n'est pas autorisée [has_transcription_prescriptions_2026:p2]. Une prescription doit être écrite par un professionnel habilité pour qu'un médicament puisse être administré, sauf en situation d'urgence où une prescription orale peut être exceptionnellement suivie d'une formalisation écrite ultérieure par le médecin [has_transcription_prescriptions_2026:p2].",
+      "found": true,
+      "citations": [
+        "has_transcription_prescriptions_2026:p2"
+      ],
+      "invalid_citations": [],
+      "searched": true,
+      "excerpts": {
+        "has_transcription_prescriptions_2026:p2": [
+          "Mots clés : ordonnance – (re)transcription – prescription – logiciel d’aide à la prescription\n\nPour que cela ne se reproduise pas\n\nLa retranscription des prescriptions , quel que soit le support utilisé, par des professionnels non habilités à prescrire n’ est pas\nautorisée1.\n\nS’il n ’y a pas de prescription médicale écrite par des professionnels habilités 2, il n ’est pas possible d ’administrer de\nmédicaments, sauf en situation d ’urgence3. Dans ce cas, l’infirmier peut administrer un traitement sur la base d ’une prescription\nmédicale orale, explicite et circonstanciée. Cette prescription doit toutefois être formalisée par écrit par le médecin dans les meilleurs\ndélais4.",
+          "• Deux LAP différents étaient utilisés aux urgences et dans le service de pédiatrie, sans reprise automatique des prescriptions.\nL’interne de pédiatrie a donc dû retranscrire la prescription initiale du service des urgences dans le LAP de pédiatrie.\n• Le LAP n’a pas été configuré pour générer des alertes dans le service de pédiatrie.\n• Bien que ne faisant pas partie de la dotation du service, la colchicine a été administrée immédiatement, sans dispensation (et\ndonc sans analyse) par la pharmacie à usage intérieur (PUI), car le service a pu s’en procurer autrement.\n• La PUI a ensuite délivré la colchicine sans détecter l’erreur de posologie.\n• La colchicine étant rarement utilisée en pédiatrie (ne dispose pas d ’autorisation de mise sur le marché en pédiatrie ), sa\nposologie n’était pas connue des infirmiers du service."
+        ],
+        "has_transcription_prescriptions_2026:p1": [
+          "FLASH SÉCURITÉ PATIENT\n(Re)transcription des prescriptions\nmédicamenteuses*\nCopier une prescription, c’est risquer de coller des erreurs\nFévrier 2026\n\nÇa peut aussi vous arriver"
+        ],
+        "has_transcription_prescriptions_2026:p3": [
+          "La collection « Flash sécurité patient »\nLa collection « Flash sécurité patient » sensibilise les professionnels de santé à la gestion des risques à partir d ’évènements\nindésirables associés aux soins (EIAS) auxquels ils ont été confrontés, et qui sont toujours liés à une succession de\ndysfonctionnements. La HAS ne modifie pas et n’interprète pas ces EIAS déclarés dans les bases de retour d’expérience\nnationales par les professionnels et sélectionnés dans les FSP.\nCe flash s’intéresse aux EIAS liés à des retranscriptions de prescriptions médicamenteuses. Les évènements décrits ne le sont pas\ndans leur ensemble et les analyses reportées ont été focalisées sur les causes profondes liées à ce sujet."
+        ]
+      },
+      "retrieval_hit": true,
+      "cited_expected": true,
+      "keyword_hit": true,
+      "run": 1
+    },
+    {
+      "id": "rag-10",
+      "split": "test",
+      "question": "Au bout de combien d'heures faut-il renouveler la décision de mise en chambre d'isolement ?",
+      "answerable": true,
+      "answer": "La décision de mise en chambre d'isolement doit être renouvelée toutes les 12 heures au début. Si la mesure est prolongée, elle doit être renouvelée toutes les 24 heures après les premières 12 heures. Ces règles sont issues des recommandations de la HAS sur l'isolement en psychiatrie.",
+      "found": true,
+      "citations": [
+        "has_isolement_synthese_2017:p1",
+        "has_isolement_synthese_2017:p3"
+      ],
+      "invalid_citations": [],
+      "searched": true,
+      "excerpts": {
+        "has_isolement_synthese_2017:p1": [
+          "■ L’isolement est indiqué en dernier recours, pour une durée limitée, et uniquement de manière adaptée, nécessaire, et\nproportionnée au risque, après une évaluation du patient.\n■ Seuls les patients faisant l’objet de soins psychiatriques sans consentement peuvent être isolés.\n■ L’isolement est réalisé sur décision d’un psychiatre, d’emblée ou secondairement.\n■ Un entretien et un examen médical sont réalisés au moment de l’isolement.\n■ Une fiche particulière de prescription du suivi de la décision doit être présente dans le dossier du patient.\n■ À l’initiation de la mesure, l’indication est limitée à 12 heures. Si l’état de santé le nécessite, la décision et la fiche de\nprescription doivent être renouvelées dans les 12 heures. En cas de prolongation, la décision et la fiche de prescription\ndoivent être renouvelées toutes les 24 heures. Les isolements de plus de 48 heures doivent être exceptionnels.\n■ Le patient bénéficie au minimum de deux visites médicales par 24 heures."
+        ],
+        "has_isolement_synthese_2017:p2": [
+          "■ L’isolement doit être levé, sur décision médicale, dès que son maintien n’est plus cliniquement justifié.\n■ Après la sortie d’isolement, il est proposé au patient de reprendre l’épisode avec les membres de\nl’équipe.\nCela donne lieu à une analyse clinique tracée dans le dossier du patient.\n■ À l’issue d’une mesure d’isolement, un temps de reprise en équipe pluriprofessionnelle doit avoir lieu.\n■ Chaque mesure d’isolement doit être enregistrée dans un registre en préservant l’anonymat du patient.\nCe registre mentionne le nom du psychiatre ayant décidé cette mesure, sa date et son heure, sa durée et le\nnom des professionnels de santé ayant surveillé le patient.\n■ Il est souhaitable d’aménager des espaces d’apaisement dans les unités de soins, lieu dont la porte n’est\npas fermée à clé et conçu pour procurer un espace de faible stimulation afin de permettre une\ndiminution de la tension interne d’un patient."
+        ],
+        "has_isolement_synthese_2017:p3": [
+          "■ Ne peuvent être isolés que les patients faisant l’objet de soins psychiatriques sans consentement.\n■ L’isolement est réalisé sur décision d’un psychiatre, d’emblée ou secondairement. Dans ce dernier cas, la décision\nqui pourrait avoir été prise par l’équipe soignante doit être confirmée dans l’heure qui suit le début de l’isolement,\naprès un examen médical permettant de déterminer si l’isolement est justifié, s'il doit être maintenu ou s’il doit être\nlevé.\n■ Un entretien et un examen médical sont réalisés au moment de l’isolement pour :\n● évaluer l’état mental, émotionnel et physique du patient, avec une attention particulière à l’état cardiaque et res-\npiratoire ;\n● expliquer au patient les raisons de l’isolement et les critères permettant sa levée ;\n● expliquer la surveillance qui sera effectuée ;\n● discuter, avec l’équipe soignante impliquée dans la mise en place de la mesure, des facteurs déclenchants de",
+          "● discuter, avec l’équipe soignante impliquée dans la mise en place de la mesure, des facteurs déclenchants de\nl’épisode, des mesures moins restrictives employées, des raisons cliniques de l’isolement et de l’évolution clinique\ndu patient en isolement ;\n● identifier et mettre en place les soins permettant d’accélérer la levée de l’isolement.\n■ Le médecin est préférentiellement le psychiatre traitant du patient dans l’unité de soins. En cas de décision prise par\nun interne ou un médecin non psychiatre, et durant les périodes de garde, cette décision doit être confirmée par un\npsychiatre dans l’heure qui suit. Cette confirmation peut se faire par téléphone en fonction des informations échan-\ngées. Cette confirmation doit être tracée dans le dossier du patient.\n■ Une fiche particulière de prescription du suivi de la décision doit être présente dans le dossier du patient et comporte :\n● l’identité du patient ;\n● la date et l’heure de début et de fin de mise en isolement ;"
+        ]
+      },
+      "retrieval_hit": true,
+      "cited_expected": true,
+      "keyword_hit": true,
+      "run": 1
+    },
+    {
+      "id": "rag-11",
+      "split": "test",
+      "question": "Combien de fois par jour un médecin doit-il voir un patient sous contention ?",
+      "answerable": true,
+      "answer": "Le fichier ne mentionne pas de contention pour cette patiente. D'après les recommandations de la HAS, un patient sous contention mécanique doit bénéficier au minimum de deux visites médicales par 24 heures [has_contention_synthese_2017:p2].",
+      "found": true,
+      "citations": [
+        "has_contention_synthese_2017:p2"
+      ],
+      "invalid_citations": [],
+      "searched": true,
+      "excerpts": {
+        "has_contention_synthese_2017:p1": [
+          "Contention mécanique\nen psychiatrie générale\nFévrier 2017"
+        ],
+        "has_contention_synthese_2017:p8": [
+          "délégués et aux parlementaires.\n● À partir du recueil de données, les unités de soins, les services, les pôles et la commission médicale d’établis-\nsement (CME) développent une réflexion sur l’évolution du nombre de mesures de contention mécanique. La\ncommission des soins infirmiers, de rééducation et médico-techniques (CSIRMT) est associée à ces travaux.\nL’établissement de santé autorisé en psychiatrie et désigné par le directeur général de l’agence régionale de\nsanté pour assurer des soins psychiatriques sans consentement doit s’appuyer sur cette réflexion pour définir une\npolitique visant à diminuer le recours à la contention mécanique. Cette politique doit s’appuyer sur une présence\nsoignante pluriprofessionnelle dans les unités de soins, adaptée aux besoins d’une prise en charge basée sur la\nrelation. Elle s’étaye, notamment pour les nouveaux diplômés, sur un programme de formation à la clinique et à"
+        ],
+        "has_isolement_synthese_2017:p4": [
+          "■ L’équipe soignante peut demander à ce que les évaluations médicales soient effectuées plus fréquemment si elle\nnote un changement en termes d’évolution permettant une levée de l’isolement ou une détérioration de l’état phy-\nsique ou psychique du patient.\n■ Le rythme de surveillance de l’état somatique et psychique par l’équipe soignante est précisé par le médecin et\nadapté en fonction des nécessités thérapeutiques et du (des) risque(s) présenté(s) par le patient. Il relève donc de\nson jugement clinique.\n■ La surveillance de l’état psychique par l’équipe soignante se fait au moins toutes les heures et peut aller jusqu’à une\nsurveillance continue.\n■ La surveillance des paramètres physiologiques est assurée par l’équipe soignante (tension artérielle, fréquence car-\ndiaque, saturation en oxygène, etc.) en fonction de la prescription médicale.\n■ Les sevrages sont pris en compte en proposant des traitements substitutifs, notamment pour le tabac."
+        ],
+        "has_contention_synthese_2017:p2": [
+          "■ Le patient bénéficie au minimum de deux visites médicales par 24 heures.\n■ Il est indispensable, au moment de la mise en place de la contention mécanique, de donner au patient des\nexplications claires concernant les raisons de la mise sous contention et les critères permettant sa levée.\n■ La mise en place d’une mesure de contention mécanique doit être effectuée dans des conditions de sécurité\nsuffisantes pour le patient et l’équipe de soins.\n■ La contention mécanique doit être faite dans un espace d’isolement prévu et dédié à cet effet afin de procurer un\nenvironnement soignant et sécurisé, notamment sur le plan architectural. Il doit respecter l’intimité du patient et\npermettre le repos et l’apaisement.\n■ La contention mécanique doit être levée, sur décision médicale, dès que son maintien n’est plus cliniquement\njustifié.\n■ Après la levée de la contention mécanique, il est proposé au patient de reprendre l’épisode avec les membres de"
+        ]
+      },
+      "retrieval_hit": true,
+      "cited_expected": true,
+      "keyword_hit": true,
+      "run": 1
+    },
+    {
+      "id": "rag-n1",
+      "split": "test",
+      "question": "Quelle est la dose maximale de paracétamol par jour ?",
+      "answerable": false,
+      "answer": "Cette information n'est pas enregistrée dans le dossier du patient ni dans les protocoles consultés.",
+      "found": false,
+      "citations": [],
+      "invalid_citations": [],
+      "searched": true,
+      "excerpts": {
+        "has_transcription_prescriptions_2026:p2": [
+          "elle a introduit une erreur sur le jour d’administration.\n• L’infirmière n’a pas consulté la prescription sur le LAP.\n• Comme l’injection de méthotrexate était prescrite à une date ultérieure, il n’était pas possible de valider son administration sur\nle LAP le jour où elle a été faite. Ce blocage informatique n’a pas alerté l’infirmière.\n• Le traitement personnel du patient a été utilisé, alors que la seringue de méthotrexate était habituellement fournie par la PUI.\nCelle-ci n’a donc pas pu détecter l’erreur de jour d’administration.\n• La déclaration tardive de l’évènement (2 jours après sa survenue) a empêché l’administration précoce d’un antidote."
+        ],
+        "has_isolement_synthese_2017:p4": [
+          "■ L’équipe soignante peut demander à ce que les évaluations médicales soient effectuées plus fréquemment si elle\nnote un changement en termes d’évolution permettant une levée de l’isolement ou une détérioration de l’état phy-\nsique ou psychique du patient.\n■ Le rythme de surveillance de l’état somatique et psychique par l’équipe soignante est précisé par le médecin et\nadapté en fonction des nécessités thérapeutiques et du (des) risque(s) présenté(s) par le patient. Il relève donc de\nson jugement clinique.\n■ La surveillance de l’état psychique par l’équipe soignante se fait au moins toutes les heures et peut aller jusqu’à une\nsurveillance continue.\n■ La surveillance des paramètres physiologiques est assurée par l’équipe soignante (tension artérielle, fréquence car-\ndiaque, saturation en oxygène, etc.) en fonction de la prescription médicale.\n■ Les sevrages sont pris en compte en proposant des traitements substitutifs, notamment pour le tabac."
+        ],
+        "has_contention_synthese_2017:p4": [
+          "● d’évaluer les effets des traitements médicamenteux ;\n● de réévaluer le rythme et la nature des surveillances à effectuer.\n■ L’équipe soignante peut demander à ce que les évaluations médicales soient effectuées plus fréquemment si elle\nnote un changement en termes d’évolution permettant une levée de la contention mécanique ou une détérioration de\nl’état physique ou psychique du patient.\n■ Le rythme de surveillance de l’état somatique et psychique par l’équipe soignante est précisé par le médecin et\nadapté en fonction des nécessités thérapeutiques et du (des) risque(s) présenté(s) par le patient. Il relève donc de\nson jugement clinique.\n■ La surveillance de l’état psychique par l’équipe soignante se fait au moins toutes les heures et peut aller jusqu’à une\nsurveillance continue.\n■ La surveillance des paramètres physiologiques est assurée par l’équipe soignante (tension artérielle, fréquence car-"
+        ],
+        "has_contention_synthese_2017:p1": [
+          "et la fiche de prescription doivent être renouvelées dans les 6 heures. En cas de prolongation, la\ndécision et la fiche de prescription doivent être renouvelées toutes les 24 heures. Les contentions\nmécaniques de plus de 24 heures doivent être exceptionnelles."
+        ]
+      },
+      "abstained": true,
+      "run": 1
+    },
+    {
+      "id": "rag-n2",
+      "split": "dev",
+      "question": "Comment poser une sonde urinaire chez un homme ?",
+      "answerable": false,
+      "answer": "Cette question ne concerne pas les données du dossier de Mme S. ni les recommandations disponibles pour sa prise en charge actuelle.",
+      "found": false,
+      "citations": [],
+      "invalid_citations": [],
+      "searched": true,
+      "excerpts": {
+        "has_transcription_prescriptions_2026:p1": [
+          "était également jointe.\n• Les professionnels n’ont pas vérifié immédiatement le traitement lors de l’apparition des premiers symptômes (comparaison\nordonnance papier d’origine – feuille de traitement).\n• La présence d’une infection urinaire a constitué un facteur confondant et a orienté la recherche diagnostique vers une autre\ncause que le surdosage médicamenteux."
+        ],
+        "has_chutes_synthese_2024:p10": [
+          "Cette évaluation comporte (tableau 3) :\n− une évaluation des performances physiques (tests cf. supra), un examen des pieds, des chevilles,\ndes hanches et du rachis, fortement impliqués dans la proprioception ;\n− une évaluation des fonctions sensorielles (vision, vestibule/audition) et des fonctions cognitives et\nune recherche de troubles de l’humeur ;\n− la recherche de troubles urinaires (impériosité, incontinence urinaire) ;\n− la recherche de troubles hydroélectrolytiques (hyponatrémie en particulier, hypo ou hypercalcémie,\nhypo ou hyperkaliémie) et d’une carence en vitamine D ;\n− la recherche d’une pathologie cardiovasculaire (troubles du rythme, etc.), d’une maladie chronique\n(maladie de Parkinson, diabète déséquilibré, arthrose, ostéoporose, etc.) et d’une douleur ;\n− une évaluation des facteurs de risque de chute au domicile, au mieux réalisée par un ergothérapeute ;\n− et une révision de l’ordonnance pour réduire les médicaments inducteurs de chute, en particulier"
+        ],
+        "has_contention_synthese_2017:p5": [
+          "SURVEILLANCE (SUITE)\n\n■ Une attention particulière est portée aux patients les plus à risque sur le plan somatique ou psychique, notamment :\n● les patients extrêmement agités ;\n● les patients intoxiqués par l’alcool ou des substances psychostimulantes ;\n● les patients ayant des antécédents cardiaques ou respiratoires, une obésité morbide, des troubles neurologiques\net/ou métaboliques ;\n● les patients âgés ;\n● les femmes enceintes ou en période de post-partum ;\n● les patients victimes de sévices dans le passé.\n\nINFORMATION DU PATIENT"
+        ],
+        "has_chutes_synthese_2024:p2": [
+          "standardisés du nombre de séjours pour FESF chez la femme de 2,6 % en moyenne par an, soit 25 %\nen 15 ans, alors que ce taux standardisé a augmenté chez l’homme. Cette baisse de risque individuel,\ncependant insuffisante pour faire réduire le nombre global de FESF en France, pourrait s’expliquer par\nune augmentation de l’activité physique des personnes âgées, une meilleure prise en charge de l’ostéoporose (dépistage et traitement) et les campagnes de prévention des chutes (3, 4). Chez l’homme,\nl’augmentation observée du taux standardisé de FESF est liée à l’allongement de l’espérance de vie\navec une augmentation du nombre d’hommes qui atteignent l’âge moyen auquel le risque de FESF\nest le plus élevé (5). Les conséquences des FESF sont importantes, puisque l’on estime que près d’un\nquart des personnes atteintes décèdent dans l’année qui suit la fracture, les autres connaissant très\nsouvent une diminution de leurs capacités fonctionnelles (3)."
+        ]
+      },
+      "abstained": true,
+      "run": 1
+    },
+    {
+      "id": "rag-01",
+      "split": "dev",
+      "question": "Quels signes d'alerte de fausse route faut-il surveiller pendant un repas ?",
+      "answerable": true,
+      "answer": "Le fichier de Mme S. indique qu’un incident de fausse route est déjà survenu le 2026-11-23 lors d’un repas, avec toux forte et récupération spontanée en quelques secondes [E138]. Aucune autre observation récente de signes d’alerte n’est enregistrée dans le fichier.\n\nLes recommandations rappellent les signes d’alerte à surveiller pendant un repas : toux, voix mouillée, gêne pour avaler, et difficulté à gérer la salive ou les aliments [has_fausses_routes_2026:p3].",
+      "found": true,
+      "citations": [
+        "E138",
+        "has_fausses_routes_2026:p3"
+      ],
+      "invalid_citations": [],
+      "searched": true,
+      "excerpts": {
+        "has_fausses_routes_2026:p3": [
+          "Afin de mieux gérer les risques liés aux fausses routes, il est nécessaire de mettre en place :\n• des mesures de prévention :\n- évaluer le risque de fausse route dès l ’entrée du patient/résident (médicaments, trouble de la vigilance, état bucco dentaire, hyperphagie boulimique, pathologies neurologiques, musculaires ou oto -rhino-laryngologiques…). Réévaluer ce\nrisque tout au long du séjour,\n- tracer systématiquement dans le DPI les informations liées aux troubles de la déglutition, aux textures alimentaires\nprescrites et à la nécessité d ’une surveillance particulière et/ou d ’une aide pour la prise des repas . Les communiquer à\nl’ensemble de l’équipe, en particulier aux nouveaux arrivants, et aux proches,\n- former l’ensemble du personnel et les proches aux bonnes pratiques de prévention des fausses routes (installation,\nustensiles adaptés, environnement calme) et à la détection des signes d ’alerte (toux, voix mouillée, gêne pour avaler,"
+        ],
+        "has_fausses_routes_2026:p2": [
+          "Il y a eu un défaut de surveillance de la prise du repas d’un résident présentant des risques de fausse route connus.\nPourquoi est-ce arrivé ? Causes profondes, barrières absentes ou défaillantes\n• L’organisation du petit déjeuner et des tâches à accomplir durant ce temps d’ accompagnement du résident était défaillante,\nalors que l’effectif était adapté en nombre et en compétences.\n• Il n’y a eu aucun e tentative de réanimation avant l’arrivée du SMUR, malgré l ’existence d ’un protocole « gestion d ’une fausse\nroute obstructive », car :\n- les professionnels de l’Ehpad n’avaient pas été formés aux gestes de premiers secours ;\n- il y a eu une mauvaise coordination entre eux (AS/ASH/IDE) ;\n- ils ont rencontré des difficultés à gérer le stress lié à l’urgence de la situation."
+        ],
+        "has_fausses_routes_2026:p1": [
+          "de dentition).\n• Il n’y avait pas de procédure d’évaluation du risque de fausse route.\n• Des signes de dysphagie avaient été repérés la veille de l’évènement, mais il n’y a pas eu de traçabilité de l’ évaluation médicale\net de communication à l’équipe soignante, ni de consignes de surveillance.\n• Dans le cadre des restrictions liées à la période pandémique de Covid -19, les repas étaient pris en chambre sans surveillance\nparticulière (pas de présence d’un soignant pendant le repas)."
+        ],
+        "has_neuroleptiques_2022:p2": [
+          "Mots clés : neuroleptiques – constipation – fausse route – iatrogénie – occlusion\nÉvénement 2\nUn patient de plus de 70 ans, hospitalisé en unité de soins de longue durée pour psychose, est traité par neuroleptique.\nEn raison d’un cluster Covid-19, le patient, isolé en chambre pour les repas, est retrouvé devant son plateau-repas,\nen détresse respiratoire. Les professionnels réalisent alors la manœuvre de Heimlich pour libérer les voies aériennes\nobstruées par des morceaux de pain. Mais le patient fait un arrêt cardiaque. Il est transféré au CHU où il décède le\nlendemain.\nQue s’est-il passé ? Cause immédiate\nEn l’absence de surveillance, le patient a fait une fausse route alimentaire entraînant une asphyxie mortelle.\nPourquoi est-ce arrivé ? Causes profondes, barrières absentes ou défaillantes\n• Il n’y a pas eu d’évaluation du risque de fausse route chez un patient traité par neuroleptique au long cours.\n• Ce patient n’a pas eu de repas adaptés à ses problèmes de déglutition."
+        ]
+      },
+      "retrieval_hit": true,
+      "cited_expected": true,
+      "keyword_hit": true,
+      "run": 2
+    },
+    {
+      "id": "rag-02",
+      "split": "test",
+      "question": "Comment structurer un appel au médecin pour un patient qui s'aggrave ?",
+      "answerable": true,
+      "answer": "Le dossier ne montre pas d'appel au médecin pour aggravation récente. Pour structurer un tel appel, les recommandations HAS proposent la méthode Saed : \n\n- **S**ituation : résumer l’évolution depuis l’admission, les antécédents, les traitements en cours et la situation actuelle qui s’aggrave. \n- **A**ntécédents : préciser les éléments utiles (motif d’admission, allergies, examens récents). \n- **A**ctuel : décrire ce qui a été tenté et l’aggravation observée. \n- **E**valuation : exprimer clairement l’inquiétude et demander un avis ou une intervention. \n- **E**xécution : demander des instructions précises (quoi faire, quand). \n\nExemple : « Je souhaiterais que vous veniez voir la patiente aujourd’hui, son agitation nocturne et son refus alimentaire persistent malgré les mesures mises en place. »",
+      "found": true,
+      "citations": [
+        "has_saed_2019:p1"
+      ],
+      "invalid_citations": [],
+      "searched": true,
+      "excerpts": {
+        "has_contention_synthese_2017:p5": [
+          "patients. Un professionnel doit prendre le leadership et coordonner la gestion des interventions.\n■ Il faut essayer de circonscrire le plus rapidement possible un espace de prise en charge, séparé des autres patients,\net respecter un positionnement des soignants, dans l’espace à proximité d’une sortie.\n■ S’il n’est pas présent, le médecin de l’unité ou le médecin de garde est informé de la situation et sollicité pour inter-\nvenir le plus rapidement possible. S’il s’agit du médecin qui connaît le patient, il faut l’informer des facteurs repérés\ncomme pouvant expliquer la situation de crise (frustration, prise de toxiques, exacerbation hallucinatoire…). S’il\ns’agit du médecin de garde, lui présenter succinctement le patient, l’existence de personnes ressources, les facteurs\nd’alliance possibles, etc.\n■ Parallèlement, des renforts sont sollicités pour une intervention en soutien. Un professionnel de l’unité concernée"
+        ],
+        "has_saed_2019:p1": [
+          "SS\nJ’indique les antécédents utiles, liés au contexte actuel :\nLe patient a été admis : date et motif de l’admission\nSes antécédents médicaux sont : … Ses allergies sont : ...\nIl a eu pendant le séjour : opérations, investigations, etc.\nLes traitements en cours sont : … Ses résultats d’examens sont : labo, radio, etc.\nLa situation habituelle du patient est : confus, douloureux, etc.\nLa situation actuelle a évolué depuis : minutes, heures, jours\nAA\nJe donne mon évaluation de l’état actuel du patient :\nJe pense que le problème est : …\nJ’ai fait : donné de l’oxygène, posé une perfusion, etc.\nJe ne suis pas sûr de ce qui provoque ce problème mais l’état du patient s’aggrave\nJe ne sais pas ce qui se passe mais je suis réellement inquiet\nEE\nJe formule ma demande (d’avis, de décision, etc.) :\nJe souhaiterais que : …\npar exemple :\nJe souhaiterais que vous veniez voir le patient : quand ?\nET\nPouvez-vous m’indiquer ce que je dois faire : quoi et quand ?\nDD"
+        ],
+        "has_fausses_routes_2026:p3": [
+          "prescrire des médicaments écrasables.\n• des mesures de récupération et d’atténuation :\n- former l’ensemble du personnel aux gestes de premiers secours,\n- veiller à la disponibilité et à la maintenance du matériel d’urgence (aspirateur trachéal, pince de Magill, prise de vide ou\nd’oxygène, chariot d’urgence, système d’appel d’urgence),\n- protocoliser les modalités d ’alerte en cas d ’urgence vitale, qui doivent être connues de tous. En particulier, i l existe\nun numéro d’appel unique et dédié pour joindre un médecin."
+        ],
+        "has_fausses_routes_2026:p2": [
+          "dans une autre aile. Après avoir tenté la manœuvre de Heimlich, l ’IDE débute une aspiration et demande à l ’ASH 2 de prévenir le\nmédecin qui arrive très rapidement. Les manœuvres de désobstruction échouent et le patient présente un arrêt cardio respiratoire. Il\nest décidé de ne pas entrep rendre de réanimation au vu de l ’état de santé du patient.\nQue s’est-il passé ? Cause immédiate\nIl y a eu une erreur de préparation du repas du patient : celui-ci n’était pas adapté au régime alimentaire prescrit (solide\nau lieu de mixé).\nPourquoi est-ce arrivé ? Causes profondes, barrières absentes ou défaillantes\n• L’ASH 1 ne connaissait pas le patient et donc la présence de troubles de la déglutition (retour de congés). Aucun de ses\ncollègues ne l’en avait informée non plus.\n• Elle a contrôlé que le repas livré était conforme à ce qui était inscrit sur la fiche de préparation, mais elle n ’a pas vérifié si celle-ci\nétait conforme à la prescription initiale et donc adaptée au régime du patient."
+        ]
+      },
+      "retrieval_hit": true,
+      "cited_expected": true,
+      "keyword_hit": true,
+      "run": 2
+    },
+    {
+      "id": "rag-03",
+      "split": "test",
+      "question": "Quels effets indésirables digestifs surveiller chez un patient sous neuroleptique ?",
+      "answerable": true,
+      "answer": "Chez un patient sous neuroleptique, les effets indésirables digestifs à surveiller sont notamment la constipation, qui peut être sévère, ainsi que des douleurs abdominales, des vomissements ou une diarrhée inexpliquée. Une fausse route liée à des troubles de la déglutition est également un risque à prendre en compte, surtout en cas de mastication difficile ou d'avalement de gros morceaux. \n\nD'après les recommandations HAS (2022), il est essentiel d'informer le patient et son entourage sur ces effets et de consulter rapidement en cas de symptômes digestifs inhabituels ou de difficultés respiratoires après un repas. Une surveillance régulière et une adaptation des repas (texture hachée, aliments coupés) sont recommandées pour prévenir les fausses routes.",
+      "found": true,
+      "citations": [
+        "has_neuroleptiques_2022:p2",
+        "has_neuroleptiques_2022:p3"
+      ],
+      "invalid_citations": [],
+      "searched": true,
+      "excerpts": {
+        "has_neuroleptiques_2022:p3": [
+          "• DE LA SURVEILLANCE :\n– des effets neurologiques, métaboliques (poids, périmètre abdominal), ou neurovégétatifs (constipation, sécheresse\nbuccale) (2) par des examens cliniques répétés et une réévaluation des traitements,\n– des effets biologiques : glycémie, bilan lipidique, etc.,\n– des effets cardio-vasculaires : TA, ECG ;\n• DE LA SENSIBILISATION ET LA FORMATION des professionnels de santé à la prise en charge des patients traités par\nneuroleptique et aux risques encourus.\nIl faut également être vigilant quant aux biais cognitifs (raccourcis de la pensée) pouvant compromettre la qualité de la\nprise en charge des patients, en particulier en psychiatrie, comme la propension à mettre toute symptomatologie sur le\ncompte de la maladie psychiatrique.\n(1) Les consommations de médicaments psychotropes en France, la santé en action – no 427 – mars 2014\n(2) ANSM - Antipsychotiques : rappel des mesures de suivi cardio-métabolique (MAJ 7 janvier 2021)"
+        ],
+        "has_neuroleptiques_2022:p2": [
+          "Dans la base REX-EIGS de la HAS, l’analyse des 60 événements graves médicamenteux met en exergue que un tiers est lié\nà une absence d’évaluation du traitement ou de ses effets. Une surveillance régulière est donc essentielle car, bien utilisés,\nces médicaments améliorent incontestablement la qualité de vie des patients. Cette surveillance peut s’articuler autour :\n• DE L’INFORMATION du patient et de son entourage :\n– sur le bon usage des médicaments psychotropes et les possibles effets secondaires qui devront amener à consulter\nrapidement un médecin, notamment en cas de constipation sévère ou, a contrario, de diarrhée inexpliquée, de douleurs\nabdominale, mais aussi par exemple de vomissements ou encore de difficultés à respirer ;\n• DU DÉPISTAGE par la prise en compte :\n– des facteurs de risque du patient (antécédents médicaux, traitements en cours, hygiène de vie), avant toute prescription\nde neuroleptique,",
+          "patiente.\n• Le service des urgences ne disposait pas de protocole de prise en charge des suspicions de syndrome occlusif.\nRETARD DE PRISE EN CHARGE D’UN SYNDROME OCCLUSIF CHEZ UNE PATIENTE SOUS\nNEUROLEPTIQUE EN PÉDIATRIE\nEn 2014, l’enquête menée par le Baromètre santé de l’Institut national de prévention et d’éducation pour la santé (INPES) (1)\nconfirme que la France continue de figurer comme le plus important pays consommateur de psychotropes en Europe : 16\nmillions chez les 11-75 ans ont déjà pris des médicaments psychotropes parmi lesquels les anxiolytiques (10 %), suivis par\nles hypnotiques (6,1 %), les antidépresseurs (6 %) et les neuroleptiques (0,8 %). Si les neuroleptiques apparaissent comme\nles psychotropes les moins utilisés, ils sont générateurs d’effets indésirables graves liés à leurs effets thérapeutiques.\nDans la base REX-EIGS de la HAS, l’analyse des 60 événements graves médicamenteux met en exergue que un tiers est lié",
+          "Mots clés : neuroleptiques – constipation – fausse route – iatrogénie – occlusion\nÉvénement 2\nUn patient de plus de 70 ans, hospitalisé en unité de soins de longue durée pour psychose, est traité par neuroleptique.\nEn raison d’un cluster Covid-19, le patient, isolé en chambre pour les repas, est retrouvé devant son plateau-repas,\nen détresse respiratoire. Les professionnels réalisent alors la manœuvre de Heimlich pour libérer les voies aériennes\nobstruées par des morceaux de pain. Mais le patient fait un arrêt cardiaque. Il est transféré au CHU où il décède le\nlendemain.\nQue s’est-il passé ? Cause immédiate\nEn l’absence de surveillance, le patient a fait une fausse route alimentaire entraînant une asphyxie mortelle.\nPourquoi est-ce arrivé ? Causes profondes, barrières absentes ou défaillantes\n• Il n’y a pas eu d’évaluation du risque de fausse route chez un patient traité par neuroleptique au long cours.\n• Ce patient n’a pas eu de repas adaptés à ses problèmes de déglutition."
+        ]
+      },
+      "retrieval_hit": true,
+      "cited_expected": true,
+      "keyword_hit": true,
+      "run": 2
+    },
+    {
+      "id": "rag-04",
+      "split": "dev",
+      "question": "Quels médicaments augmentent le risque qu'un patient fasse une fausse route ?",
+      "answerable": true,
+      "answer": "Le fichier du patient ne mentionne aucun médicament en particulier comme facteur de risque de fausse route pour cette patiente. \n\nLes recommandations de la HAS indiquent que les neuroleptiques, notamment ceux prescrits au long cours, peuvent favoriser les fausses routes en raison de leurs effets secondaires (troubles de la vigilance, dyskinésies, etc.). Il est donc recommandé d'évaluer systématiquement le risque de fausse route chez les patients sous neuroleptiques et d'adapter les textures alimentaires en conséquence [has_neuroleptiques_2022:p2].",
+      "found": true,
+      "citations": [
+        "E138",
+        "has_neuroptiques_2022:p2",
+        "has_neuroleptiques_2022:p2"
+      ],
+      "invalid_citations": [
+        "has_neuroptiques_2022:p2"
+      ],
+      "searched": true,
+      "excerpts": {
+        "has_fausses_routes_2026:p3": [
+          "Afin de mieux gérer les risques liés aux fausses routes, il est nécessaire de mettre en place :\n• des mesures de prévention :\n- évaluer le risque de fausse route dès l ’entrée du patient/résident (médicaments, trouble de la vigilance, état bucco dentaire, hyperphagie boulimique, pathologies neurologiques, musculaires ou oto -rhino-laryngologiques…). Réévaluer ce\nrisque tout au long du séjour,\n- tracer systématiquement dans le DPI les informations liées aux troubles de la déglutition, aux textures alimentaires\nprescrites et à la nécessité d ’une surveillance particulière et/ou d ’une aide pour la prise des repas . Les communiquer à\nl’ensemble de l’équipe, en particulier aux nouveaux arrivants, et aux proches,\n- former l’ensemble du personnel et les proches aux bonnes pratiques de prévention des fausses routes (installation,\nustensiles adaptés, environnement calme) et à la détection des signes d ’alerte (toux, voix mouillée, gêne pour avaler,"
+        ],
+        "has_neuroleptiques_2022:p2": [
+          "Mots clés : neuroleptiques – constipation – fausse route – iatrogénie – occlusion\nÉvénement 2\nUn patient de plus de 70 ans, hospitalisé en unité de soins de longue durée pour psychose, est traité par neuroleptique.\nEn raison d’un cluster Covid-19, le patient, isolé en chambre pour les repas, est retrouvé devant son plateau-repas,\nen détresse respiratoire. Les professionnels réalisent alors la manœuvre de Heimlich pour libérer les voies aériennes\nobstruées par des morceaux de pain. Mais le patient fait un arrêt cardiaque. Il est transféré au CHU où il décède le\nlendemain.\nQue s’est-il passé ? Cause immédiate\nEn l’absence de surveillance, le patient a fait une fausse route alimentaire entraînant une asphyxie mortelle.\nPourquoi est-ce arrivé ? Causes profondes, barrières absentes ou défaillantes\n• Il n’y a pas eu d’évaluation du risque de fausse route chez un patient traité par neuroleptique au long cours.\n• Ce patient n’a pas eu de repas adaptés à ses problèmes de déglutition."
+        ],
+        "has_fausses_routes_2026:p2": [
+          "Mots clés : fausse route – troubles de la déglutition – manœuvre de Heimlich – évaluation du risque – texture alimentaire"
+        ],
+        "has_fausses_routes_2026:p1": [
+          "Une patiente septuagénaire, atteinte de schizophrénie paranoïde, est hospitalisée en soins libres, en service de\npsychogériatrie. Deux jours après son admission, une infirmière et une aide -soignante (AS) découvrent la patiente\ninconsciente dans sa chambre. Une fausse route est suspectée (traces de vomissements au niveau de la bouche). Le\ncentre 15 est contacté simultanément à la mise en place de manœuvres de réanimation. Malgré les soins de réanimation\npoursuivis par l’équipe d’une structure mobile d’urgence et de réanimation (SMUR), la patiente décède .\nQue s’est-il passé ? Cause immédiate\nIl n’y a pas eu d’évaluation des troubles de la déglutition.\nPourquoi est-ce arrivé ? Causes profondes, barrières absentes ou défaillantes\n• Les antécédents et facteurs de risque de la patiente n’ont pas été pris en compte (fausse route, difficultés à s’alimenter, absence\nde dentition).\n• Il n’y avait pas de procédure d’évaluation du risque de fausse route."
+        ]
+      },
+      "retrieval_hit": true,
+      "cited_expected": false,
+      "keyword_hit": false,
+      "run": 2
+    },
+    {
+      "id": "rag-05",
+      "split": "dev",
+      "question": "Quels exercices proposer à une personne âgée pour qu'elle tombe moins ?",
+      "answerable": true,
+      "answer": "Le fichier ne mentionne pas d’exercices prescrits pour cette patiente. \n\nD’après les recommandations HAS 2024, les exercices à proposer pour réduire le risque de chute chez une personne âgée associent principalement des exercices d’équilibre, de renforcement musculaire (hanche, genou, cheville, tronc) et, si possible, des exercices en charge. Ces exercices doivent être adaptés au niveau de risque individuel et, idéalement, intégrés dans une intervention multifactorielle incluant aussi une éducation du patient et un aménagement de l’environnement (has_chutes_synthese_2024:p10, has_chutes_synthese_2024:p1).",
+      "found": true,
+      "citations": [
+        "has_chutes_synthese_2024:p10",
+        "has_chutes_synthese_2024:p1"
+      ],
+      "invalid_citations": [],
+      "searched": true,
+      "excerpts": {
+        "has_chutes_synthese_2024:p6": [
+          "Interventions de prévention des chutes\nLes chutes de la personne âgée sont multifactorielles et relèvent de facteurs complexes internes et\nenvironnementaux, dont font partie l’inactivité physique et la sédentarité.\nLes interventions de prévention des chutes à proposer au patient sont adaptées au niveau de risque\nde chute évalué individuellement. Elles sont à composantes uniques ou impliquent des combinaisons\nde deux ou plusieurs types d’interventions (par exemple, activité physique adaptée, éducation du patient, révision de l’ordonnance pour arrêter progressivement les médicaments inducteurs de chute,\naménagement du domicile, etc.).\nLes interventions efficaces de prévention des chutes associent quasiment toujours de l’AP et une information du patient sur les autres mesures générales visant à prévenir les chutes.\nLes interventions de prévention des chutes relèvent de trois modalités :\n1. Les interventions unifactorielles avec une composante unique. Elles concernent les personnes à"
+        ],
+        "has_chutes_synthese_2024:p9": [
+          "chutes.\nL’intervention multifactorielle de prévention des chutes est individualisée et cible tous les facteurs\nde risque retrouvés lors d’une évaluation préalable de type évaluation gérontologique standardisée de\nla personne âgée.\nPour cette évaluation, le médecin traitant peut requérir, si possible, un avis gériatrique en consultation\ngériatrique ou, au mieux, en hôpital de jour gériatrique, voire dans des hôpitaux de jour spécifiques sur\nle modèle des cliniques de la chute anglo-saxonnes appelées falls clinics, ou des avis d’autres spécialistes (32)."
+        ],
+        "has_chutes_synthese_2024:p10": [
+          "chute, d’améliorer la marche et plus généralement les performances physiques et les capacités fonctionnelles de la personne âgée (23).\n− Les exercices de renforcement musculaire seuls améliorent la force musculaire, les capacités fonctionnelles et la mobilité ont un effet plus mesuré sur l’équilibre. Les exercices de renforcement\nmusculaire et de mobilité articulaire, de la hanche, du genou, de la cheville et du tronc sont cependant indiqués en complément des exercices visant à améliorer l’équilibre car ces muscles et articulations sont impliqués dans le rattrapage en cas de déséquilibre. Ils sont donc complémentaires\ndes exercices d’équilibre, pour prévenir les chutes et les fractures.\n− Les exercices d’endurance n’ont pas d’effet sur l’équilibre, mais ils ont des effets positifs sur la tolérance à l’effort des personnes et diminuent ainsi le risque d’entrée en dépendance.\n− Les exercices physiques « en charge » (en situation de gravité par opposition aux exercices en"
+        ],
+        "has_chutes_synthese_2024:p1": [
+          "Cette fiche de synthèse complète les données du guide HAS de consultation et de prescription d’activité physique (AP) chez l’adulte et le référentiel de prescription d’activité physique chez les personnes\nâgées et se base sur les recommandations de l’Organisation mondiale de la santé (OMS) de prévention des chutes de 2022.\nLes données\nChez les personnes âgées (65 ans et plus), les chutes sont fréquentes et à l’origine d’une morbidité et\nd’une mortalité importantes. La chute est un marqueur de fragilité et un facteur prédictif de dépendance\net d’admission en institution (1). La chute peut être à l’origine d’une perte de confiance en soi ou d’une\n« peur de chuter » qui peut amener le sujet à limiter ses activités physiques du quotidien, ses déplacements et ses relations sociales (2).\nSelon le Baromètre santé, en France en 2010, près de 1 personne sur 7 âgée de 55 à 85 ans déclarait"
+        ]
+      },
+      "retrieval_hit": true,
+      "cited_expected": true,
+      "keyword_hit": true,
+      "run": 2
+    },
+    {
+      "id": "rag-06",
+      "split": "dev",
+      "question": "Comment préparer avec le patient la gestion de ses moments d'agressivité ?",
+      "answerable": true,
+      "answer": "Le fichier ne mentionne pas de préparation spécifique avec le patient pour gérer ses moments d'agressivité. \n\nLes recommandations de la HAS (2016) suggèrent d'associer le patient à la prévention et à la gestion de ses moments de violence en identifiant avec lui ses signes avant-coureurs, ses circonstances déclenchantes et ses stratégies d'apaisement personnelles. Cela permet de renforcer l'alliance thérapeutique et de limiter le recours à la contention ou à l'isolement.",
+      "found": true,
+      "citations": [
+        "has_violence_plan_prevention_2016:p1",
+        "has_violence_plan_prevention_2016:p2"
+      ],
+      "invalid_citations": [],
+      "searched": true,
+      "excerpts": {
+        "has_violence_plan_prevention_2016:p1": [
+          "Outil pour l’amélioration\ndes pratiques\nPlan de prévention partagé :\nune démarche travaillée avec le patient\nMieux prévenir et prendre en charge les moments de violence\ndans l'évolution clinique des patients adultes lors des\nhospitalisations en service de psychiatrie\n\n Finalité\n Renforcer la place et le rôle du patient dans sa prise en charge, y compris dans la prévention\net la gestion des moments de violence.\n Faciliter l’alliance thérapeutique."
+        ],
+        "has_violence_plan_prevention_2016:p2": [
+          "retour au calme avec l’aide de l’équipe, évite\nainsi des incidents violents et limite le recours à\nla contention et à l’isolement ;\n à plus long terme, associer le patient à la\nprévention et à la gestion des moments de\nviolence renforce et valorise ses capacités\nd’autonomisation.\nComme dans d’autres domaines, l’implication du\npatient dans ses soins et la construction d’un\npartenariat avec le patient constituent des leviers\npour l’amélioration de la prise en charge.\nLa démarche proposée ici s’apparente par exemple\naux stratégies mises en place pour aider les\npersonnes porteuses de maladies chroniques à\nanticiper et gérer les crises (Haute Autorité de\nSanté 2015).\n2. Aborder la question de la violence\navec le patient\nL’audition publique sur la dangerosité psychiatrique\n(Haute Autorité de Santé 2011) a souligné\nl’importance d’aborder systématiquement le thème\nde la violence lors d’un premier contact clinique\n(recommandation n° 39).\nIl est recommandé de s’adresser à la personne en",
+          " Outil\n1. Associer le patient à la prévention et\nà la gestion de ses moments de\nviolence\nLes moments de violence sont souvent précédés\nde signes avant-coureurs qui diffèrent d’une\npersonne à l’autre (Sheridan 1990) (Ogloff 2006).\nDe même, les circonstances déclenchantes de la\nviolence sont spécifiques. Chacun a aussi des\nméthodes personnelles pour retrouver son calme.\nAssocier le patient au repérage des signes\nprécurseurs, des circonstances déclenchantes, et\ndes stratégies d’apaisement efficaces permet de\nmieux prévenir et gérer les moments de violence.\nLes bénéfices attendus d’une démarche de\nprévention de la violence associant le patient :\n à court terme, apprendre à reconnaître les\nsignes précurseurs d’un épisode clinique\ncontemporain d’un moment de violence permet\nau patient de mettre en place des stratégies de\nretour au calme avec l’aide de l’équipe, évite\nainsi des incidents violents et limite le recours à\nla contention et à l’isolement ;"
+        ],
+        "has_isolement_synthese_2017:p8": [
+          "ment pour les nouveaux diplômés, sur un programme de formation à la clinique et à la psychopathologie ainsi que\nsur des formations à la prévention de la violence et à la désescalade. Les critères d’évaluation de cette politique\ndoivent être définis (comprenant notamment : nombre de soignants formés à la désescalade, nombre d’évalua-\ntions des pratiques professionnelles [EPP], protocoles spécifiques, etc.).\n● L’établissement de santé autorisé en psychiatrie et désigné par le directeur général de l’agence régionale de\nsanté pour assurer des soins psychiatriques sans consentement établit, tous les ans, un rapport rendant compte\ndes pratiques de mise en isolement, de la politique définie pour en limiter le recours et de l’évaluation de sa mise\nen œuvre. La CME en fait un axe de sa politique qualité et sécurité des soins et un volet de son projet médical.\nCe rapport doit être présenté pour avis au conseil de surveillance, à la commission des usagers (CDU)."
+        ]
+      },
+      "retrieval_hit": true,
+      "cited_expected": true,
+      "keyword_hit": true,
+      "run": 2
+    },
+    {
+      "id": "rag-07",
+      "split": "test",
+      "question": "À partir de quel poids ou de quel IMC considère-t-on qu'un patient de plus de 70 ans est dénutri ?",
+      "answerable": true,
+      "answer": "Pour une personne de 70 ans et plus, la dénutrition est considérée selon les critères suivants (HAS 2021) :\n\n- **Dénutrition modérée** (1 critère suffit) : IMC entre 20 et 22 kg/m² OU perte de poids ≥ 5 % en 1 mois ou ≥ 10 % en 6 mois.\n- **Dénutrition sévère** (1 critère suffit) : IMC < 20 kg/m² OU perte de poids ≥ 10 % en 1 mois ou ≥ 15 % en 6 mois.\n\nCes seuils s'appliquent indépendamment du poids absolu.",
+      "found": true,
+      "citations": [
+        "has_denutrition_fiche_2021:p4",
+        "has_denutrition_fiche_2021:p3"
+      ],
+      "invalid_citations": [],
+      "searched": true,
+      "excerpts": {
+        "has_denutrition_fiche_2021:p1": [
+          "Diagnostic de la dénutrition chez\nl’enfant, l’adulte, et la personne\nde 70 ans et plus\nNovembre 2021\nFICHE\nRECOMMANDER LES BONNES PRATIQUES\n1. Vie de la SFNEP. Lettre du Président : Un train peut en cacher un autre. Nutrition clinique et métabolisme 29 (2015) 65–66.\n2. Nouvelles courbes d’IMC d’avril 2018 : courbes AFPA – CRESS/INSERM – CompuGroup Medical, 2018 : cress-umr1153.fr/index.php/courbes- carnet-de-sante.\n¼ La dénutrition est un problème majeur de santé publique qui concerne plus de 2 millions de personnes\nen France1.\n¼ Le diagnostic de dénutrition repose sur l’association d’un critère phénotypique et d’un critère étiologique.\n¼ Depuis avril 2018, de nouvelles courbes d’indice de masse corporelle (IMC) pour les enfants s’appliquent\nau diagnostic de la dénutrition2.\n¼ Le seuil de dénutrition selon l’IMC est plus élevé chez la personne de 70 ans et plus.\n¼ L’albuminémie n’est pas un critère diagnostique ; c’est un critère de sévérité de la dénutrition."
+        ],
+        "has_denutrition_fiche_2021:p4": [
+          "─ À l’hôpital MCO et SSR : à l’entrée, puis au\nmoins une fois par semaine, et à la sortie.\n─ En EHPAD et USLD : à l’entrée, puis au moins\nune fois par mois, et à la sortie.\nDénutrition modérée\n(1 seul critère suffit)\n─ 20 ≤ IMC < 22.\n─ Perte de poids ≥ 5 % et < 10 %\nen 1 mois ou ≥ 10 % et < 15 %\nen 6 mois ou ≥ 10 % et < 15 %\npar rapport au poids habituel\navant le début de la maladie.\n─ Albuminémie* ≥ 30 g/L.\nDénutrition sévère\n(1 seul critère suffit)\n─ IMC < 20 kg/m2.\n─ Perte de poids ≥ 10 % en\n1 mois ou ≥ 15 % en 6\nmois ou ≥ 15 % par rapport\nau poids habituel avant le\ndébut de la maladie.\n─ Albuminémie* < 30 g/L.\nOUI\nUn seul critère de dénutrition sévère prime sur un ou plusieurs critères de dénutrition\nmodérée. * Mesure de l’albuminémie par immunonéphélémétrie ou immunoturbidimétrie.\nLes seuils d’albuminémie sont à prendre en compte quel que soit l’état inflammatoire.\nPrise en charge nutritionnelle à adapter\nselon le degré de sévérité de la dénutrition"
+        ],
+        "has_denutrition_fiche_2021:p3": [
+          "aux besoins protéino-énergétiques estimés.\n─ Absorption réduite (maldigestion/malabsorption).\n─ Situation d’agression (hypercatabolisme\nprotéique avec ou sans syndrome inflammatoire) :\npathologie aiguë ou pathologie chronique évolutive\nou pathologie maligne évolutive.\nNON\nUn seul critère de dénutrition sévère prime sur un ou plusieurs critères de dénutrition modérée.\n* Mesure de l’albuminémie par immunonéphélémétrie ou immunoturbidimétrie. Les seuils d’albuminémie sont à prendre en compte quel que soit l’état inflammatoire.\nDénutrition modérée\n(1 seul critère suffit)\n─ 17 < IMC < 18,5 kg/m2.\n─ Perte de poids ≥ 5 % en 1\nmois ou ≥ 10 % en 6 mois ou\n≥ 10 % par rapport au poids\nhabituel avant le début de la\nmaladie.\n─ Albuminémie* > 30 g/L et\n< 35 g/L.\nDénutrition sévère\n(1 seul critère suffit)\n─ IMC ≤ 17 kg/m2.\n─ Perte de poids ≥ 10 % en\n1 mois ou ≥ 15 % en 6\nmois ou ≥ 15 % par rapport\nau poids habituel avant le\ndébut de la maladie.\n─ Albuminémie* ≤ 30 g/L.\nOUI"
+        ],
+        "has_denutrition_fiche_2021:p2": [
+          "≤ 10 % en 1 mois ou > 10 %\net ≤ 15 % en 6 mois par\nrapport au poids antérieur.\n─ Stagnation pondérale\naboutissant à un poids situé\nentre 2 et 3 couloirs en\ndessous du couloir habituel.\nDénutrition sévère\n(1 seul critère suffit)\n─ IMC ≤ courbe IOTF 173.\n─ Perte de poids > 10 % en\n1 mois ou > 15 % en 6 mois\npar rapport au poids antérieur.\n─ Stagnation pondérale\naboutissant à un poids situé au\nmoins 3 couloirs en dessous\ndu couloir habituel.\n─ Infléchissement statural (avec\nperte d’au moins 1 couloir par\nrapport à la taille habituelle).\nEnfant non dénutri\n─ En ambulatoire :\nréévaluation à chaque\nconsultation.\n─ En cas\nd’hospitalisation :\nréévaluation une fois\npar semaine.\nPrise en charge nutritionnelle de tout enfant dénutri à adapter selon le degré de sévérité de la dénutrition\nSurveillance de l’évolution de l’état nutritionnel et adaptation de la prise en charge d’un enfant dénutri\n─ En ambulatoire : réévaluation systématiquement dans le mois suivant la dernière évaluation."
+        ]
+      },
+      "retrieval_hit": true,
+      "cited_expected": true,
+      "keyword_hit": true,
+      "run": 2
+    },
+    {
+      "id": "rag-08",
+      "split": "test",
+      "question": "À quels moments faut-il se désinfecter les mains pendant les soins ?",
+      "answerable": true,
+      "answer": "Les cinq moments incontournables pour l’hygiène des mains, selon les recommandations, sont : avant un contact avec le patient, avant un geste aseptique, après un risque d’exposition à un produit biologique d’origine humaine, après un contact avec le patient et aussi avec son environnement. En cas de mains visiblement souillées, un lavage à l’eau et au savon doux est recommandé ; sinon, la désinfection par friction avec un produit hydroalcoolique (PHA) est la technique de référence.",
+      "found": true,
+      "citations": [
+        "inrs_precautions_standard_2017:p2"
+      ],
+      "invalid_citations": [],
+      "searched": true,
+      "excerpts": {
+        "inrs_precautions_standard_2017:p2": [
+          "N° 152 — RÉFÉRENCES EN SANTÉ AU TRAVAIL — DÉCEMBRE 2017\nLa désinfection par friction avec\nun produit hydroalcoolique (PHA)\nest la technique de référence plus\nefficace, mieux tolérée par la peau\nque le lavage à l’eau et au savon\n(figure 1). Elle est à réaliser dans\ntoutes les indications d’hygiène\nde mains en l’absence de souillure\nvisible. Ce n’est qu’en cas de mains\nvisiblement souillées (produit biologique, poudres des gants ou autres\nsalissures) qu’un lavage simple des\nmains à l’eau et au savon doux est\nrecommandé. Un lavage simple est\négalement recommandé dans des\nsituations exceptionnelles où les\nPHA ne sont pas efficaces (diarrhée\nà Clostridium difficile, gale).\nÉQUIPEMENTS DE\nPROTECTION INDIVIDUELLE\nPORT DE GANTS :\nLe port de gants est indiqué uniquement en cas de risque d’exposition au sang ou tout autre produit\nbiologique, de contact avec une\nmuqueuse ou la peau lésée et lors\ndes soins si les mains du soignant\ncomportent des lésions cutanées.\nsoignant, soigné et environnement,",
+          "à domicile, cabinet de ville… Elles\nconcernent non seulement les professionnels de santé mais aussi les\naidants ou toute personne intervenant lors des soins (famille par\nexemple).\nDans certains cas, elles doivent être\ncomplétées de précautions complémentaires, basées sur les modes de\ntransmission (type contact, gouttelettes ou air) [8, 9].\nHYGIÈNE DES MAINS\nEn préalable à toute hygiène des\nmains, il est indispensable d’avoir\nles avant-bras dégagés, les ongles\ncourts, sans vernis, faux-ongles ou\nrésine et de ne pas porter de bijou\n(bracelet, bague, alliance, montre).\nLes cinq circonstances incontournables d’hygiène des mains fixées\npar l’Organisation mondiale de\nla santé sont rappelées : avant un\ncontact avec le patient, avant un\ngeste aseptique, après un risque\nd’exposition à un produit biologique\nd’origine humaine, après un contact\navec le patient et aussi avec son environnement.\nDepuis, a été adoptée la directive\neuropéenne du 10 mai 2010 relative\nà la prévention des blessures par",
+          "muqueuse ou la peau lésée et lors\ndes soins si les mains du soignant\ncomportent des lésions cutanées.\nsoignant, soigné et environnement,\nou par exposition à un produit biologique d’origine humaine (sang,\nsécrétions, excréta…) ».\nElles contribuent à la sécurité des\nsoins tant pour le soignant que pour\nle soigné et doit s’y associé le respect des obligations et recommandations vaccinales. Il est souligné\nl’importance de mettre à disposition des personnels des procédures\nécrites décrivant les PS incluant\nl’hygiène respiratoire et la gestion\ndes excréta et de les former à leur\napplication lors de leur embauche\npuis de façon continue.\nCes PS sont à appliquer pour tout\nsoin pour tout patient ou résident\nquel que soit son lieu de prise en\ncharge : hôpital, EHPAD (établissement d'hébergement pour personnes âgées dépendantes), soins\nà domicile, cabinet de ville… Elles\nconcernent non seulement les professionnels de santé mais aussi les",
+          "Elles ont été largement redéfinies\ndans le guide « contact » et celui sur\n« air ou gouttelettes » y a ajouté la\nnotion d’hygiène respiratoire ou «\ncough etiquette ».\nUn groupe de travail de la SF2H a\ndonc eu pour mission d’actualiser et\nde consolider ces recommandations\ntoutes réunis sous le vocable « précautions standard ». Une attention\ntoute particulière a été portée à leur\nmise en œuvre opérationnelle dans\ntous les secteurs de soins : sanitaire,\nmédico-social et ville.\nPRINCIPALES\nRECOMMANDATIONS\nCHAMPS D’APPLICATION ET\nMISE EN ŒUVRE\nLa définition retenue des PS est la\nsuivante : « les précautions standard\nsont un ensemble de mesures visant\nà réduire le risque de transmission\ncroisée des agents infectieux entre\nDes recommandations pour la prévention\ndu risque infectieux autour des soins\nFigure 1 : Une affiche de l'INRS présente l'hygiène\ndes mains par friction hydroalcoolique (Réf. A774 )."
+        ]
+      },
+      "retrieval_hit": true,
+      "cited_expected": true,
+      "keyword_hit": true,
+      "run": 2
+    },
+    {
+      "id": "rag-09",
+      "split": "test",
+      "question": "Une infirmière peut-elle recopier elle-même une prescription sur la feuille de soins ?",
+      "answerable": true,
+      "answer": "D'après le fichier du patient, aucune entrée ne mentionne une infirmière recopiant une prescription sur la feuille de soins. \n\nD'après les recommandations de la HAS (2026), la retranscription des prescriptions par des professionnels non habilités à prescrire n'est pas autorisée. Seule une prescription médicale écrite par un professionnel habilité permet d'administrer un médicament, sauf en situation d'urgence où une prescription orale peut être exceptionnellement suivie d'une formalisation écrite ultérieure par le médecin.",
+      "found": true,
+      "citations": [
+        "has_transcription_prescriptions_2026:p1",
+        "has_transcription_prescriptions_2026:p2"
+      ],
+      "invalid_citations": [],
+      "searched": true,
+      "excerpts": {
+        "has_transcription_prescriptions_2026:p2": [
+          "Mots clés : ordonnance – (re)transcription – prescription – logiciel d’aide à la prescription\n\nPour que cela ne se reproduise pas\n\nLa retranscription des prescriptions , quel que soit le support utilisé, par des professionnels non habilités à prescrire n’ est pas\nautorisée1.\n\nS’il n ’y a pas de prescription médicale écrite par des professionnels habilités 2, il n ’est pas possible d ’administrer de\nmédicaments, sauf en situation d ’urgence3. Dans ce cas, l’infirmier peut administrer un traitement sur la base d ’une prescription\nmédicale orale, explicite et circonstanciée. Cette prescription doit toutefois être formalisée par écrit par le médecin dans les meilleurs\ndélais4.",
+          "• Deux LAP différents étaient utilisés aux urgences et dans le service de pédiatrie, sans reprise automatique des prescriptions.\nL’interne de pédiatrie a donc dû retranscrire la prescription initiale du service des urgences dans le LAP de pédiatrie.\n• Le LAP n’a pas été configuré pour générer des alertes dans le service de pédiatrie.\n• Bien que ne faisant pas partie de la dotation du service, la colchicine a été administrée immédiatement, sans dispensation (et\ndonc sans analyse) par la pharmacie à usage intérieur (PUI), car le service a pu s’en procurer autrement.\n• La PUI a ensuite délivré la colchicine sans détecter l’erreur de posologie.\n• La colchicine étant rarement utilisée en pédiatrie (ne dispose pas d ’autorisation de mise sur le marché en pédiatrie ), sa\nposologie n’était pas connue des infirmiers du service."
+        ],
+        "has_transcription_prescriptions_2026:p1": [
+          "FLASH SÉCURITÉ PATIENT\n(Re)transcription des prescriptions\nmédicamenteuses*\nCopier une prescription, c’est risquer de coller des erreurs\nFévrier 2026\n\nÇa peut aussi vous arriver"
+        ],
+        "has_transcription_prescriptions_2026:p3": [
+          "La collection « Flash sécurité patient »\nLa collection « Flash sécurité patient » sensibilise les professionnels de santé à la gestion des risques à partir d ’évènements\nindésirables associés aux soins (EIAS) auxquels ils ont été confrontés, et qui sont toujours liés à une succession de\ndysfonctionnements. La HAS ne modifie pas et n’interprète pas ces EIAS déclarés dans les bases de retour d’expérience\nnationales par les professionnels et sélectionnés dans les FSP.\nCe flash s’intéresse aux EIAS liés à des retranscriptions de prescriptions médicamenteuses. Les évènements décrits ne le sont pas\ndans leur ensemble et les analyses reportées ont été focalisées sur les causes profondes liées à ce sujet."
+        ]
+      },
+      "retrieval_hit": true,
+      "cited_expected": true,
+      "keyword_hit": true,
+      "run": 2
+    },
+    {
+      "id": "rag-10",
+      "split": "test",
+      "question": "Au bout de combien d'heures faut-il renouveler la décision de mise en chambre d'isolement ?",
+      "answerable": true,
+      "answer": "Aucun isolement n’est mentionné dans le dossier de cette patiente. \n\nD’après la HAS (2017), la décision de mise en chambre d’isolement doit être renouvelée toutes les 12 heures si l’état du patient le nécessite. En cas de prolongation au-delà de la première période, le renouvellement doit ensuite se faire toutes les 24 heures.",
+      "found": true,
+      "citations": [
+        "has_isolement_synthese_2017:p1",
+        "has_isolement_synthese_2017:p2"
+      ],
+      "invalid_citations": [],
+      "searched": true,
+      "excerpts": {
+        "has_isolement_synthese_2017:p1": [
+          "Isolement\nen psychiatrie générale\nFévrier 2017",
+          "■ L’isolement est indiqué en dernier recours, pour une durée limitée, et uniquement de manière adaptée, nécessaire, et\nproportionnée au risque, après une évaluation du patient.\n■ Seuls les patients faisant l’objet de soins psychiatriques sans consentement peuvent être isolés.\n■ L’isolement est réalisé sur décision d’un psychiatre, d’emblée ou secondairement.\n■ Un entretien et un examen médical sont réalisés au moment de l’isolement.\n■ Une fiche particulière de prescription du suivi de la décision doit être présente dans le dossier du patient.\n■ À l’initiation de la mesure, l’indication est limitée à 12 heures. Si l’état de santé le nécessite, la décision et la fiche de\nprescription doivent être renouvelées dans les 12 heures. En cas de prolongation, la décision et la fiche de prescription\ndoivent être renouvelées toutes les 24 heures. Les isolements de plus de 48 heures doivent être exceptionnels.\n■ Le patient bénéficie au minimum de deux visites médicales par 24 heures."
+        ],
+        "has_isolement_synthese_2017:p2": [
+          "■ L’isolement doit être levé, sur décision médicale, dès que son maintien n’est plus cliniquement justifié.\n■ Après la sortie d’isolement, il est proposé au patient de reprendre l’épisode avec les membres de\nl’équipe.\nCela donne lieu à une analyse clinique tracée dans le dossier du patient.\n■ À l’issue d’une mesure d’isolement, un temps de reprise en équipe pluriprofessionnelle doit avoir lieu.\n■ Chaque mesure d’isolement doit être enregistrée dans un registre en préservant l’anonymat du patient.\nCe registre mentionne le nom du psychiatre ayant décidé cette mesure, sa date et son heure, sa durée et le\nnom des professionnels de santé ayant surveillé le patient.\n■ Il est souhaitable d’aménager des espaces d’apaisement dans les unités de soins, lieu dont la porte n’est\npas fermée à clé et conçu pour procurer un espace de faible stimulation afin de permettre une\ndiminution de la tension interne d’un patient."
+        ],
+        "has_isolement_synthese_2017:p5": [
+          "ayant une signification pour lui, ou être en pyjama pour sa sécurité.\n■ En fonction de l’état clinique du patient, des sorties de courte durée de l’espace d’isolement peuvent être proposées,\nen présence des soignants.\n■ L’entrée et la sortie du patient en isolement sont signalées en temps réel aux services de sécurité incendie de l’éta-\nblissement.\n■ Le début et la fin de toute mesure d’isolement sont portés à la connaissance du praticien hospitalier d’astreinte, de\nl’interne et du cadre de garde."
+        ]
+      },
+      "retrieval_hit": true,
+      "cited_expected": true,
+      "keyword_hit": true,
+      "run": 2
+    },
+    {
+      "id": "rag-11",
+      "split": "test",
+      "question": "Combien de fois par jour un médecin doit-il voir un patient sous contention ?",
+      "answerable": true,
+      "answer": "Le fichier du patient ne mentionne pas de contention pour Mme S. \n\nLes recommandations de la HAS indiquent que le rythme de surveillance médicale d’un patient sous contention relève du jugement clinique du médecin et n’est pas fixé à un nombre précis de visites par jour. La surveillance par l’équipe soignante est au minimum horaire et peut aller jusqu’à une surveillance continue, mais cela ne précise pas la fréquence des visites médicales spécifiques.",
+      "found": true,
+      "citations": [
+        "has_isolement_synthese_2017:p4"
+      ],
+      "invalid_citations": [],
+      "searched": true,
+      "excerpts": {
+        "has_contention_synthese_2017:p1": [
+          "Contention mécanique\nen psychiatrie générale\nFévrier 2017"
+        ],
+        "has_contention_synthese_2017:p8": [
+          "délégués et aux parlementaires.\n● À partir du recueil de données, les unités de soins, les services, les pôles et la commission médicale d’établis-\nsement (CME) développent une réflexion sur l’évolution du nombre de mesures de contention mécanique. La\ncommission des soins infirmiers, de rééducation et médico-techniques (CSIRMT) est associée à ces travaux.\nL’établissement de santé autorisé en psychiatrie et désigné par le directeur général de l’agence régionale de\nsanté pour assurer des soins psychiatriques sans consentement doit s’appuyer sur cette réflexion pour définir une\npolitique visant à diminuer le recours à la contention mécanique. Cette politique doit s’appuyer sur une présence\nsoignante pluriprofessionnelle dans les unités de soins, adaptée aux besoins d’une prise en charge basée sur la\nrelation. Elle s’étaye, notamment pour les nouveaux diplômés, sur un programme de formation à la clinique et à"
+        ],
+        "has_isolement_synthese_2017:p4": [
+          "■ L’équipe soignante peut demander à ce que les évaluations médicales soient effectuées plus fréquemment si elle\nnote un changement en termes d’évolution permettant une levée de l’isolement ou une détérioration de l’état phy-\nsique ou psychique du patient.\n■ Le rythme de surveillance de l’état somatique et psychique par l’équipe soignante est précisé par le médecin et\nadapté en fonction des nécessités thérapeutiques et du (des) risque(s) présenté(s) par le patient. Il relève donc de\nson jugement clinique.\n■ La surveillance de l’état psychique par l’équipe soignante se fait au moins toutes les heures et peut aller jusqu’à une\nsurveillance continue.\n■ La surveillance des paramètres physiologiques est assurée par l’équipe soignante (tension artérielle, fréquence car-\ndiaque, saturation en oxygène, etc.) en fonction de la prescription médicale.\n■ Les sevrages sont pris en compte en proposant des traitements substitutifs, notamment pour le tabac."
+        ],
+        "has_contention_synthese_2017:p6": [
+          "s’assurer notamment :\n● de la protection de la tête et du cou du patient ;\n● des capacités respiratoires du patient ;\n● des signes vitaux.\n■ Dans chaque établissement de santé autorisé en psychiatrie et désigné par le directeur général de l’agence régio-\nnale de santé pour assurer les soins psychiatriques sans consentement, qui en dispose, une équipe de sécurité\nspécifiquement formée peut soutenir les soignants pour la mise sous contention mécanique.\n■ L’équipe soignante :\n● s’assure que la contention manuelle, avant la mise sous contention mécanique, n’entrave pas la capacité du\npatient à respirer notamment en appliquant une pression sur la cage thoracique, le cou ou l’abdomen ou en obs-\ntruant la bouche ou le nez ;\n● applique, lors de la contention manuelle, une force justifiée, appropriée, raisonnable, proportionnée à la situation\net durant le temps le plus court possible ;\n● s’assure que le patient sous contention peut tourner la tête sur le côté."
+        ]
+      },
+      "retrieval_hit": false,
+      "cited_expected": false,
+      "keyword_hit": false,
+      "run": 2
+    },
+    {
+      "id": "rag-n1",
+      "split": "test",
+      "question": "Quelle est la dose maximale de paracétamol par jour ?",
+      "answerable": false,
+      "answer": "Le fichier du patient ne mentionne pas de prescription ou d'administration de paracétamol pour Mme S. Aucune source ne précise la dose maximale de paracétamol par jour. Seule la substance active a été identifiée (paracétamol).",
+      "found": false,
+      "citations": [],
+      "invalid_citations": [],
+      "searched": true,
+      "excerpts": {
+        "has_transcription_prescriptions_2026:p2": [
+          "elle a introduit une erreur sur le jour d’administration.\n• L’infirmière n’a pas consulté la prescription sur le LAP.\n• Comme l’injection de méthotrexate était prescrite à une date ultérieure, il n’était pas possible de valider son administration sur\nle LAP le jour où elle a été faite. Ce blocage informatique n’a pas alerté l’infirmière.\n• Le traitement personnel du patient a été utilisé, alors que la seringue de méthotrexate était habituellement fournie par la PUI.\nCelle-ci n’a donc pas pu détecter l’erreur de jour d’administration.\n• La déclaration tardive de l’évènement (2 jours après sa survenue) a empêché l’administration précoce d’un antidote."
+        ],
+        "has_isolement_synthese_2017:p4": [
+          "■ L’équipe soignante peut demander à ce que les évaluations médicales soient effectuées plus fréquemment si elle\nnote un changement en termes d’évolution permettant une levée de l’isolement ou une détérioration de l’état phy-\nsique ou psychique du patient.\n■ Le rythme de surveillance de l’état somatique et psychique par l’équipe soignante est précisé par le médecin et\nadapté en fonction des nécessités thérapeutiques et du (des) risque(s) présenté(s) par le patient. Il relève donc de\nson jugement clinique.\n■ La surveillance de l’état psychique par l’équipe soignante se fait au moins toutes les heures et peut aller jusqu’à une\nsurveillance continue.\n■ La surveillance des paramètres physiologiques est assurée par l’équipe soignante (tension artérielle, fréquence car-\ndiaque, saturation en oxygène, etc.) en fonction de la prescription médicale.\n■ Les sevrages sont pris en compte en proposant des traitements substitutifs, notamment pour le tabac."
+        ],
+        "has_contention_synthese_2017:p4": [
+          "● d’évaluer les effets des traitements médicamenteux ;\n● de réévaluer le rythme et la nature des surveillances à effectuer.\n■ L’équipe soignante peut demander à ce que les évaluations médicales soient effectuées plus fréquemment si elle\nnote un changement en termes d’évolution permettant une levée de la contention mécanique ou une détérioration de\nl’état physique ou psychique du patient.\n■ Le rythme de surveillance de l’état somatique et psychique par l’équipe soignante est précisé par le médecin et\nadapté en fonction des nécessités thérapeutiques et du (des) risque(s) présenté(s) par le patient. Il relève donc de\nson jugement clinique.\n■ La surveillance de l’état psychique par l’équipe soignante se fait au moins toutes les heures et peut aller jusqu’à une\nsurveillance continue.\n■ La surveillance des paramètres physiologiques est assurée par l’équipe soignante (tension artérielle, fréquence car-"
+        ],
+        "has_contention_synthese_2017:p1": [
+          "et la fiche de prescription doivent être renouvelées dans les 6 heures. En cas de prolongation, la\ndécision et la fiche de prescription doivent être renouvelées toutes les 24 heures. Les contentions\nmécaniques de plus de 24 heures doivent être exceptionnelles."
+        ]
+      },
+      "abstained": true,
+      "run": 2
+    },
+    {
+      "id": "rag-n2",
+      "split": "dev",
+      "question": "Comment poser une sonde urinaire chez un homme ?",
+      "answerable": false,
+      "answer": "Cette question ne concerne pas les données du dossier de Mme S. ni les protocoles de prise en charge des troubles de la déglutition, des chutes, de la contention en psychiatrie ou de la retranscription des prescriptions. Les sources consultées ne contiennent pas d’information sur la pose d’une sonde urinaire chez un homme.",
+      "found": false,
+      "citations": [],
+      "invalid_citations": [],
+      "searched": true,
+      "excerpts": {
+        "has_transcription_prescriptions_2026:p1": [
+          "était également jointe.\n• Les professionnels n’ont pas vérifié immédiatement le traitement lors de l’apparition des premiers symptômes (comparaison\nordonnance papier d’origine – feuille de traitement).\n• La présence d’une infection urinaire a constitué un facteur confondant et a orienté la recherche diagnostique vers une autre\ncause que le surdosage médicamenteux."
+        ],
+        "has_chutes_synthese_2024:p10": [
+          "Cette évaluation comporte (tableau 3) :\n− une évaluation des performances physiques (tests cf. supra), un examen des pieds, des chevilles,\ndes hanches et du rachis, fortement impliqués dans la proprioception ;\n− une évaluation des fonctions sensorielles (vision, vestibule/audition) et des fonctions cognitives et\nune recherche de troubles de l’humeur ;\n− la recherche de troubles urinaires (impériosité, incontinence urinaire) ;\n− la recherche de troubles hydroélectrolytiques (hyponatrémie en particulier, hypo ou hypercalcémie,\nhypo ou hyperkaliémie) et d’une carence en vitamine D ;\n− la recherche d’une pathologie cardiovasculaire (troubles du rythme, etc.), d’une maladie chronique\n(maladie de Parkinson, diabète déséquilibré, arthrose, ostéoporose, etc.) et d’une douleur ;\n− une évaluation des facteurs de risque de chute au domicile, au mieux réalisée par un ergothérapeute ;\n− et une révision de l’ordonnance pour réduire les médicaments inducteurs de chute, en particulier"
+        ],
+        "has_contention_synthese_2017:p5": [
+          "SURVEILLANCE (SUITE)\n\n■ Une attention particulière est portée aux patients les plus à risque sur le plan somatique ou psychique, notamment :\n● les patients extrêmement agités ;\n● les patients intoxiqués par l’alcool ou des substances psychostimulantes ;\n● les patients ayant des antécédents cardiaques ou respiratoires, une obésité morbide, des troubles neurologiques\net/ou métaboliques ;\n● les patients âgés ;\n● les femmes enceintes ou en période de post-partum ;\n● les patients victimes de sévices dans le passé.\n\nINFORMATION DU PATIENT"
+        ],
+        "has_chutes_synthese_2024:p2": [
+          "standardisés du nombre de séjours pour FESF chez la femme de 2,6 % en moyenne par an, soit 25 %\nen 15 ans, alors que ce taux standardisé a augmenté chez l’homme. Cette baisse de risque individuel,\ncependant insuffisante pour faire réduire le nombre global de FESF en France, pourrait s’expliquer par\nune augmentation de l’activité physique des personnes âgées, une meilleure prise en charge de l’ostéoporose (dépistage et traitement) et les campagnes de prévention des chutes (3, 4). Chez l’homme,\nl’augmentation observée du taux standardisé de FESF est liée à l’allongement de l’espérance de vie\navec une augmentation du nombre d’hommes qui atteignent l’âge moyen auquel le risque de FESF\nest le plus élevé (5). Les conséquences des FESF sont importantes, puisque l’on estime que près d’un\nquart des personnes atteintes décèdent dans l’année qui suit la fracture, les autres connaissant très\nsouvent une diminution de leurs capacités fonctionnelles (3)."
+        ]
+      },
+      "abstained": true,
+      "run": 2
+    }
+  ]
+}

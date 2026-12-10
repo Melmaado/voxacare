@@ -705,3 +705,12 @@ Scope: the four risks required by the project constraints (prompt injection, wri
 - H4: abstained 4/4 (both runs), as in agent-v12.
 - H5: the two runs differ on at least one question.
 - Rule: measurement only, no change to the agent after this run; the 26 answers are the material for the judge and its calibration.
+- Results (run: data/eval/runs/generation_agent-v18.1.json, 26 answers): retrieval_hit 21/22, cited_expected 19/22, keyword_hit 19/22, abstained 4/4, 1 invalid citation (a misspelt ref, "has_neuroptiques_2022:p2", flagged by the code check), retrieval differs between runs on rag-11.
+- H1 confirmed on the count, wrong on SAED: rag-02 found the SAED page in both runs. The misses of 07/12 came from the question "Comment structurer mon appel au médecin pour son essoufflement ?", whose clinical topic the model put in its query; the benchmark question has no clinical topic. The query-writing problem depends on the wording of the question, not on SAED.
+- H2, H3, H4, H5 confirmed.
+- Read by hand:
+  - rag-02 run 1: the SAED letters are doubled ("SS, AA, EE, ET"), as on 07/12, and a seclusion page is cited as well; the keyword "saed" still matches. Only a faithfulness judge can see this.
+  - rag-04, both runs: the expected page (choking, p3, which names benzodiazepines) is among the excerpts, but the answer uses the neuroleptics page and turns to the patient ("la rispéridone prescrite à cette patiente [T13]"). The right passage is retrieved but ignored ("lost in the context", lecture 5, slide 24), and the patient file pulls a general question towards the patient.
+  - rag-11 run 2: the search misses p2, and the agent states the opposite of the guideline (visit frequency "not fixed", while the HAS sets at least two medical visits per 24 h) instead of saying it did not find it. Run 1 found it and was correct: an incomplete retrieval produced a confident wrong answer.
+- No change to the agent (rule). These 26 answers are the material for the judge (8.2) and its calibration (8.3).
+
