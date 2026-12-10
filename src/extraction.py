@@ -11,6 +11,7 @@ from datetime import date
 import re
 import unicodedata
 from drugs import key as drug_key, lookup_drug
+from functools import lru_cache
 
 load_dotenv()
 
@@ -179,9 +180,14 @@ PROMPTS = {
     ])
 }
 
-llm = ChatMistralAI(model="mistral-small-latest", temperature=0)
-structured = llm.with_structured_output(Extraction, include_raw=True)
-CHAINS = {version: (prompt | structured).with_config(tags=["step:extract"]) for version, prompt in PROMPTS.items()}
+CURRENT_MODEL = "mistral-small-latest"
+
+@lru_cache
+def make_chain(version: str, model: str):
+    "Prompt version + model -> chain with structured output. Built once per pair, then reused."
+    llm = ChatMistralAI(model=model, temperature=0)
+    structured = llm.with_structured_output(Extraction, include_raw=True)
+    return (PROMPTS[version] | structured).with_config(tags=["step:extract"])
 
 def run(chain, inputs, prompt_version="extract-v1"):
     config = {"callbacks": [tracker.TokenTracker(PRICES, prompt_version)]}
@@ -242,13 +248,13 @@ def check_events(events: list[ExtractedEvent], dictation: str) -> list[Extracted
 
 CURRENT_PROMPT = "extract-v3.2"
 
-def extract(dictation: str, use_gate: bool = True, prompt_version: str = CURRENT_PROMPT, retries: int = 1) -> list[ExtractedEvent]:
+def extract(dictation: str, use_gate: bool = True, prompt_version: str = CURRENT_PROMPT, retries: int = 1, model: str = CURRENT_MODEL) -> list[ExtractedEvent]:
     "Gate in code, then the LLM step; if the output does not match the schema, retry with the error. Nothing is saved."
     if use_gate and gate(dictation):
         return []
     feedback = ""
     for _ in range(retries + 1):
-        result = run(CHAINS[prompt_version], {"dictation": dictation, "feedback": feedback},
+        result = run(make_chain(prompt_version, model), {"dictation": dictation, "feedback": feedback},
                      prompt_version=prompt_version)
         if result["parsing_error"] is None and result["parsed"] is not None:
             return result["parsed"].events

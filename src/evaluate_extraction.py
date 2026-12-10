@@ -17,6 +17,8 @@ CONFIGS = {
     "v3": {"use_gate": True, "prompt_version": "extract-v3"},
     "v3.1": {"use_gate": True, "prompt_version": "extract-v3.1"},
     "v3.2": {"use_gate": True, "prompt_version": "extract-v3.2"},
+    "v3.2-3b": {"use_gate": True, "prompt_version": "extract-v3.2", "model": "ministral-3b-latest"},
+    "v3.2-8b": {"use_gate": True, "prompt_version": "extract-v3.2", "model": "ministral-8b-latest"},   
 }
 
 def plain(text: str) -> str:
