@@ -756,3 +756,36 @@ Scope: the four risks required by the project constraints (prompt injection, wri
 - Conclusion: kappa 0.31 is weak agreement; the judge cannot replace the human reading for faithfulness on this task. The rubric is not tuned on the test answers.
 - Correction to the 8.1 notes and to 07/12: the doubled SAED letters ("SS, AA, EE, ET") are in the ingested text of has_saed_2019:p1 itself (the PDF's large letters are extracted twice: "SS J'indique...", "AA Je donne...", "DD"). The agent copied a damaged input; it is a data-quality problem at ingestion (garbage in, garbage out), not a hallucination. Fix for later: clean the extraction of this page.
 - Post-hoc analysis, decided after the test result and not used for selection (Large stays the chosen judge whatever the result): Small, 14B, 8B and 3B are also run once on the test answers, to see whether the leniency is specific to Large and to give the Pareto front points on 14 answers instead of 8.
+
+- Post-hoc test runs (data/eval/runs/faith_test_faith-judge-v1_*.json), announced as not used for selection (see the revision below):
+
+| Judge | Test agreement | Test kappa | All 22 answers | Kappa (22) | Lenient / harsher (22) |
+|---|---|---|---|---|---|
+| mistral-large-latest (chosen) | 8/13 | 0.31 | 16/21 | 0.57 | 5 / 0 |
+| mistral-small-latest (agent's model) | 6/14 | 0.00 | 8/22 | 0.00 | 14 / 0 |
+| ministral-3:14b | 9/14 | 0.40 | 15/22 | 0.46 | 6 / 1 |
+| ministral-3:8b | 8/13 | 0.39 | 14/21 | 0.47 | 6 / 1 |
+| ministral-3:3b | 9/13 | 0.50 | 11/21 | 0.22 | 8 / 2 |
+
+- Small grades all 22 answers 2. 3B, identical to Small on dev, gives varied grades on test, so size no longer explains Small's behaviour: a stronger sign of self-preference (the model that wrote the answers finds them all faithful). The exclusion rule was justified.
+- Every judge is more lenient than the human: 39 disagreements upwards, 4 downwards over all judges. Consistent with the disagreement analysis: judges check that words appear in the excerpts, not that they are used correctly.
+- No judge reaches strong agreement: the best, Large, has kappa 0.57 over 21 answers (moderate). Conclusion: on this task, faithfulness still needs human reading; a judge can at most flag answers for review.
+- Ranking is unstable between dev and test (3B worst on dev, best on test): with 8 or 14 answers, one or two answers of difference are noise. Large, 14B, 8B and 3B cannot be ranked finely; only Small stands apart. Large stays the chosen judge (pre-registered, and also the best over the 22 answers); its independent figure is the test kappa, 0.31.
+- Local judges produced one invalid structured output each on test (8B, 3B): counted as technical errors.
+
+### Step 8.2b: judge decision revised after the test (10/12/2026)
+- Revision of the committed rule, made after seeing every judge on the test answers: the post-hoc runs were announced as "not used for selection"; they are now used. Consequence: no judge has an independent measure left (the test answers served to choose).
+- Why: the committed rule ranked judges by kappa alone on 8 dev answers; the test showed that dev ranking was unstable and ignored a 15-fold difference in output tokens. New rule, following lecture 7 (slide 29: choose on the Pareto front with an explicit threshold): the judge with the fewest output tokens among those with kappa >= 0.4 over the 22 answers.
+- Threshold: 0.4 is the conventional lower bound of "moderate" agreement (Landis and Koch, 1977: 0.41-0.60). Set after seeing the results. With 21-22 answers the uncertainty on kappa is about +/-0.3, so the judges above the threshold cannot be told apart statistically: the choice among them is a cost choice, not a quality one.
+
+| Judge | Kappa (22) | Output tokens (22) | Pareto front (kappa vs output tokens) |
+|---|---|---|---|
+| mistral-small-latest | 0.00 | 1,497 | yes (cheapest, useless) |
+| ministral-3:3b | 0.22 | 3,069 | yes |
+| ministral-3:8b | 0.47 | 3,679 | yes |
+| ministral-3:14b | 0.46 | 3,714 | no (dominated by 8B) |
+| mistral-large-latest | 0.57 | 56,291 | yes |
+
+- Decision: ministral-3:8b (local) for offline evaluation of agent versions, where moderate agreement is enough to see an overall trend. Large adds 0.10 of kappa for 15 times the output tokens; input tokens are similar for all (~27,000). Tokens are only a proxy: a Large token costs more in euros and energy than an 8B token, and local energy is not yet measured (CodeCarbon, step 9), so the real gap is probably larger. 8B and 14B are tied (0.47 vs 0.46); 8B is lighter.
+- As a filter for unfaithful answers (human grade below 2): Large flags 9/13, 14B 10/14, 8B 8/14, 3B 5/13, Small 0/14; no false alarm for Large, 14B and 8B. Even the best judge misses about 3 unfaithful answers in 10, 8B almost one in two.
+- Conclusion: no LLM judge is reliable enough to check faithfulness answer by answer on this task; human reading remains the check, consistent with the human validation already required at extraction. The measured cause is that judges check that words appear in the excerpts, not that they are attached to the right subject. Perspective, not tested for lack of time: split the answer into claims and grade each claim separately for presence and correct attribution (lecture 7: one criterion per judge call).

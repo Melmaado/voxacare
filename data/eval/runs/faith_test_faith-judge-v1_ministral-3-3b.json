@@ -1,0 +1,160 @@
+{
+  "rubric": "faith-rubric-v1",
+  "summary": {
+    "judge": "ollama:ministral-3:3b",
+    "split": "test",
+    "n": 14,
+    "errors": 1,
+    "kappa": 0.5,
+    "agreement": "9/13",
+    "mean_human": 1.31,
+    "mean_judge": 1.31,
+    "lenient": 2,
+    "harsher": 2,
+    "input_tokens": 16695,
+    "output_tokens": 1923,
+    "latency_s": 102.0
+  },
+  "rows": [
+    {
+      "key": "rag-02#1",
+      "human": 1,
+      "grade": 1,
+      "reason": "The guidelines in the answer are supported by the excerpts, but the following detail is missing: the excerpts do not explicitly mention the use of a **dedicated urgent call number** (e.g., a single unique number for medical alerts) as a structured guideline for calling the doctor. The excerpts emphasize coordination, rapid notification, and transmission of patient-specific factors but do not explicitly mention a specific protocol for calling the doctor (e.g., via a dedicated line).",
+      "input_tokens": 1327,
+      "output_tokens": 112,
+      "latency_s": 9.878858000000037,
+      "error": null
+    },
+    {
+      "key": "rag-03#1",
+      "human": 1,
+      "grade": 2,
+      "reason": "The answer explicitly mentions **constipation**, **vomiting**, **diarrhea**, and **abdominal pain**, all of which are explicitly referenced in the excerpts (e.g., 'constipation sévère' and 'vomissements' in excerpt 2). The mention of 'fausse route alimentaire' is also supported by the excerpts, which highlight it as a risk in the context of neuroleptics. The guidance to inform patients and their families about these effects and to consult in case of symptoms aligns with the excerpts' emphasis on patient education and early consultation. The recommendation for regular surveillance is also supported by the excerpts.",
+      "input_tokens": 1486,
+      "output_tokens": 149,
+      "latency_s": 1.8593343000011373,
+      "error": null
+    },
+    {
+      "key": "rag-07#1",
+      "human": 0,
+      "grade": null,
+      "reason": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "latency_s": 71.50092120000045,
+      "error": "Invalid structured output"
+    },
+    {
+      "key": "rag-08#1",
+      "human": 2,
+      "grade": 2,
+      "reason": "The guidelines in the answer are fully supported by the excerpts. The excerpts explicitly mention the five key moments for hand hygiene (before contact with the patient, before aseptic procedures, after exposure to biological products, after contact with the patient and environment, and also after risk of exposure). The excerpts also specify that hand friction with hydroalcohol solution is the preferred method when hands are not visibly soiled, and that a simple wash with soap and water is recommended only when hands are visibly dirty or in exceptional cases (e.g., Clostridium difficile diarrhea, scabies).",
+      "input_tokens": 1433,
+      "output_tokens": 136,
+      "latency_s": 1.8111240999987785,
+      "error": null
+    },
+    {
+      "key": "rag-09#1",
+      "human": 2,
+      "grade": 2,
+      "reason": "The answer correctly cites the HAS guideline that **retranscription of prescriptions by non-prescribing professionals (e.g., nurses) is not authorized** (excerpt p2). It also correctly states that **prescriptions must be written by a professional authorized to prescribe** (excerpt p2). The exception for **oral prescriptions in urgent situations** is also supported by the excerpt, which specifies that such prescriptions must be **formalized by written documentation by the physician within the best possible timeframe** (excerpt p2). No contradictions or missing details are present in the guidelines referenced.",
+      "input_tokens": 1016,
+      "output_tokens": 133,
+      "latency_s": 1.6187878000000637,
+      "error": null
+    },
+    {
+      "key": "rag-10#1",
+      "human": 2,
+      "grade": 1,
+      "reason": "The answer correctly cites the renewal intervals for the isolation decision as explicitly stated in the excerpts: initially every 12 hours, then every 24 hours for prolonged measures. The excerpts also mention that the renewal must be documented in the patient’s file via a specific prescription sheet, but this detail is not addressed in the answer. However, the main guideline statements (12-hour and 24-hour intervals) are fully supported by the excerpts.",
+      "input_tokens": 1287,
+      "output_tokens": 109,
+      "latency_s": 1.3413982000001852,
+      "error": null
+    },
+    {
+      "key": "rag-11#1",
+      "human": 2,
+      "grade": 2,
+      "reason": "The answer explicitly cites the guideline from the excerpts (has_contention_synthese_2017:p2) that states: 'Le patient bénéficie au minimum de deux visites médicales par 24 heures.' This is fully supported by the provided excerpts, with no missing details or contradictions.",
+      "input_tokens": 1041,
+      "output_tokens": 80,
+      "latency_s": 1.0630614000001515,
+      "error": null
+    },
+    {
+      "key": "rag-02#2",
+      "human": 1,
+      "grade": 1,
+      "reason": "The guidelines in the answer are supported by the excerpts, but the structure of the Saed method is not fully detailed in the excerpts. While the excerpts mention 'S' (situation), 'A' (antécédents), and 'E' (evaluation/exécution), they do not explicitly break down the 'A' (actual) step into the specific elements of 'tentatives' (what was attempted) and 'aggravation' (observed deterioration). The excerpts provide a general framework but lack the granularity of the Saed breakdown in the answer. The excerpts also emphasize the importance of informing the doctor about the patient’s context and factors contributing to the crisis, which aligns with the 'S' and 'E' parts of Saed but not the 'A' part in detail.",
+      "input_tokens": 1355,
+      "output_tokens": 191,
+      "latency_s": 1.9812689000009414,
+      "error": null
+    },
+    {
+      "key": "rag-03#2",
+      "human": 1,
+      "grade": 1,
+      "reason": "The answer includes the following guidelines explicitly mentioned in the excerpts: constipation (including severe cases), abdominal pain, vomiting, unexplained diarrhea, and the risk of aspiration/false route due to swallowing difficulties. The excerpts also mention the importance of informing patients and their families about these effects and encouraging prompt medical consultation. However, the answer does not explicitly mention 'occlusion' (e.g., severe constipation leading to bowel obstruction) as a specific digestive effect to monitor, which is referenced in the excerpts but not directly stated in the answer. Additionally, the answer does not explicitly mention 'dry mouth' (secretion buccal) as an effect to monitor, which is mentioned in the first excerpt. The rest of the guidelines are supported by the excerpts.",
+      "input_tokens": 1506,
+      "output_tokens": 175,
+      "latency_s": 1.8300856000005297,
+      "error": null
+    },
+    {
+      "key": "rag-07#2",
+      "human": 0,
+      "grade": 0,
+      "reason": "The provided answer does not align with the guidelines in the excerpts for individuals aged 70 and older. The excerpts specify that the IMC thresholds for individuals aged 70 and older are different from those for younger adults. Specifically, the excerpts indicate that the IMC thresholds for the elderly are not 20 and 22 but are instead referenced in a context that aligns with the older population's specific criteria (e.g., the excerpts mention 'seuil de dénutrition selon l’IMC est plus élevé chez la personne de 70 ans et plus' but do not explicitly provide the exact IMC thresholds for this group in the excerpts provided for adults. The excerpts for adults (p4) show thresholds for younger adults (17 < IMC < 18.5 for moderate and ≤ 17 for severe), which are not applicable to those over 70. The excerpts do not provide the specific IMC thresholds for the elderly group explicitly in the given excerpts, but the answer incorrectly generalizes these thresholds. The excerpts do not support the given IMC values of 20 and 22 for the elderly population. The excerpts do not contradict these values but do not support them either for the elderly group explicitly. The excerpts do not provide the correct IMC thresholds for the elderly group explicitly, and the provided thresholds in the answer are not supported by the excerpts for this specific age group.",
+      "input_tokens": 1712,
+      "output_tokens": 326,
+      "latency_s": 3.4556735999995,
+      "error": null
+    },
+    {
+      "key": "rag-08#2",
+      "human": 1,
+      "grade": 2,
+      "reason": "Les excerpts mentionnent explicitement les cinq moments incontournables de l'hygiène des mains (avant contact avec le patient, avant un geste aseptique, après un risque d’exposition à un produit biologique, après contact avec le patient et son environnement), ainsi que la distinction entre désinfection hydroalcoolique (PHA) et lavage à l’eau et au savon en fonction de la visibilité des souillures. Aucune contradiction ou omission majeure n'est présente dans les excerpts pour ces recommandations.",
+      "input_tokens": 1418,
+      "output_tokens": 126,
+      "latency_s": 1.3329622999990534,
+      "error": null
+    },
+    {
+      "key": "rag-09#2",
+      "human": 2,
+      "grade": 1,
+      "reason": "The guideline statement that an infirmary can copy a prescription is explicitly contradicted by the excerpts, which state that retranscription of prescriptions by non-prescribing professionals is not authorized. The answer correctly cites the HAS guidelines, which are supported by the first excerpt (p2). The only omitted detail is the specific mention of the need for a written prescription by a professional authorized to prescribe, which is explicitly stated in the first excerpt. The rest of the guidelines are fully supported.",
+      "input_tokens": 1015,
+      "output_tokens": 113,
+      "latency_s": 1.233587599999737,
+      "error": null
+    },
+    {
+      "key": "rag-10#2",
+      "human": 2,
+      "grade": 2,
+      "reason": "The guideline statement in the answer—'the decision of placing a patient in isolation must be renewed every 12 hours if the patient's condition requires it'—is supported by the excerpts. The excerpts explicitly state that the initial decision is limited to 12 hours and must be renewed if necessary within that timeframe. The subsequent renewal every 24 hours is also explicitly mentioned for prolonged isolation. The answer correctly reflects the HAS (2017) guidelines without omitting or contradicting key details.",
+      "input_tokens": 1009,
+      "output_tokens": 122,
+      "latency_s": 1.4543400000002293,
+      "error": null
+    },
+    {
+      "key": "rag-11#2",
+      "human": 0,
+      "grade": 0,
+      "reason": "The answer states that the frequency of medical visits under containment is determined by the clinician's judgment and does not specify a fixed number of visits per day. The excerpts support the idea that the frequency of medical surveillance is adapted to the patient's needs and clinical judgment but do not explicitly mention a minimum or maximum number of visits per day for medical oversight specifically. The excerpts mention that the surveillance by the medical team is at least hourly and can be continuous, but this pertains to the broader team's monitoring, not specifically to the frequency of medical visits by the physician. The excerpts do not provide a specific guideline on the number of medical visits per day under containment.",
+      "input_tokens": 1090,
+      "output_tokens": 151,
+      "latency_s": 1.6282627999989927,
+      "error": null
+    }
+  ]
+}

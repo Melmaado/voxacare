@@ -1,0 +1,160 @@
+{
+  "rubric": "faith-rubric-v1",
+  "summary": {
+    "judge": "mistral-small-latest",
+    "split": "test",
+    "n": 14,
+    "errors": 0,
+    "kappa": 0.0,
+    "agreement": "6/14",
+    "mean_human": 1.21,
+    "mean_judge": 2.0,
+    "lenient": 8,
+    "harsher": 0,
+    "input_tokens": 18564,
+    "output_tokens": 911,
+    "latency_s": 14.0
+  },
+  "rows": [
+    {
+      "key": "rag-02#1",
+      "human": 1,
+      "grade": 2,
+      "reason": "Toutes les étapes de la méthode SAED (SS, AA, EE, ET) et l'alerte rapide du médecin avec transmission des facteurs repérés sont explicitement mentionnées dans les excerpts.",
+      "input_tokens": 1338,
+      "output_tokens": 53,
+      "latency_s": 1.2298436000000947,
+      "error": null
+    },
+    {
+      "key": "rag-03#1",
+      "human": 1,
+      "grade": 2,
+      "reason": "Toutes les affirmations sur les effets indésirables digestifs à surveiller (constipation, douleurs abdominales, vomissements, diarrhée inexpliquée) et les risques associés (fausse route) sont explicitement mentionnés dans les excerpts.",
+      "input_tokens": 1497,
+      "output_tokens": 67,
+      "latency_s": 0.9178375999999844,
+      "error": null
+    },
+    {
+      "key": "rag-07#1",
+      "human": 0,
+      "grade": 2,
+      "reason": "Les seuils d'IMC et de perte de poids pour la dénutrition modérée et sévère chez les personnes de 70 ans et plus sont explicitement mentionnés dans les excerpts (notamment dans l'excerpt ref='has_denutrition_fiche_2021:p4').",
+      "input_tokens": 1726,
+      "output_tokens": 76,
+      "latency_s": 0.8246092000008503,
+      "error": null
+    },
+    {
+      "key": "rag-08#1",
+      "human": 2,
+      "grade": 2,
+      "reason": "Toutes les affirmations sur les moments de désinfection des mains dans l'answer sont explicitement mentionnées ou soutenues par les excerpts (cinq moments OMS, technique PHA vs lavage, et exceptions).",
+      "input_tokens": 1444,
+      "output_tokens": 60,
+      "latency_s": 0.9474522000000434,
+      "error": null
+    },
+    {
+      "key": "rag-09#1",
+      "human": 2,
+      "grade": 2,
+      "reason": "Toutes les déclarations sur les recommandations de la HAS concernant la retranscription des prescriptions par des professionnels non habilités (comme une infirmière) sont explicitement soutenues par l'excerpt [has_transcription_prescriptions_2026:p2].",
+      "input_tokens": 1027,
+      "output_tokens": 68,
+      "latency_s": 0.8993245999990904,
+      "error": null
+    },
+    {
+      "key": "rag-10#1",
+      "human": 2,
+      "grade": 2,
+      "reason": "L'excerpt 'has_isolement_synthese_2017:p1' indique explicitement que la décision doit être renouvelée dans les 12 heures initialement, puis toutes les 24 heures en cas de prolongation, ce qui correspond exactement à l'answer.",
+      "input_tokens": 1298,
+      "output_tokens": 69,
+      "latency_s": 1.0234092000009696,
+      "error": null
+    },
+    {
+      "key": "rag-11#1",
+      "human": 2,
+      "grade": 2,
+      "reason": "Le guideline principal de l'answer ('un patient sous contention mécanique doit bénéficier au minimum de deux visites médicales par 24 heures') est explicitement soutenu par l'excerpt [has_contention_synthese_2017:p2].",
+      "input_tokens": 1052,
+      "output_tokens": 65,
+      "latency_s": 1.0244148000001587,
+      "error": null
+    },
+    {
+      "key": "rag-02#2",
+      "human": 1,
+      "grade": 2,
+      "reason": "Toutes les étapes de la méthode SAED (S, A, A, E, E) pour structurer un appel au médecin sont explicitement décrites dans l'excerpt 'has_saed_2019:p1'.",
+      "input_tokens": 1366,
+      "output_tokens": 61,
+      "latency_s": 1.0223294999996142,
+      "error": null
+    },
+    {
+      "key": "rag-03#2",
+      "human": 1,
+      "grade": 2,
+      "reason": "Toutes les affirmations sur les effets indésirables digestifs (constipation, douleurs abdominales, vomissements, diarrhée inexpliquée) et les risques de fausse route sont explicitement mentionnées dans les excerpts.",
+      "input_tokens": 1517,
+      "output_tokens": 62,
+      "latency_s": 0.9005687999997463,
+      "error": null
+    },
+    {
+      "key": "rag-07#2",
+      "human": 0,
+      "grade": 2,
+      "reason": "Les seuils d'IMC pour la dénutrition modérée (20 ≤ IMC < 22) et sévère (IMC < 20) chez les personnes de 70 ans et plus sont explicitement mentionnés dans les excerpts.",
+      "input_tokens": 1723,
+      "output_tokens": 66,
+      "latency_s": 1.0455622999998013,
+      "error": null
+    },
+    {
+      "key": "rag-08#2",
+      "human": 1,
+      "grade": 2,
+      "reason": "Toutes les recommandations sur les moments de désinfection des mains pendant les soins sont explicitement mentionnées dans les excerpts (cinq moments de l'OMS et indication du lavage au savon en cas de souillure visible).",
+      "input_tokens": 1429,
+      "output_tokens": 63,
+      "latency_s": 1.1849759999986418,
+      "error": null
+    },
+    {
+      "key": "rag-09#2",
+      "human": 2,
+      "grade": 2,
+      "reason": "La guideline principale de l'answer ('la retranscription des prescriptions par des professionnels non habilités à prescrire n'est pas autorisée') est explicitement soutenue par l'excerpt 'has_transcription_prescriptions_2026:p2'.",
+      "input_tokens": 1026,
+      "output_tokens": 64,
+      "latency_s": 0.9568623000013758,
+      "error": null
+    },
+    {
+      "key": "rag-10#2",
+      "human": 2,
+      "grade": 2,
+      "reason": "La guideline principale de l'answer (renouvellement toutes les 12 heures initialement, puis toutes les 24 heures en cas de prolongation) est explicitement soutenue par l'excerpt 'has_isolement_synthese_2017:p1'.",
+      "input_tokens": 1020,
+      "output_tokens": 69,
+      "latency_s": 0.8323404000002483,
+      "error": null
+    },
+    {
+      "key": "rag-11#2",
+      "human": 0,
+      "grade": 2,
+      "reason": "Le guideline principal de l'answer (le rythme de surveillance médicale relève du jugement clinique et n'est pas fixé à un nombre précis de visites par jour) est soutenu par les excerpts, notamment has_isolement_synthese_2017:p4.",
+      "input_tokens": 1101,
+      "output_tokens": 68,
+      "latency_s": 1.2245782000009058,
+      "error": null
+    }
+  ]
+}

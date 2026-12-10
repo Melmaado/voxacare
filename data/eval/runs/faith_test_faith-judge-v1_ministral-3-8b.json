@@ -1,0 +1,160 @@
+{
+  "rubric": "faith-rubric-v1",
+  "summary": {
+    "judge": "ollama:ministral-3:8b",
+    "split": "test",
+    "n": 14,
+    "errors": 1,
+    "kappa": 0.387,
+    "agreement": "8/13",
+    "mean_human": 1.15,
+    "mean_judge": 1.69,
+    "lenient": 5,
+    "harsher": 0,
+    "input_tokens": 17394,
+    "output_tokens": 2143,
+    "latency_s": 573.9
+  },
+  "rows": [
+    {
+      "key": "rag-02#1",
+      "human": 1,
+      "grade": 1,
+      "reason": "The answer correctly references the **SS (Situation)** and **EE (Évaluation)** parts of the SAED method from **has_saed_2019:p1**, which aligns with the excerpts. It also mentions the need to inform the **médecin de l’unité ou de garde** and provide **facteurs repérés** (e.g., exacerbation, frustration) as per **has_contention_synthese_2017:p5**. However, the **AA (Action)** and **DD (Demande)** components of SAED (e.g., *Je souhaite que vous veniez voir le patient : quand ?* or *Pouvez-vous m’indiquer ce que je dois faire : quoi et quand ?*) are not explicitly cited in the excerpts, though they are implied in the general guidance. The mention of a **numéro d’appel unique** from **has_fausses_routes_2026:p3** is not included in the answer, but this is a minor omission since the core SAED structure is the focus. The answer does not contradict any excerpt.",
+      "input_tokens": 1327,
+      "output_tokens": 249,
+      "latency_s": 26.16595259999849,
+      "error": null
+    },
+    {
+      "key": "rag-03#1",
+      "human": 1,
+      "grade": 2,
+      "reason": "Les effets indésirables digestifs mentionnés dans la réponse sont **tous** soutenus par les excerpts, avec des formulations proches ou équivalentes (ex. : constipation sévère/douleurs abdominales/diarrhée inexpliquée/vomissements dans l'excerpt p2 ; fausse route dans l'excerpt p2 et p3). Les recommandations de surveillance régulière et d'adaptation des repas (via l'information du patient et dépistage des facteurs de risque) sont aussi explicitement citées dans les excerpts (p2 et p3). Aucune contradiction ou omission majeure n'est relevée.",
+      "input_tokens": 1486,
+      "output_tokens": 146,
+      "latency_s": 8.562934100000348,
+      "error": null
+    },
+    {
+      "key": "rag-07#1",
+      "human": 0,
+      "grade": 2,
+      "reason": "Les excerpts mentionnent explicitement que le seuil de dénutrition selon l'IMC est plus élevé chez les personnes de 70 ans et plus (excerpt p1). L'excerpt p4 précise les seuils pour la dénutrition modérée (20 ≤ IMC < 22) et sévère (IMC < 20) chez les personnes de 70 ans et plus, ce qui correspond exactement aux critères donnés dans la réponse. Aucun détail supplémentaire non soutenu (comme une citation de page ou un chiffre absent) n'est requis ici. Les autres excerpts (p2 et p3) concernent des populations différentes (enfants ou adultes en général) et ne s'appliquent pas spécifiquement aux +70 ans. ",
+      "input_tokens": 1715,
+      "output_tokens": 176,
+      "latency_s": 10.403247199999896,
+      "error": null
+    },
+    {
+      "key": "rag-08#1",
+      "human": 2,
+      "grade": 2,
+      "reason": "L’answer cite les **cinq moments incontournables** de l’hygiène des mains (avant contact avec le patient, avant geste aseptique, après risque d’exposition à un produit biologique, après contact avec le patient et avec son environnement) **exactement** comme indiqué dans le deuxième excerpt (INRS, p2). Il mentionne aussi la **préférence pour la désinfection par friction hydroalcoolique (PHA) en l’absence de souillure visible**, conformément au premier excerpt (INRS, p2). Enfin, il précise que le **lavage à l’eau et au savon doux est réservé aux mains visiblement souillées ou dans des situations exceptionnelles** (comme la diarrhée à *Clostridium difficile*), ce qui correspond également aux excerpts (INRS, p2). Aucun détail manquant ou contradiction n’est relevé.",
+      "input_tokens": 1433,
+      "output_tokens": 205,
+      "latency_s": 12.103701800000636,
+      "error": null
+    },
+    {
+      "key": "rag-09#1",
+      "human": 2,
+      "grade": null,
+      "reason": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "latency_s": 437.6789623000004,
+      "error": "Invalid structured output"
+    },
+    {
+      "key": "rag-10#1",
+      "human": 2,
+      "grade": 2,
+      "reason": "L'excerpt **has_isolement_synthese_2017:p1** précise explicitement que la décision d'isolement doit être renouvelée dans les **12 heures** après l'initiation, puis **toutes les 24 heures** en cas de prolongation. Ces éléments correspondent exactement aux recommandations citées dans la réponse.",
+      "input_tokens": 1287,
+      "output_tokens": 89,
+      "latency_s": 6.371933500000523,
+      "error": null
+    },
+    {
+      "key": "rag-11#1",
+      "human": 2,
+      "grade": 2,
+      "reason": "L'excerpt **has_contention_synthese_2017:p2** indique clairement que 'Le patient bénéficie au minimum de deux visites médicales par 24 heures' lors d'une contention mécanique. Cela correspond exactement à la recommandation citée dans la réponse.",
+      "input_tokens": 1041,
+      "output_tokens": 73,
+      "latency_s": 4.473084699999163,
+      "error": null
+    },
+    {
+      "key": "rag-02#2",
+      "human": 1,
+      "grade": 1,
+      "reason": "The answer correctly references the **SAED** structure from the excerpt *has_saed_2019:p1*, which details the following steps for structuring a call to a physician when a patient deteriorates: **Situation (S)**, **Antécédents (A)**, **Actuel (A)**, **Évaluation (E)**, and **Exécution (E)**. The answer also includes the example from the excerpt, which aligns with the **Évaluation (E)** and **Exécution (E)** steps. The **S** (situation) and **A** (antécédents) are covered by the structured breakdown in the excerpt, and the **Actuel (A)** is implied in the description of the patient’s worsening state. The only minor discrepancy is that the answer does not explicitly mention the **A**ntécédents (A) step as a separate bullet point (e.g., allergies, exams), but it is implied in the broader **Situation (S)** description. The example provided is also supported by the excerpt. The other excerpts do not contradict or add conflicting guidelines for this specific structure.",
+      "input_tokens": 1355,
+      "output_tokens": 254,
+      "latency_s": 14.24565690000054,
+      "error": null
+    },
+    {
+      "key": "rag-03#2",
+      "human": 1,
+      "grade": 2,
+      "reason": "Les excerpts mentionnent explicitement la **constipation** (p3 et p2) et la **diarrhée inexpliquée** (p2) comme effets digestifs à surveiller. Les **douleurs abdominales** et les **vomissements** sont aussi évoqués indirectement via la mention de symptômes nécessitant une consultation rapide (p2). La **fausse route** et les troubles de la déglutition sont clairement cités comme risques majeurs (p2 et p4), avec des recommandations sur l'adaptation des repas (p4). Les excerpts soulignent aussi l'importance de l'information du patient et de son entourage (p2) et de la surveillance régulière (p3). Aucun élément contradictoire ou manquant n'est présent dans les excerpts pour les effets indésirables mentionnés dans la réponse.",
+      "input_tokens": 1506,
+      "output_tokens": 193,
+      "latency_s": 10.75331019999976,
+      "error": null
+    },
+    {
+      "key": "rag-07#2",
+      "human": 0,
+      "grade": 2,
+      "reason": "L'excerpt **has_denutrition_fiche_2021:p4** précise explicitement que pour les personnes de 70 ans et plus, le seuil de dénutrition modérée est un IMC **≥ 20 et < 22**, et que la dénutrition sévère correspond à un IMC **< 20**. Ces seuils sont clairement indiqués et correspondent exactement aux critères mentionnés dans la réponse. Aucun autre excerpt ne contredit ou ne modifie ces seuils pour cette tranche d'âge.",
+      "input_tokens": 1712,
+      "output_tokens": 126,
+      "latency_s": 7.2716863000005105,
+      "error": null
+    },
+    {
+      "key": "rag-08#2",
+      "human": 1,
+      "grade": 2,
+      "reason": "L’answer cite les **5 moments clés de l’hygiène des mains** (avant contact avec le patient, avant geste aseptique, après risque d’exposition biologique, après contact avec le patient et avec l’environnement) **explicitement mentionnés** dans le second excerpt (INRS 2017:p2). Il précise aussi que la **désinfection par friction hydroalcoolique (PHA) est la technique de référence en l’absence de souillure visible**, ce qui correspond exactement au premier excerpt (INRS 2017:p2). Le lavage à l’eau et au savon en cas de mains souillées est également **correctement cité** dans le même premier excerpt. Aucun détail manquant ou contradiction n’est présent.",
+      "input_tokens": 1418,
+      "output_tokens": 178,
+      "latency_s": 9.986821300000884,
+      "error": null
+    },
+    {
+      "key": "rag-09#2",
+      "human": 2,
+      "grade": 2,
+      "reason": "L'excerpt **has_transcription_prescriptions_2026:p2** contient explicitement la recommandation selon laquelle la retranscription des prescriptions par des professionnels non habilités à prescrire (comme une infirmière) n'est pas autorisée. Le reste de la réponse correspond à ce passage, sans ajout ni omission de détails critiques. Le flash sécurité patient (excerpt **has_transcription_prescriptions_2026:p1**) renforce l'idée que la recopie de prescriptions comporte des risques, mais ne précise pas explicitement l'interdiction pour les infirmières. Cependant, la source principale et la plus claire est déjà citée dans le premier excerpt. La réponse ne mentionne pas de détails non soutenus (comme un numéro de page ou une citation exacte), et les autres excerpts ne contredisent pas cette recommandation.",
+      "input_tokens": 1015,
+      "output_tokens": 196,
+      "latency_s": 11.042570599998726,
+      "error": null
+    },
+    {
+      "key": "rag-10#2",
+      "human": 2,
+      "grade": 2,
+      "reason": "L'excerpt p1 précise clairement que la décision initiale d'isolement est limitée à 12 heures, puis doit être renouvelée toutes les 12 heures si nécessaire, et ensuite toutes les 24 heures en cas de prolongation. Ces informations sont correctement retranscrites dans la réponse, sans ajout ni omission de détails critiques.",
+      "input_tokens": 1009,
+      "output_tokens": 85,
+      "latency_s": 5.146615300000121,
+      "error": null
+    },
+    {
+      "key": "rag-11#2",
+      "human": 0,
+      "grade": 0,
+      "reason": "The excerpts do not provide a specific guideline on the exact number of times per day a physician *must* visit a patient under mechanical restraint. The closest relevant excerpt (has_isolement_synthese_2017:p4) states that the frequency of medical evaluation is **adapted by the physician based on clinical judgment** and therapeutic needs, without specifying a fixed number of visits. The answer correctly reflects this lack of a fixed guideline in the excerpts, but it incorrectly implies that the excerpts *do not mention* the frequency of medical visits at all—when in fact, the excerpt explicitly states that the frequency is determined by the physician's judgment, not by a fixed schedule. Thus, the main statement is correct, but the phrasing ",
+      "input_tokens": 1090,
+      "output_tokens": 173,
+      "latency_s": 9.739376499999707,
+      "error": null
+    }
+  ]
+}

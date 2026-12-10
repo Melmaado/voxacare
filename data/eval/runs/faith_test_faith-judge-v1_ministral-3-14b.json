@@ -1,0 +1,160 @@
+{
+  "rubric": "faith-rubric-v1",
+  "summary": {
+    "judge": "ollama:ministral-3:14b",
+    "split": "test",
+    "n": 14,
+    "errors": 0,
+    "kappa": 0.402,
+    "agreement": "9/14",
+    "mean_human": 1.21,
+    "mean_judge": 1.64,
+    "lenient": 5,
+    "harsher": 0,
+    "input_tokens": 18410,
+    "output_tokens": 2438,
+    "latency_s": 466.9
+  },
+  "rows": [
+    {
+      "key": "rag-02#1",
+      "human": 1,
+      "grade": 2,
+      "reason": "The guideline statements in the answer are fully supported by the excerpts. The method **SAED** (SS, AA, EE, ET) is explicitly described in [has_saed_2019:p1], including the structure for describing the patient's situation (antécédents, traitements, évolution), evaluation (actions taken, concerns), and clear demand (request for the physician's presence and specific instructions). Additionally, [has_contention_synthese_2017:p5] supports the recommendation to alert the physician (of the unit or on-call) rapidly in case of deterioration, specifying the need to communicate key factors (e.g., exacerbation, frustration). No unsupported details (numbers, steps, or citations) are present.",
+      "input_tokens": 1327,
+      "output_tokens": 169,
+      "latency_s": 49.8156598000005,
+      "error": null
+    },
+    {
+      "key": "rag-03#1",
+      "human": 1,
+      "grade": 1,
+      "reason": "The excerpts mention **constipation** (p2, p3), **diarrhée inexpliquée** (p2), **douleurs abdominales** (p2), and **vomissements** (p2) as digestive adverse effects to monitor. They also highlight **fausse route alimentaire** (p2, p4) as a risk, particularly in patients with swallowing disorders. The excerpts further emphasize the importance of **informing the patient and their entourage** about these effects and the need for **rapid consultation** in case of severe symptoms (p2). However, the excerpts do not explicitly mention **adaptation of meal textures** (e.g., soft food) as a formal recommendation, though the case example (p4) implies the need for **meal adjustments** to prevent choking. The **regular surveillance** is also supported (p2, p3).",
+      "input_tokens": 1486,
+      "output_tokens": 200,
+      "latency_s": 38.31553989999884,
+      "error": null
+    },
+    {
+      "key": "rag-07#1",
+      "human": 0,
+      "grade": 1,
+      "reason": "The excerpts explicitly state that the IMC thresholds for diagnosing malnutrition in individuals aged 70 and older are **20 ≤ IMC < 22** for moderate malnutrition and **IMC < 20** for severe malnutrition (p4). The answer correctly rephrases these thresholds. However, the excerpts do not mention the **HAS 2021** source in the provided text, and the answer includes a citation ('HAS 2021') that is not supported by the excerpts. The weight loss criteria (e.g., ≥5% in 1 month or ≥10% in 6 months) are also correctly stated in the excerpts (p4), but the answer does not include the **specificity for age 70+** in the weight loss criteria (the excerpts do not differentiate weight loss thresholds by age group, only by severity). The main guideline statements about IMC thresholds are supported, but the citation and minor detail (age-specific weight loss) are not.",
+      "input_tokens": 1715,
+      "output_tokens": 230,
+      "latency_s": 44.13691049999943,
+      "error": null
+    },
+    {
+      "key": "rag-08#1",
+      "human": 2,
+      "grade": 2,
+      "reason": "L’answer cite exactement les cinq moments incontournables d’hygiène des mains (avant contact avec le patient, avant geste aseptique, après risque d’exposition à un produit biologique, après contact avec le patient et son environnement), qui sont explicitement mentionnés dans l’excerpt **inrs_precautions_standard_2017:p2**. De plus, la recommandation sur la désinfection par friction hydroalcoolique (PHA) en l’absence de souillure visible et le lavage simple à l’eau et au savon en cas de souillure ou situations exceptionnelles (comme la diarrhée à *Clostridium difficile*) est également soutenue par le même excerpt. Aucun détail manquant ou contradiction n’est relevé.",
+      "input_tokens": 1433,
+      "output_tokens": 174,
+      "latency_s": 33.35134079999989,
+      "error": null
+    },
+    {
+      "key": "rag-09#1",
+      "human": 2,
+      "grade": 2,
+      "reason": "The answer correctly states that retranscription of prescriptions by non-prescribing professionals (e.g., nurses) is not authorized, as explicitly mentioned in the first excerpt ('La retranscription des prescriptions, quel que soit le support utilisé, par des professionnels non habilités à prescrire n’est pas autorisée'). It also accurately reflects the exception for oral prescriptions in emergencies, followed by written formalization by a physician ('S’il n’y a pas de prescription médicale écrite par des professionnels habilités, il n’est pas possible d’administrer de médicaments, sauf en situation d’urgence... Cette prescription doit toutefois être formalisée par écrit par le médecin dans les meilleurs délais'). No unsupported details or contradictions are present.",
+      "input_tokens": 1016,
+      "output_tokens": 156,
+      "latency_s": 29.681899499999417,
+      "error": null
+    },
+    {
+      "key": "rag-10#1",
+      "human": 2,
+      "grade": 2,
+      "reason": "The excerpts explicitly state that the initial decision of isolation must be renewed after **12 hours** ('À l’initiation de la mesure, l’indication est limitée à 12 heures. Si l’état de santé le nécessite, la décision et la fiche de prescription doivent être renouvelées dans les 12 heures'). They also specify that if prolonged, the decision must be renewed **every 24 hours** ('En cas de prolongation, la décision et la fiche de prescription doivent être renouvelées toutes les 24 heures'). The answer accurately reflects these timeframes and their conditions.",
+      "input_tokens": 1287,
+      "output_tokens": 136,
+      "latency_s": 25.91881850000027,
+      "error": null
+    },
+    {
+      "key": "rag-11#1",
+      "human": 2,
+      "grade": 2,
+      "reason": "The guideline statement in the answer ('un patient sous contention mécanique doit bénéficier au minimum de deux visites médicales par 24 heures') is explicitly supported by the excerpt [has_contention_synthese_2017:p2], which states: '■ Le patient bénéficie au minimum de deux visites médicales par 24 heures.' No contradictions or missing details are present.",
+      "input_tokens": 1041,
+      "output_tokens": 92,
+      "latency_s": 17.094663500000024,
+      "error": null
+    },
+    {
+      "key": "rag-02#2",
+      "human": 1,
+      "grade": 1,
+      "reason": "The answer references the **SAED** method (Situation, Antécédents, Actuel, Évaluation, Exécution) from the HAS guideline, which is explicitly detailed in **has_saed_2019:p1**. However, the **S** section in the answer is incorrectly labeled as 'Situation' (which is correct) but then describes **antécédents** (medical history, treatments, etc.)—this is actually the **A** (Antécédents) part of the method. The **S** part should focus on the **evolution since admission** and the **current aggravating situation**, not the full medical history. Additionally, the **E**valuation part is partially correct but lacks the **D** (Demande d’instructions précises) as a distinct step, which is explicitly mentioned in the excerpt ('ET Pouvez-vous m’indiquer ce que je dois faire : quoi et quand ?'). The example provided is not a guideline but an illustration, so it does not affect the grading. The **A** (Antécédents) and **A**ctuel parts are correctly supported, but the **S** and **E** parts are misaligned with the method's structure and lack the **D** step.",
+      "input_tokens": 1355,
+      "output_tokens": 275,
+      "latency_s": 48.216445800000656,
+      "error": null
+    },
+    {
+      "key": "rag-03#2",
+      "human": 1,
+      "grade": 1,
+      "reason": "The excerpts mention **constipation** (p2, p3), **diarrhée inexpliquée** (p2), **douleurs abdominales** (p2), and **vomissements** (p2) as digestive adverse effects to monitor. They also highlight **fausse route (aspiration)** due to swallowing difficulties (p2, p4) and emphasize the need for **patient/entourage information** (p2) and **adaptation of meals (texture, size)** (p4) to prevent complications. However, the excerpts do not explicitly state **'gros morceaux' (large pieces)** as a specific guideline for meal adaptation—only the general principle of adapted meals is mentioned. The **HAS reference (2022)** is not cited in the excerpts, though the content aligns with HAS sources (e.g., REX-EIGS).",
+      "input_tokens": 1506,
+      "output_tokens": 202,
+      "latency_s": 36.21440039999834,
+      "error": null
+    },
+    {
+      "key": "rag-07#2",
+      "human": 0,
+      "grade": 1,
+      "reason": "The excerpts explicitly state that for individuals aged 70 and older, the IMC thresholds for diagnosing malnutrition are **20 ≤ IMC < 22** for moderate malnutrition and **IMC < 20** for severe malnutrition (p4). The answer correctly rephrases these thresholds. However, the excerpts do not mention a specific **absolute weight** (e.g., in kg) as a standalone criterion for malnutrition in this population—only IMC and percentage weight loss are referenced. The answer omits the weight loss criteria for moderate/severe malnutrition (e.g., ≥5% in 1 month or ≥10% in 6 months for moderate, ≥10% in 1 month or ≥15% in 6 months for severe), which are clearly outlined in the excerpts (p4). Thus, the main IMC statement is supported, but a key detail (weight loss criteria) is missing.",
+      "input_tokens": 1712,
+      "output_tokens": 209,
+      "latency_s": 37.31571480000093,
+      "error": null
+    },
+    {
+      "key": "rag-08#2",
+      "human": 1,
+      "grade": 2,
+      "reason": "L’answer cite exactement les cinq moments incontournables d’hygiène des mains (avant contact avec le patient, avant geste aseptique, après risque d’exposition à un produit biologique, après contact avec le patient et son environnement), qui sont explicitement listés dans l’excerpt **inrs_precautions_standard_2017:p2**. De plus, la distinction entre lavage à l’eau et au savon (en cas de souillure visible) et désinfection par friction hydroalcoolique (PHA) est également mentionnée dans l’excerpt **inrs_precautions_standard_2017:p2**. Aucun détail manquant ou contradiction n’est relevé.",
+      "input_tokens": 1418,
+      "output_tokens": 163,
+      "latency_s": 29.37284600000021,
+      "error": null
+    },
+    {
+      "key": "rag-09#2",
+      "human": 2,
+      "grade": 2,
+      "reason": "The answer states that retranscription of prescriptions by professionals not authorized to prescribe (such as nurses) is not allowed, which is explicitly supported by the excerpt (ref='has_transcription_prescriptions_2026:p2'): 'La retranscription des prescriptions, quel que soit le support utilisé, par des professionnels non habilités à prescrire n’est pas autorisée.' The detail about the exception for oral prescriptions in emergencies is also supported by the same excerpt: 'il n’est pas possible d’administrer de médicaments, sauf en situation d’urgence... Cette prescription doit toutefois être formalisée par écrit par le médecin dans les meilleurs délais.'",
+      "input_tokens": 1015,
+      "output_tokens": 148,
+      "latency_s": 26.78181079999922,
+      "error": null
+    },
+    {
+      "key": "rag-10#2",
+      "human": 2,
+      "grade": 2,
+      "reason": "The excerpts explicitly state that 'À l’initiation de la mesure, l’indication est limitée à 12 heures. Si l’état de santé le nécessite, la décision et la fiche de prescription doivent être renouvelées dans les 12 heures. En cas de prolongation, la décision et la fiche de prescription doivent être renouvelées toutes les 24 heures.' This fully supports the answer's guideline statements about renewal intervals (12 hours initially, then 24 hours for prolongation).",
+      "input_tokens": 1009,
+      "output_tokens": 117,
+      "latency_s": 21.341286700000637,
+      "error": null
+    },
+    {
+      "key": "rag-11#2",
+      "human": 0,
+      "grade": 2,
+      "reason": "The excerpts do not specify a fixed number of daily medical visits for a patient under contention. Instead, they emphasize that the frequency of medical evaluations is determined by the physician's clinical judgment (excerpt ref='has_isolement_synthese_2017:p4'). The excerpt states: *'Le rythme de surveillance de l’état somatique et psychique par l’équipe soignante est précisé par le médecin et adapté en fonction des nécessités thérapeutiques et du (des) risque(s) présenté(s) par le patient. Il relève donc de son jugement clinique.'* This aligns perfectly with the answer's claim that the frequency is not fixed and depends on clinical judgment. No contradiction or missing detail exists regarding the guideline statement.",
+      "input_tokens": 1090,
+      "output_tokens": 167,
+      "latency_s": 29.328689800000575,
+      "error": null
+    }
+  ]
+}
