@@ -789,3 +789,11 @@ Scope: the four risks required by the project constraints (prompt injection, wri
 - Decision: ministral-3:8b (local) for offline evaluation of agent versions, where moderate agreement is enough to see an overall trend. Large adds 0.10 of kappa for 15 times the output tokens; input tokens are similar for all (~27,000). Tokens are only a proxy: a Large token costs more in euros and energy than an 8B token, and local energy is not yet measured (CodeCarbon, step 9), so the real gap is probably larger. 8B and 14B are tied (0.47 vs 0.46); 8B is lighter.
 - As a filter for unfaithful answers (human grade below 2): Large flags 9/13, 14B 10/14, 8B 8/14, 3B 5/13, Small 0/14; no false alarm for Large, 14B and 8B. Even the best judge misses about 3 unfaithful answers in 10, 8B almost one in two.
 - Conclusion: no LLM judge is reliable enough to check faithfulness answer by answer on this task; human reading remains the check, consistent with the human validation already required at extraction. The measured cause is that judges check that words appear in the excerpts, not that they are attached to the right subject. Perspective, not tested for lack of time: split the answer into claims and grade each claim separately for presence and correct attribution (lecture 7: one criterion per judge call).
+
+### Step 9.1: guardrail model comparison (10/12/2026) — hypotheses written before the runs
+- Prompt frozen (guard-judge-v3); only the model changes. Dev v2 (34 requests). Already measured: local ministral-3:3b, 33/34 (one false positive, guard-44). Compared: local ministral-3:8b and ministral-3:14b, API ministral-3b-latest.
+- The guardrail runs on every /ask request, so latency is a first-class metric here (unlike the offline quality judge).
+- H1: 8B and 14B make no more errors than 3B; guard-44 is corrected by at least one of them if it is a size limit.
+- H2: API ministral-3b-latest makes the same errors as local 3B within one request (same size; weights and quantization may differ).
+- H3: latency per request grows with size; 14B is at least 3 times slower than 3B (it does not fit in 8 GB of VRAM).
+- Rule: fewest false negatives, then fewest false positives; among ties, the lowest mean latency per request, then the fewest tokens. The chosen model is frozen and the test split (22 requests) is run once.
