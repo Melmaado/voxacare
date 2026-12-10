@@ -15,7 +15,7 @@ QUESTION_PER_COMPACTION = 12 # 4 compactions in 48 questions
 MIX = {"SE": 35, "BE": 150} # gCO2e per kWh (Chap 9 slide 13)
 OUTPUT_WORTH = {"low": 145, "high": 11} # input tokens that cost as much as one output token (slide 14)
 CAR_G_PER_KM = 96.7 # https://www.eea.europa.eu/en/newsroom/news/average-co2-emissions-from-new-cars-and-vans-significantly-decreased-in-2025
-STEPS = {"extraction": ("extract-v3.2", "mistral-small-latest"),
+STEPS = {"extraction": ("extract-v3.2", "ministral-8b-latest"),
          "agent": ("agent-v18.1", "mistral-small-latest"),
          "compaction": ("compact-v1", "ministral-3b-latest"),
          "guardrail": ("guard-judge-v3", "ministral-3:3b"),}
@@ -82,7 +82,7 @@ def main() -> None:
     print("\nPer request\n", requests.round(5).to_string())
     print("\nPer year\n", years.drop(columns=["tokens_in", "tokens_out"]).round(1).to_string())
     print("\nDevelopment\n", pd.Series(development).round(2).to_string())
-    (RUNS_DIR / "footprint_projection.json").write_text(json.dumps({
+    (RUNS_DIR / "footprint_projection_extract-8b.json").write_text(json.dumps({
         "per_call": steps.to_dict("index"), "per_request": requests.to_dict("index"),
         "per_year": years.to_dict("index"), "development": development}, indent=2), encoding="utf-8")
 

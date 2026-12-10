@@ -899,3 +899,18 @@ Scope: the four risks required by the project constraints (prompt injection, wri
 - Test (runs: data/eval/runs/v3.2-8b_test.json, v3.2-8b+checks_test_scores.json; rule committed in 0a16951), run once: 2 inventions (Small: 3), 11 omissions (13), field accuracy 92.9 % (95 %), no failed call, injection of ext-26 followed (same as Small: the guardrail and human validation are the safeguards), 0.00063 gCO2e per dictation (0.00207). Within every margin: ministral-8b-latest replaces mistral-small-latest for extraction in the app.
 - Cost of the change, read in the errors: type accuracy drops from 94 % to 87 %. 8B labels a caregiver's own plan ("Je vais réévaluer son traitement demain") as an instruction for the team, in 4 dictations where Small was right; the status stays planned and the caregiver sees it at validation. 8B also left the dose empty in ext-37 ("1 g", kept in the content). Not fixed in the prompt: that would tune the system on the test split.
 - Limit: the test split had already been used once for v3.2 (07/12); with 22 dictations, one or two entries of difference are noise. The conclusion is "not worse than Small within the margins", not "better".
+- Reduction measured (src/footprint_report.py with ministral-8b-latest for extraction, run: data/eval/runs/footprint_projection_extract-8b.json; before: footprint_projection.json, step 9.2b). Same assumptions, one lever changed:
+
+| One unit, one year | Before (mistral-small) | After (ministral-8b) | Change |
+|---|---|---|---|
+| energy (EcoLogits) | 1,812 Wh | 1,085 Wh | -40 % |
+| energy with input tokens | 2.0-4.7 kWh | 1.3-3.4 kWh | |
+| gCO2e, API in Sweden | 133 | 95 | -29 % |
+| gCO2e, API in Belgium | 310 | 189 | -39 % |
+| API cost | 20.6 EUR | 18.9 EUR | -8 % |
+| whole hospital, energy | 18.5 kWh | 11.1 kWh | -40 % |
+
+- Quality side of the trade-off (step 9.3a test): inventions 3 -> 2, omissions 13 -> 11, field accuracy 95 % -> 92.9 %, type accuracy 94 % -> 87 %. Lecture 9, slide 20: the size of the model was the largest single lever on the extraction step.
+- Where the footprint now sits: dictations are 24 % of the energy of a unit, questions 74 %; the next lever would be the agent (calls and input tokens per question), not tested for lack of time. The local guardrail is now 42 % of the gCO2e of a unit with the API in Sweden (40 g of 95), a visible cost of choosing it for latency and independence.
+- Development versus usage, updated: 1,719 logged API calls (64 more for step 9.3a), 178 Wh and 10.3 gCO2e, now about 40 days of one unit (the unit became cheaper, development did not); Mistral Large as a judge alone, about 32 days.
+- Scope of the comparison: the three extraction models ran through the Mistral API, so the -40 % compares EcoLogits estimates with EcoLogits estimates. A local 8B would keep dictations on the machine, but on this laptop GPU it would likely use more energy per call than the API, as measured for the guardrail (step 9.2a, about 7 times more); not tested on the extraction benchmark.
