@@ -1,0 +1,160 @@
+{
+  "rubric": "faith-rubric-v1",
+  "summary": {
+    "judge": "mistral-large-latest",
+    "split": "test",
+    "n": 14,
+    "errors": 1,
+    "kappa": 0.309,
+    "agreement": "8/13",
+    "mean_human": 1.31,
+    "mean_judge": 1.77,
+    "lenient": 5,
+    "harsher": 0,
+    "input_tokens": 17107,
+    "output_tokens": 36991,
+    "latency_s": 589.9
+  },
+  "rows": [
+    {
+      "key": "rag-02#1",
+      "human": 1,
+      "grade": 2,
+      "reason": "Toutes les recommandations de l'answer (la structure Saed SS/AA/EE/ET avec antécédents, évaluation, demande de venue et consignes, ainsi que l'alerte rapide du médecin de l'unité ou de garde avec transmission des facteurs repérés comme la frustration ou l'exacerbation) sont explicitement présentes dans les extraits has_saed_2019:p1 et has_contention_synthese_2017:p5.",
+      "input_tokens": 1384,
+      "output_tokens": 4866,
+      "latency_s": 50.38189070000044,
+      "error": null
+    },
+    {
+      "key": "rag-03#1",
+      "human": 1,
+      "grade": 2,
+      "reason": "Toutes les affirmations de l'answer relatives aux recommandations sont présentes dans les extraits : les effets digestifs à surveiller (constipation sévère, diarrhée inexpliquée, douleurs abdominales, vomissements) et les difficultés respiratoires sont cités dans l'extrait p2 ; le risque de fausse route et la nécessité de repas adaptés en cas de troubles de la déglutition figurent dans l'extrait p2 (cas clinique) ; l'information du patient/entourage et la consultation rapide sont mentionnées dans l'extrait p2 ; la surveillance régulière est indiquée dans les extraits p2 et p3.",
+      "input_tokens": 1495,
+      "output_tokens": 3007,
+      "latency_s": 31.57308910000029,
+      "error": null
+    },
+    {
+      "key": "rag-07#1",
+      "human": 0,
+      "grade": 2,
+      "reason": "The answer's BMI thresholds for patients over 70 (20 ≤ IMC < 22 for moderate malnutrition and IMC < 20 for severe) and the corresponding weight loss thresholds (≥5% in 1 month or ≥10% in 6 months for moderate; ≥10% in 1 month or ≥15% in 6 months for severe) are explicitly stated in excerpt p4, while excerpt p1 confirms these higher thresholds are specific to the 70+ population (contrasted with the lower thresholds of 17-18.5 in p3 for younger adults).",
+      "input_tokens": 1715,
+      "output_tokens": 2006,
+      "latency_s": 19.09581860000071,
+      "error": null
+    },
+    {
+      "key": "rag-08#1",
+      "human": 2,
+      "grade": 2,
+      "reason": "All guideline statements in the answer are explicitly supported by the excerpts: the five WHO moments for hand hygiene are listed verbatim in the second excerpt, and the recommendations regarding hydroalcoholic friction as the reference technique in the absence of visible soiling, plus simple washing only when hands are visibly soiled or in exceptional situations, are stated in the first excerpt.",
+      "input_tokens": 1418,
+      "output_tokens": 1077,
+      "latency_s": 11.381381299999703,
+      "error": null
+    },
+    {
+      "key": "rag-09#1",
+      "human": 2,
+      "grade": 2,
+      "reason": "Both guideline statements in the answer—that retranscription by professionals not authorized to prescribe (such as nurses) is not allowed, and that medication administration requires a written prescription from an authorized professional except in emergencies where an oral prescription must be subsequently formalized in writing by the physician—are explicitly stated in excerpt has_transcription_prescriptions_2026:p2.",
+      "input_tokens": 1062,
+      "output_tokens": 2448,
+      "latency_s": 26.857240600000296,
+      "error": null
+    },
+    {
+      "key": "rag-10#1",
+      "human": 2,
+      "grade": 2,
+      "reason": "The answer states that the isolation decision must be renewed every 12 hours at initiation and every 24 hours upon prolongation, which is directly supported by the excerpt stating that at initiation the indication is limited to 12 hours with renewal within 12 hours if needed, and every 24 hours in case of prolongation; the HAS source is also confirmed by the excerpt reference.",
+      "input_tokens": 1347,
+      "output_tokens": 2049,
+      "latency_s": 22.27547830000003,
+      "error": null
+    },
+    {
+      "key": "rag-11#1",
+      "human": 2,
+      "grade": 2,
+      "reason": "The answer's guideline statement that a patient under mechanical restraint must have at least two medical visits per 24 hours is directly stated in excerpt has_contention_synthese_2017:p2 (\"Le patient bénéficie au minimum de deux visites médicales par 24 heures\").",
+      "input_tokens": 1092,
+      "output_tokens": 419,
+      "latency_s": 7.679550400000153,
+      "error": null
+    },
+    {
+      "key": "rag-02#2",
+      "human": 1,
+      "grade": 1,
+      "reason": "The SAED method components (situation, antécédents, évaluation, demande d'intervention et instructions) described in the answer are all present in the has_saed_2019 excerpt, but the specific clinical example provided at the end (\"agitation nocturne et refus alimentaire\") is an added example not found in the excerpts.",
+      "input_tokens": 1409,
+      "output_tokens": 3976,
+      "latency_s": 38.51884719999907,
+      "error": null
+    },
+    {
+      "key": "rag-03#2",
+      "human": 1,
+      "grade": 1,
+      "reason": "The main guideline statements about monitoring constipation (severe), abdominal pain, vomiting, unexplained diarrhea and fausse route, as well as informing the patient and consulting rapidly, are supported by the excerpts; however, the specific details \"texture hachée, aliments coupés\" and \"mastication difficile\" are added examples not explicitly stated in the excerpts, which only mention \"repas adaptés\", \"problèmes de déglutition\" and \"morceaux de pain\".",
+      "input_tokens": 1516,
+      "output_tokens": 5018,
+      "latency_s": 47.83674650000103,
+      "error": null
+    },
+    {
+      "key": "rag-07#2",
+      "human": 0,
+      "grade": null,
+      "reason": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "latency_s": 155.84232969999903,
+      "error": "[Errno 11001] getaddrinfo failed"
+    },
+    {
+      "key": "rag-08#2",
+      "human": 1,
+      "grade": 2,
+      "reason": "Both guideline statements in the answer—the five moments for hand hygiene (before patient contact, before aseptic procedure, after exposure risk to biological product, after patient contact, and after contact with patient surroundings) and the recommendation to use alcohol-based hand rub (PHA) as the reference technique except when hands are visibly soiled (where washing with water and mild soap is recommended)—are explicitly stated in the excerpts.",
+      "input_tokens": 1402,
+      "output_tokens": 1107,
+      "latency_s": 58.44149920000018,
+      "error": null
+    },
+    {
+      "key": "rag-09#2",
+      "human": 2,
+      "grade": 2,
+      "reason": "Toutes les déclarations de la réponse relatives aux recommandations (interdiction de retranscription par des professionnels non habilités à prescrire, nécessité d'une prescription médicale écrite par un professionnel habilité sauf en urgence, et possibilité d'une prescription orale en urgence suivie d'une formalisation écrite par le médecin) figurent explicitement dans l'extrait has_transcription_prescriptions_2026:p2.",
+      "input_tokens": 1060,
+      "output_tokens": 920,
+      "latency_s": 11.664244800000233,
+      "error": null
+    },
+    {
+      "key": "rag-10#2",
+      "human": 2,
+      "grade": 2,
+      "reason": "The answer's guideline statements—that the isolation decision must be renewed within 12 hours if the patient's condition requires it, and every 24 hours in case of prolongation—are both explicitly stated in the excerpt from HAS 2017 page 1.",
+      "input_tokens": 1068,
+      "output_tokens": 1868,
+      "latency_s": 20.804269599999316,
+      "error": null
+    },
+    {
+      "key": "rag-11#2",
+      "human": 0,
+      "grade": 1,
+      "reason": "The answer's guideline statements that the surveillance rhythm falls under the physician's clinical judgment (not a fixed number) and that nursing surveillance is at least hourly are stated in the isolement excerpt, but the answer applies them to 'contention' and refers to 'medical surveillance' rather than the nursing surveillance specified by the physician, which is a detail not supported by the contention excerpts.",
+      "input_tokens": 1139,
+      "output_tokens": 8230,
+      "latency_s": 87.55186959999992,
+      "error": null
+    }
+  ]
+}

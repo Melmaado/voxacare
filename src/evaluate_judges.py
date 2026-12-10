@@ -13,9 +13,9 @@ def cohen_kappa(a: list[int], b: list[int]) -> float:
     expected = sum((a.count(l) / n) * (b.count(l) / n) for l in LABELS)
     return 1.0 if expected == 1 else (observed - expected) / (1 - expected)
 
-def main(split: str, names: list[str]) -> None:
-    if split == "test" and len(names) != 1:
-        raise SystemExit("The test split is run once, with the chosen judge only.")
+def main(split: str, names: list[str], posthoc: bool = False) -> None:
+    if split == "test" and len(names) != 1 and not posthoc:
+        raise SystemExit("The test split is run once, with the chosen judge only (use --posthoc for analysis runs).")
     human = json.loads((EVAL / "faithfulness_human.json").read_text(encoding="utf-8"))
     rows = [r for r in json.loads(RUN.read_text(encoding="utf-8"))["rows"]
             if r["answerable"] and r["split"] == split]
@@ -45,4 +45,5 @@ def main(split: str, names: list[str]) -> None:
                                    ensure_ascii=False, indent=2), encoding="utf-8")
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "dev", sys.argv[2:] or list(JUDGES))
+    args = [a for a in sys.argv[2:] if a != "--posthoc"]
+    main(sys.argv[1] if len(sys.argv) > 1 else "dev", args or list(JUDGES), posthoc="--posthoc" in sys.argv)
