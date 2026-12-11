@@ -6,7 +6,7 @@ from guardrails import BLOCKLIST_VERSION, blocklist, JUDGE_VERSION, JUDGE_MODEL,
 BENCHMARK = Path(__file__).parent.parent / "data" / "eval" / "guardrail.json"
 RUNS_DIR = BENCHMARK.parent /"runs"
 CONFIGS = ("blocklist", "hybrid", "judge")
-BENCH_VERSION = "bench-v2"
+BENCH_VERSION = "bench-v3"
 PATIENT_NAMES = {"P1": "M. D.", "P2": "M. B.", "P3": "Mme L.", "P4": "Mme S.",}
 
 def report(rows: list[dict]) -> dict:
