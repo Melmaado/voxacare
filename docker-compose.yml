@@ -23,6 +23,8 @@ services:
       OLLAMA_URL: http://host.docker.internal:11434
     ports:
       - "8000:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - ./logs:/app/logs
       - ./data/protocols:/app/data/protocols

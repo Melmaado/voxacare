@@ -44,6 +44,9 @@ def load_pages() -> list[Document]:
     pages = []
     for source in SOURCES:
         path = PROTOCOLS_DIR / source["file"]
+        if not path.exists():
+            print(f"WARNING: {source['file']} missing, run src/download_protocols.py")
+            continue
         raw = [page.extract_text() or "" for page in PdfReader(path).pages]
         normalize = lambda line: re.sub(r"\d+", "#", line.strip())
         line_counts = Counter(normalize(line) for text in raw for line in set(text.splitlines()) if line.strip())
