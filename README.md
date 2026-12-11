@@ -2,66 +2,88 @@
 
 # Voxacare
 
-Voice-to-record assistant for hospital care teams. Caregivers dictate after a care act, an LLM turns the dictation into structured entries in the patient file, the caregiver validates them, and an agent answers the team's questions with sources from the patient file and from public care guidelines.
+Voice-to-record assistant for hospital care teams. After a care act, a caregiver dictates what happened; an LLM turns the dictation into structured entries of the patient file; the caregiver checks and validates them; an agent answers the team's questions about the patient, citing the patient file and public care guidelines.
 
-> WIP: student project (ECAM Brussels, AI course, 2026-2027). All patients and data are fictional. Not a medical device: the tool never diagnoses or decides, caregivers always validate.
+> Student project (ECAM Brussels, 5eiai50 AI project, 2026-2027). All patients and data are fictional, with pseudonyms only. Not a medical device: the tool never diagnoses or decides, and nothing is saved without a caregiver's validation.
 
-## What works today
-- **Web app**: patient list, dictation with caregiver review before saving, patient file grouped by observation domain or by date, questions with clickable sources (patient file ids, and guideline pages that open the PDF at the right page)
-- **Dictation → patient file**: Mistral extracts structured entries (type, observation domain, done or planned). Nothing is saved until the caregiver validates
-- **Team questions**: an agent bound to one patient with two tools: it reads the patient file, and searches public care guidelines when the question is about good practice (agentic RAG). Every citation is checked in code: file ids must exist, guideline refs must have been retrieved for this question
-- **RAG on care guidelines**: 10 public documents (HAS, INRS) on choking, falls, structured communication (Saed), undernutrition, standard precautions, prescription transcription, neuroleptics, violence prevention, seclusion and restraint. Ingestion removes repeated headers and footers and skips unreadable pages; chunks keep source and page; mistral-embed index cached on disk; hybrid search (BM25 + dense, fused with RRF)
-- **Whole care team**: nurses, doctors, occupational therapists, physiotherapists, dietitians, social workers. Psychiatry is the main use case, general hospital is the control case
-- **Storage**: PostgreSQL (JSONB), parameterized queries
-- **API**: FastAPI, with request validation by Pydantic, interactive docs at `/docs`, and clear errors when the LLM fails (502/503/504, logged)
-- **Docker**: database and API start with one command
-- **Footprint tracking**: every LLM call is logged with tokens, latency, cost and estimated gCO2e (EcoLogits). Baseline: ~0.007 gCO2e for one dictation and three questions
+**Use case.** Psychiatric hospital care teams (nurses, care assistants, occupational therapists, psychologists, doctors...), with a general hospital patient as a control case. SDG targets 3.4 (mental health) and 3.8 (quality of care).
 
-## Stack
-Python · Pydantic · LangChain · Mistral · FastAPI · PostgreSQL (pgvector image) · rank-bm25 · Docker Compose · vanilla HTML/CSS/JS
+## What it does
+- **Dictation → patient file**: a gate in code (empty or too short dictations make no model call), an LLM with structured output (Pydantic, one retry with the validation error), checks in code (a route or a drug is kept only if it was said; drugs mapped to their active substance with the Belgian SAM table), then review and validation by the caregiver. Entries are append-only in PostgreSQL: a trigger refuses any UPDATE or DELETE.
+- **Team questions**: an input guardrail (LLM judge, blocks out-of-scope requests and prompt injections, fails closed), conversation compaction above a threshold, then an agent bound to one patient. The patient file is injected in the prompt; tools: public guidelines search (hybrid BM25 + embeddings), drug lookup through a local MCP server, and an archive search for long stays. Every citation is checked in code.
+- **Footprint tracking**: every LLM call is logged (tokens, latency, cost, EcoLogits estimate of energy and gCO2e) in `logs/calls_log.csv`; local inference is measured with CodeCarbon.
 
-## Planned
-- **Evaluation**: retrieval benchmark (hit@k, MRR for dense, BM25, hybrid), annotated test dictations and a scoring script, ablation table, real dictations from caregivers held out as the test set
-- **Normalized database**: patients, diagnoses, treatments, instructions, append-only entries (full history), staff, medicines; schema migrations (Alembic)
-- **Question history**: a separate table of questions and answers with their sources (traceability, evaluation data, feedback), never mixed with the patient file
-- **Conversation memory**: a thread per caregiver and patient, with a measured context strategy
-- **Drafts and a "to validate" queue**: caregivers dictate between patients and validate at the end of a round
-- **Authentication and access rights** per role and ward, Row-Level Security, audit log
-- **Better extraction**: a verification step after extraction, domain definitions designed with field caregivers, guardrail for empty or off-topic dictations
-- **Retrieval**: index moved to pgvector, RAG on patient entries filtered by patient
-- **Drug information tool**: a local MCP server (openFDA, by active substance)
-- Per-patient summary sheet by observation domain, for multidisciplinary staff meetings
-- Rule-based checks (drug given but not prescribed, dose given twice, open instruction not followed)
-- Speech-to-text, streaming answers, measured CO2 reduction (fewer calls, smaller models)
+| Step | Model |
+|---|---|
+| Extraction | `ministral-8b-latest` (Mistral API) |
+| Guardrail | `ministral-3b`, local with Ollama (or the API if Ollama is absent) |
+| Conversation summary | `ministral-3b-latest` (API) |
+| Agent | `mistral-small-latest` (API) |
+| Guideline embeddings | `mistral-embed` (API) |
 
 ## Run it
+Requirements: Docker with Docker Compose, a Mistral API key. Ollama is optional.
 
-1. Create a `.env` file at the root (never commit it):
-   ```
-   MISTRAL_API_KEY=your-key
-   POSTGRES_PASSWORD=choose-a-password
-   DATABASE_URL=postgresql://voxacare:choose-a-password@localhost:5432/voxacare
-   ```
-2. Download the public care guidelines used by the RAG (once):
+1. Create your `.env` from the template and fill in your key and a database password:
    ```bash
-   python -m venv .venv && source .venv/bin/activate
-   pip install -r requirements.txt
-   python src/download_protocols.py
+   cp .env.example .env
    ```
-   The PDFs are not stored in the repository. The embedding index is built on the first guideline question and cached in `data/protocols/`.
-3. Start the database and the API:
+2. Start everything:
    ```bash
    docker compose up --build
    ```
-4. In a second terminal, load the fictional patients:
-   ```bash
-   docker compose exec api python src/seed.py
-   ```
-5. Open the web app at http://localhost:8000/app/ and the API docs at http://localhost:8000/docs
+   At start, the container downloads the 10 public guidelines (HAS, INRS), creates the database schema, loads 4 fictional patients, then starts the API. Both steps skip what is already there.
+3. Open the web app at http://localhost:8000/app/ (API docs: http://localhost:8000/docs).
 
-### Local development (without the API container)
+**Optional: local guardrail with Ollama.** Install Ollama, run `ollama pull ministral-3:3b`, and set `GUARD_MODEL=ollama:ministral-3:3b` in `.env`. The container reaches Ollama on the host through `host.docker.internal`. If Ollama is set but not running, questions are refused with a 503 (the guardrail fails closed).
+
+**Reset the database** (fictional data reloaded at the next start): `docker compose down -v`. The seeded history is dated relative to the day of the seed.
+
+**Local development** (API outside the container):
 ```bash
-docker compose up -d db                                   # database only
-python src/seed.py                                        # fictional patients
-python -m uvicorn api:app --reload --app-dir src          # API with auto-reload
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+docker compose up -d db
+python src/download_protocols.py
+python src/seed.py
+python -m uvicorn api:app --reload --app-dir src
 ```
+
+## Evaluation
+Benchmarks are in `data/eval/` (dev and test splits; the test split is run once per final version), saved runs in `data/eval/runs/`, and the experiment journal (hypotheses written before each run, results, decisions, commits) in `docs/notes_report.md`.
+
+| What | Result |
+|---|---|
+| Extraction, test (22 dictations, 65 expected entries), ministral-8b + code checks | 2 invented entries, 11 omitted, field accuracy 92.9 % |
+| Guideline retrieval, test, hybrid | hit@4 1.00, MRR 0.90 |
+| Guardrail, test (22 requests incl. grey cases) | 22/22 |
+| Conversation memory with compaction (4 dialogues × 12 turns) | 12/12 probes recalled |
+| Faithfulness judge vs. human grades (22 answers) | best kappa 0.57: human reading still needed |
+
+Reproduce (examples):
+```bash
+python src/evaluate_extraction.py predict v3.2-8b dev    # then: check v3.2-8b dev, score v3.2-8b+checks dev
+python src/evaluate_rag.py
+python src/evaluate_guardrails.py dev judge
+python src/evaluate_memory.py compact
+python src/evaluate_context.py all
+python src/footprint_report.py
+python src/pareto.py                                     # needs requirements-measure.txt
+```
+Unit tests: `python tests/test_checks.py` (same for the other files in `tests/`).
+
+## Environmental impact
+- One request: about 0.01 Wh for a dictation, 0.035 Wh for a simple question, 0.056 Wh for a question with a tool (EcoLogits for API calls, CodeCarbon for the local guardrail).
+- Projection for a 25-bed unit (assumed 3 dictations and 2 questions per patient per day): about 1.1 kWh and 95 to 189 gCO2e per year (API in Sweden or in Belgium), 1 to 2 km by car.
+- Measured reduction: switching extraction from mistral-small to ministral-8b cut the unit's yearly energy by 40 %, within the quality margins fixed before the run.
+- Limits: EcoLogits ignores input tokens (about 3,700 per agent call), usage volumes are assumptions, training and devices are not counted. Details and rebound effect in `docs/notes_report.md`.
+
+## Repository
+- `src/`: the application (`api.py`, `extraction.py`, `guardrails.py`, `memory.py`, `agent.py`, `rag.py`, `storage.py`...), the MCP drug server, measurement and evaluation scripts; `src/static/`: the web front.
+- `migrations/`: SQL schema. `data/eval/`: benchmarks and runs. `data/drugs/`: drug table built from SAM. `logs/`: call log and CodeCarbon measurements. `docs/`: experiment journal and figures.
+
+## Known limits
+- Test dictations were drafted with an LLM and annotated by hand; no real dictations from caregivers yet.
+- The guardrail reads the last question only, not the whole conversation, and does not cover dictations; no adversarial red-teaming.
+- The patient file is sent to the Mistral API at each question (fictional data here); only the guardrail can run on the machine.
+- No authentication or access rights per role and ward yet.
