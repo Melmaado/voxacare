@@ -12,7 +12,7 @@ QUESTIONS = 2 # Per patient per day
 TOOL_SHARE = 0.4 # share of the questions that use a tool
 QUESTION_PER_COMPACTION = 12 # 4 compactions in 48 questions
 # Reference values
-MIX = {"SE": 35, "BE": 150} # gCO2e per kWh (Chap 9 slide 13)
+MIX = {"SE": 35, "FR": 41} # gCO2e per kWh (Chap 9 slide 13)
 OUTPUT_WORTH = {"low": 145, "high": 11} # input tokens that cost as much as one output token (slide 14)
 CAR_G_PER_KM = 96.7 # https://www.eea.europa.eu/en/newsroom/news/average-co2-emissions-from-new-cars-and-vans-significantly-decreased-in-2025
 STEPS = {"extraction": ("extract-v3.2", "ministral-8b-latest"),
@@ -36,16 +36,16 @@ def step_means(log: pd.DataFrame) -> pd.DataFrame:
         tokens_in, tokens_out = rows["prompt_tokens"].mean(), rows["completion_tokens"].mean()
         if step == "guardrail":
             wh = wh_low = wh_high = guard["net_Wh_per_call"]
-            g_se = g_be = guard["gCO2e_per_call"]
+            g_se = g_fr = guard["gCO2e_per_call"]
             cost = 0.0
         else:
             wh = rows["energy_Wh"].mean()
             wh_low, wh_high = (wh * (1 + tokens_in / (worth * tokens_out)) for worth in OUTPUT_WORTH.values())
             g_se = rows["gwp_gCO2e"].mean()
-            g_be = g_se + wh / 1000 * (MIX["BE"] - MIX["SE"])
+            g_fr = g_se + wh / 1000 * (MIX["FR"] - MIX["SE"])
             cost = rows["cost_eur"].mean()
         table[step] = {"tokens_in": tokens_in, "tokens_out": tokens_out, "Wh": wh, "Wh_low": wh_low,
-                       "Wh_high": wh_high, "g_SE": g_se, "g_BE": g_be, "eur": cost}
+                       "Wh_high": wh_high, "g_SE": g_se, "g_FR": g_fr, "eur": cost}
     return pd.DataFrame(table).T
 
 def combine(table: pd.DataFrame, counts: dict) -> pd.Series:
@@ -70,7 +70,7 @@ def main() -> None:
     projection = {name: yearly(requests, beds) for name, beds in BEDS.items()}
     projection |= {f"unit, {d} dictations": yearly(requests, BEDS["unit"], d) for d in (2,6)}
     years = pd.DataFrame(projection).T
-    years["km_SE"], years["km_BE"] = years["g_SE"] / CAR_G_PER_KM, years["g_BE"] / CAR_G_PER_KM
+    years["km_SE"], years["km_FR"] = years["g_SE"] / CAR_G_PER_KM, years["g_FR"] / CAR_G_PER_KM
     api = log[log["gwp_gCO2e"].notna()]
     large = api[api["model"] == "mistral-large-latest"]
     unit_g_per_day = years.loc["unit", "g_SE"] / DAYS
@@ -82,7 +82,7 @@ def main() -> None:
     print("\nPer request\n", requests.round(5).to_string())
     print("\nPer year\n", years.drop(columns=["tokens_in", "tokens_out"]).round(1).to_string())
     print("\nDevelopment\n", pd.Series(development).round(2).to_string())
-    (RUNS_DIR / "footprint_projection_extract-8b.json").write_text(json.dumps({
+    (RUNS_DIR / "footprint_projection_extract-8b-fr.json").write_text(json.dumps({
         "per_call": steps.to_dict("index"), "per_request": requests.to_dict("index"),
         "per_year": years.to_dict("index"), "development": development}, indent=2), encoding="utf-8")
 

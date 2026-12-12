@@ -1006,3 +1006,9 @@ Scope: the four risks required by the project constraints (prompt injection, wri
 - Dev, read per question: 2 of 4 new questions missed their page, but the right document came first in both. rag-12 (sleep): pages 1 and 3 of the HAS benzodiazepine sheet instead of page 2, where the sleep-hygiene rules are. rag-15 (olanzapine): page 2 of the antipsychotic protocol instead of page 3, a table (weight, waist size...) with few sentences to match a question. Limit of page-level chunks: tables are poorly found. Not tuned, as stated.
 - The readability filter skipped 4 pages of the MSSS document and 1 page of the CHUV one (text extraction too broken): these pages are not searchable.
 - The larger benchmark is less saturated: hit@4 is no longer 1.00 on dev, so it can now separate two retrieval settings.
+
+### Correction of 9.2b: second location France, not Belgium (12/12/2026) — written before the run
+- Error: 9.2b used Belgium (150 gCO2e/kWh) as the second location of the API. Mistral has no datacenter in Belgium; its sites are in France and Sweden (teacher's remark, 11/12). Belgium was the location of the users, not of the inference.
+- Fix: footprint_report.py uses France (41 gCO2e/kWh, lecture 9 slide 13) as the second location. Output written to footprint_projection_extract-8b-fr.json; the Belgian file is kept as the trace of the error.
+- Expected from the 9.3a numbers: one unit per year about 95 g (Sweden) and about 100 g (France), instead of 189 g for Belgium. The claim "the location weighs more than the number of dictations" is therefore wrong: with France and Sweden the location changes the result by about 5 %, less than the dictations per day (x1.3 to x1.7) and the input tokens (up to about x3).
+- calls_log.csv has grown since 9.3a (guardrail and retrieval runs of step 12): the development totals will change, the per-call means of the API steps should not.
