@@ -690,10 +690,19 @@ function traceHtml(r) {
   return parts.length ? `<div class="trace muted small">${icon("search")}<span>${parts.join(" · ")}</span></div>` : "";
 }
 
+// Light Markdown for the agent's answers: bold, list dashes and headings.
+// Escaped first, so no HTML written by the model can get through (OWASP LLM05).
+function mdLite(text) {
+  return esc(text)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/^\s*#{1,6}\s+(.+)$/gm, "<strong>$1</strong>")
+    .replace(/^\s*[-*]\s+/gm, "• ");
+}
+
 function answerHtml(question, r) {
   return `
     <div class="q">${esc(question)}</div>
-    <div class="a ${r.found ? "" : "not-found"}">${esc(r.answer)}</div>
+    <div class="a ${r.found ? "" : "not-found"}">${mdLite(r.answer)}</div>
     ${citationsHtml(r)}
     ${traceHtml(r)}
     ${r.invalid_citations.length ? `<div class="notice error">Attention : citation introuvable (${esc(r.invalid_citations.join(", "))}). Vérifiez cette réponse.</div>` : ""}`;
