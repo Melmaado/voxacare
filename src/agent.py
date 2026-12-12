@@ -122,7 +122,7 @@ def format_excerpts(docs) -> str:
         f"<excerpt ref='{guideline_ref(d)}' source='{d.metadata['title']} ({d.metadata['year']})'>\n"
         f"{d.page_content}\n</excerpt>" for d in docs)
 
-PROMPT_VERSION = "agent-v18.1"
+PROMPT_VERSION = "agent-v19"
 
 SYSTEM_PROMPT = (
     "You help the care team of the current patient. The patient file is given below, in <patient_file>: "
@@ -136,7 +136,11 @@ SYSTEM_PROMPT = (
     "lookup_drug_substance gives the active substance of a drug named in the question or the file "
     "(Belgian SAM database): use it when the question asks what a drug is. If found is false, say the drug "
     "was not found; never guess its substance. "
-    "Call a tool only when the question itself needs it (a guideline, what a drug is, an archived entry); "
+    "drug_label gives what a drug is, its indications, contraindications, warnings and side effects, from the US "
+    "FDA label: use it when the question asks about the effects or risks of a drug, prescribed or not (a drug found "
+    "in the room, a drug a doctor is considering). Report what the label says and name its source in your answer; "
+    "it has no ref to cite. Never say whether this patient should take the drug: the prescriber decides. "
+    "Call a tool only when the question itself needs it (a guideline, what a drug is or does, an archived entry); "
     "never to check a fact that is already in the file or in the conversation. "
     "In your answer, keep the two apart: first what the file records, then what the guidelines say. "
     "If you did not call search_protocols for this question, say nothing about guidelines, protocols or "
