@@ -61,9 +61,8 @@ if __name__ == "__main__":
             print(f"{name:9} dense :", metrics(retriever.dense, answerable))
             print(f"{name:9} bm25  :", metrics(retriever.lexical, answerable))
             print(f"{name:9} hybrid:", metrics(lambda q, k, r=retriever: r.hybrid(q, k=k), answerable))
-        if split == "dev":
-            print(f"\n--- bm25 ranks with stopwords removed ({split}) ---")
-            show_ranks(configs["stopwords"].lexical, answerable)
+        print(f"\n--- hybrid ranks, app configuration ({split}) ---")
+        show_ranks(lambda q, k, r=configs["baseline"]: r.hybrid(q, k=k), answerable)
     if "--agent" in sys.argv:
         print("\n--- agent on unanswerable questions ---")
         asyncio.run(check_unanswerable([i for i in items if not i["pages"]]))
