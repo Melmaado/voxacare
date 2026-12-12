@@ -464,6 +464,18 @@ function detailInput(field, label, value, placeholder) {
   return `<label>${label}<input type="text" data-field="${field}" value="${esc(value || "")}" placeholder="${placeholder}"></label>`;
 }
 
+// Same rule as english_contents in evaluate_extraction.py: more English than French function words.
+// Since the switch to ministral-8b, about 10 % of contents came back translated into English.
+const ENGLISH_WORDS = new Set(["the", "was", "is", "and", "with", "patient", "refused", "took", "ate", "given", "during",
+  "has", "he", "she", "his", "her", "to", "of", "at", "for", "after", "before", "will", "not"]);
+const FRENCH_WORDS = new Set(["le", "la", "les", "est", "et", "avec", "du", "de", "des", "son", "sa", "ses", "il", "elle",
+  "au", "à", "pendant", "ne", "pas", "un", "une", "pour", "après", "en", "je", "va"]);
+function isEnglish(text) {
+  const words = (text || "").toLowerCase().match(/[a-zà-ÿ]+/g) || [];
+  const count = (set) => words.filter((w) => set.has(w)).length;
+  return count(ENGLISH_WORDS) > count(FRENCH_WORDS);
+}
+
 function renderReview() {
   $("#review").classList.remove("hidden");
   $("#review-count").textContent = `${plural(state.events.length, "entrée proposée", "entrées proposées")}`;
@@ -471,6 +483,7 @@ function renderReview() {
       <div class="event ${entryClasses(e)}" data-index="${i}">
         <div>
           <input type="text" data-field="content" value="${esc(e.content)}" aria-label="Contenu">
+          <div class="lang-warning${isEnglish(e.content) ? "" : " hidden"}">Ce contenu semble être en anglais : reformulez-le en français avant de valider.</div>
           <div class="event-fields">
             <label>Type<select data-field="type">${options(TYPES, e.type)}</select></label>
             <label>Domaine<select data-field="domain" title="${esc(DOMAIN_HELP[e.domain] || "")}">${domainOptions(e.domain)}</select></label>
@@ -492,6 +505,9 @@ function renderReview() {
       const name = field.dataset.field;
       // An emptied optional field is sent as null, not as an empty string.
       event[name] = ["time", "drug", "dose", "route"].includes(name) ? (field.value.trim() || null) : field.value;
+      if (name === "content") {
+        field.closest(".event").querySelector(".lang-warning").classList.toggle("hidden", !isEnglish(field.value));
+      }
       if (name === "type") return renderReview();  // show or hide the drug fields
       field.closest(".event").className = `event ${entryClasses(event)}`;
       if (name === "domain") field.title = DOMAIN_HELP[field.value] || "";

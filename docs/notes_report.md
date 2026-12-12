@@ -1028,3 +1028,9 @@ Scope: the four risks required by the project constraints (prompt injection, wri
 - H1: v3.3 brings English contents on dev to at most 1/N.
 - H2: no cost elsewhere: on dev, inventions and omissions each change by at most 1 entry compared with v3.2-8b+checks, and field accuracy by at most 2 points.
 - Rule: v3.3 replaces v3.2 in the app if H1 and H2 hold on dev. Then the test split is run once with v3.3.
+
+### 12d: v3.3 on dev (12/12/2026)
+- Run: predict, check and score v3.3-8b on dev (16 dictations). English contents 0/37 (v3.2-8b: 4/38). Inventions 2 (0), omissions 8 (5), field accuracy 97.0 % (95.8 %), 0 failed call.
+- H1 confirmed: no content in English. H2 rejected: inventions +2 and omissions +3, beyond the margin of one entry. By the rule, v3.3 does not replace v3.2.
+- Read per dictation: the new errors are different splits of the same facts, not invented facts (ext-29: visit and mood kept in one entry; ext-36: a cancelled session written as an instruction; ext-32: two communication observations merged). This reading comes after the result and does not change the decision.
+- Decision (by the rule): v3.2 stays the extraction prompt; v3.3 is not run on test. The English contents are handled in code instead: the review screen flags any content that the english_contents rule detects ("reformulez-le en français avant de valider"), and the flag disappears once the caregiver rewrites it. No prompt change, no extra call, no quality cost on the other metrics; it does not remove the defect, it makes it visible at the human validation step, which stays the safeguard.

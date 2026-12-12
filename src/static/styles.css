@@ -308,3 +308,4 @@ dialog[open] { animation: fade-in .2s ease-out; }
 }
 
 .btn.recording { background: var(--red); color: #fff; border-color: var(--red); }
+.lang-warning { background: var(--coral-soft); color: #a8392a; border-radius: 8px; padding: 6px 10px; margin-top: 6px; font-size: 13px; }
