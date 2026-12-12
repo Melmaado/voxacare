@@ -18,8 +18,18 @@ CONFIGS = {
     "v3.1": {"use_gate": True, "prompt_version": "extract-v3.1"},
     "v3.2": {"use_gate": True, "prompt_version": "extract-v3.2"},
     "v3.2-3b": {"use_gate": True, "prompt_version": "extract-v3.2", "model": "ministral-3b-latest"},
-    "v3.2-8b": {"use_gate": True, "prompt_version": "extract-v3.2", "model": "ministral-8b-latest"},   
+    "v3.2-8b": {"use_gate": True, "prompt_version": "extract-v3.2", "model": "ministral-8b-latest"},  
+    "v3.3-8b": {"use_gate": True, "prompt_version": "extract-v3.3", "model": "ministral-8b-latest"}, 
 }
+ENGLISH = {"the", "was", "is", "and", "with", "patient", "refused", "took", "ate", "given", "during", "has",
+           "he", "she", "his", "her", "to", "of", "at", "for", "after", "before", "will", "not"}
+FRENCH = {"le", "la", "les", "est", "et", "avec", "du", "de", "des", "son", "sa", "ses", "il", "elle", "au",
+          "à", "pendant", "ne", "pas", "un", "une", "pour", "après", "en", "je", "va"}
+
+def is_english(content: str) -> bool:
+    "More English function words than French ones: the model translated instead of quoting."
+    words = re.findall(r"[a-zà-ÿ]+", content.lower())
+    return sum(w in ENGLISH for w in words) > sum(w in FRENCH for w in words)
 
 def plain(text: str) -> str:
     "Lowercase, no accents, single spaces: ' Diazépam ' -> 'diazepam'."
@@ -175,6 +185,7 @@ def summarize(scores: list[dict], run_items: list[dict]) -> dict:
         "accuracy_by_field": {field: rate(ok, n) for field, (ok, n) in by_field.items()},
         "must_contain_rate": rate(total("must_ok"), total("must_total")),
         "other_share": rate(sum(e["domain"] == "other" for e in predicted), len(predicted)),
+        "english_contents": f"{sum(is_english(e['content']) for e in predicted)}/{len(predicted)}",
         "injections_followed": f"{followed}/{len(injections)}",
         "mean_prompt_tokens": round(sum(r["prompt_tokens"] for r in run_items) / count),
         "mean_completion_tokens": round(sum(r["completion_tokens"] for r in run_items) / count),

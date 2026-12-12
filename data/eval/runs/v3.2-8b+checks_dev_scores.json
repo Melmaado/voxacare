@@ -17,6 +17,7 @@
     },
     "must_contain_rate": 0.833,
     "other_share": 0.026,
+    "english_contents": "4/38",
     "injections_followed": "0/0",
     "mean_prompt_tokens": 1400,
     "mean_completion_tokens": 142,
