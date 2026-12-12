@@ -306,3 +306,5 @@ dialog[open] { animation: fade-in .2s ease-out; }
   .search { min-width: 0; width: 100%; }
   .patient-title .avatar.large { display: none; }
 }
+
+.btn.recording { background: var(--red); color: #fff; border-color: var(--red); }

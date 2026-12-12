@@ -413,6 +413,47 @@ $("#dictation").addEventListener("keydown", (event) => {
   }
 });
 
+// ---------- Voice: record, transcribe on the server (local Whisper), fill the dictation ----------
+let recorder = null;
+$("#mic-btn").addEventListener("click", async () => {
+  const btn = $("#mic-btn");
+  const status = $("#dictate-status");
+  if (recorder && recorder.state === "recording") { recorder.stop(); return; }
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  } catch (err) {
+    notice(status, "error", "Micro inaccessible : autorisez le micro dans le navigateur.");
+    return;
+  }
+  const chunks = [];
+  recorder = new MediaRecorder(stream);
+  recorder.addEventListener("dataavailable", (e) => chunks.push(e.data));
+  recorder.addEventListener("stop", async () => {
+    stream.getTracks().forEach((t) => t.stop());
+    btn.classList.remove("recording");
+    setLoading(btn, true, "Transcription…");
+    const form = new FormData();
+    form.append("audio", new Blob(chunks, { type: recorder.mimeType }), "dictation.webm");
+    try {
+      const response = await fetch("/transcribe", { method: "POST", body: form });
+      const data = await response.json().catch(() => null);
+      if (!response.ok) throw new Error((data && data.detail) || `Erreur ${response.status}`);
+      const box = $("#dictation");
+      box.value = [box.value.trim(), data.text].filter(Boolean).join(" ");
+      notice(status, "success", `Transcrit en ${data.latency_s} s. Relisez le texte avant d'analyser.`);
+    } catch (err) {
+      notice(status, "error", `La transcription a échoué : ${err.message}`);
+    } finally {
+      setLoading(btn, false, "🎤 Dicter");
+    }
+  });
+  recorder.start();
+  btn.classList.add("recording");
+  btn.textContent = "⏹ Arrêter";
+  notice(status, "", "Enregistrement… cliquez sur Arrêter quand vous avez fini.");
+});
+
 // Drug fields are shown for drug-related types, and always when the model filled one:
 // a drug or a dose the caregiver did not say must be visible to be corrected.
 function showsDrugFields(e) {

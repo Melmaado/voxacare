@@ -28,9 +28,11 @@ services:
     volumes:
       - ./logs:/app/logs
       - ./data/protocols:/app/data/protocols
+      - whisper-models:/root/.cache/huggingface
     depends_on:
       db:
         condition: service_healthy
 
 volumes:
   pgdata:
+  whisper-models:

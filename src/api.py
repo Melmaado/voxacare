@@ -1,5 +1,5 @@
 from typing import Optional
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, UploadFile, File
 from pydantic import BaseModel
 from agent import answer, qa_history
 from extraction import ExtractedEvent, extract, save_entries, check_events
@@ -15,6 +15,7 @@ from migrate import migrate
 from memory import MAX_EXCHANGES, MAX_SUMMARY_CHARS, compact, needs_compaction
 from guardrails import llm_guardrail
 from starlette.concurrency import run_in_threadpool
+from transcription import transcribe
 
 migrate()
 app = FastAPI(title="Voxacare API")
@@ -103,6 +104,13 @@ def extract_dictation(patient_id: str, body: DictationIn) -> list[ExtractedEvent
     get_patient_or_404(patient_id)
     events = call_llm(extract, body.dictation)
     return check_events(events, body.dictation)
+
+@app.post("/transcribe")
+def transcribe_audio(audio: UploadFile = File(...)) -> dict:
+    result = transcribe(audio.file)
+    logger.info("transcription: %.1f s of audio in %.1f s (%s)",
+                result["audio_s"], result["latency_s"], result["model"])
+    return result
 
 @app.post("/patients/{patient_id}/entries")
 def add_entries(patient_id: str, body: EntriesIn) -> list[Entry]:

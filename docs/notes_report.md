@@ -1016,3 +1016,8 @@ Scope: the four risks required by the project constraints (prompt injection, wri
 - Corrected reading: the location of the API changes the result by 5 %, the number of dictations (2 to 6 per patient per day) by about x1.3, and the input tokens up to about x3 (lecture 9, slide 14). Input tokens are the largest uncertainty, not the location.
 - Not affected: the local guardrail (CodeCarbon, measured in Belgium, where it runs) and the Pareto fronts (EcoLogits default location, Wh and tokens).
 - The Belgian figures in 9.2b and 9.3a (tables and the "x2.3" reading) are kept as written; this section replaces them.
+
+### 12c: speech-to-text for the demo (12/12/2026)
+- Teacher's request: dictate by voice in the demo. Whisper large-v3-turbo with faster-whisper 1.2.1, run locally on CPU (int8) in the API: the browser records, POST /transcribe returns the text, the caregiver reads it, then extraction runs as before. The audio never leaves the machine and is not stored. Model chosen by STT_MODEL (default large-v3-turbo); cached in a Docker volume (whisper-models).
+- Audio decoded in code with av 19 (mono, 16 kHz, float32) and passed to Whisper as an array: faster-whisper's own decoder calls an option that av 19 removed, and older av versions have no Windows wheel for this Python.
+- Not evaluated (demo feature, by choice): two observations only. A 22-second dictation was transcribed in 7.7 s once the model was loaded (11.2 s for the first call, model loading included). "olanzapine" was heard as "holand zapine": drug names are the weak point; the code checks left the drug field empty instead of inventing one, and the caregiver corrects it. A possible fix not done: hotwords from the patient's prescriptions.

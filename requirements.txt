@@ -81,3 +81,5 @@ wrapt==2.5.2
 xxhash==4.1.0
 zstandard==0.25.0
 langchain-ollama==1.2.0
+faster-whisper==1.2.1
+av==19.0.2
