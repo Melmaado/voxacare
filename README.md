@@ -74,7 +74,7 @@ Unit tests: `python tests/test_checks.py` (same for the other files in `tests/`)
 
 ## Environmental impact
 - One request: about 0.01 Wh for a dictation, 0.035 Wh for a simple question, 0.056 Wh for a question with a tool (EcoLogits for API calls, CodeCarbon for the local guardrail).
-- Projection for a 25-bed unit (assumed 3 dictations and 2 questions per patient per day): about 1.1 kWh and 95 to 189 gCO2e per year (API in Sweden or in Belgium), 1 to 2 km by car.
+- Projection for a 25-bed unit (assumed 3 dictations and 2 questions per patient per day): about 1.1 kWh and 97 to 102 gCO2e per year (API in Sweden or in France, where Mistral's datacenters are), about 1 km by car.
 - Measured reduction: switching extraction from mistral-small to ministral-8b cut the unit's yearly energy by 40 %, within the quality margins fixed before the run.
 - Limits: EcoLogits ignores input tokens (about 3,700 per agent call), usage volumes are assumptions, training and devices are not counted. Details and rebound effect in `docs/notes_report.md`.
 
