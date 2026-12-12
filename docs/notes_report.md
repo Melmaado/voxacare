@@ -998,3 +998,11 @@ Scope: the four risks required by the project constraints (prompt injection, wri
 - H1: the 8 added documents do not push the old questions out: the 11 old answerable questions keep their page in the top 4 with hybrid search, at most one miss in total (noise).
 - H2: the new questions find their page: at least 3 of the 4 new test questions in the top 4.
 - Rule: the larger corpus is kept if H1 and H2 hold. Retrieval settings unchanged (hybrid, RRF, k=4); nothing is tuned on these results. Run once, dev and test together (the script runs both).
+
+### 12b: results with 18 documents (12/12/2026)
+- Run: `python src\evaluate_rag.py`, hybrid search as in the app (Retriever(), RRF, k=4). Dev 8 answerable questions: hit@4 0.75, MRR 0.62. Test 11: hit@4 1.00, MRR 0.85.
+- H1 confirmed: the 11 old questions all keep their page in the top 4, with the same ranks as before (MRR on these questions: dev 0.75, test 0.90, unchanged). The 8 added documents did not push the old answers out.
+- H2 confirmed: 4 of 4 new test questions found their page (dehydration and suicidal crisis at rank 1, pressure ulcers and pain at rank 2). Rule met: the 18-document corpus is kept.
+- Dev, read per question: 2 of 4 new questions missed their page, but the right document came first in both. rag-12 (sleep): pages 1 and 3 of the HAS benzodiazepine sheet instead of page 2, where the sleep-hygiene rules are. rag-15 (olanzapine): page 2 of the antipsychotic protocol instead of page 3, a table (weight, waist size...) with few sentences to match a question. Limit of page-level chunks: tables are poorly found. Not tuned, as stated.
+- The readability filter skipped 4 pages of the MSSS document and 1 page of the CHUV one (text extraction too broken): these pages are not searchable.
+- The larger benchmark is less saturated: hit@4 is no longer 1.00 on dev, so it can now separate two retrieval settings.
