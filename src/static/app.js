@@ -549,10 +549,12 @@ $("#save-btn").addEventListener("click", async () => {
   }
   const btn = $("#save-btn");
   setLoading(btn, true, "Enregistrement…");
+  const patientId = state.patientId;
   try {
-    const saved = await api(`/patients/${encodeURIComponent(state.patientId)}/entries`, {
+    const saved = await api(`/patients/${encodeURIComponent(patientId)}/entries`, {
       dictation: state.dictation, events: state.events, author, profession: professionSelect.value,
     });
+    if (state.patientId !== patientId) return;  // saved for its patient; another file is open now: leave its draft alone
     state.events = [];
     $("#review").classList.add("hidden");
     $("#dictation").value = "";
@@ -560,7 +562,7 @@ $("#save-btn").addEventListener("click", async () => {
       `${plural(saved.length, "entrée enregistrée", "entrées enregistrées")} (${saved.map((e) => e.id).join(", ")}).`);
     await refreshPatient();
   } catch (err) {
-    notice(status, "error", `L'enregistrement a échoué : ${err.message}`);
+    if (state.patientId === patientId) notice(status, "error", `L'enregistrement a échoué : ${err.message}`);
   } finally {
     setLoading(btn, false, "Valider et enregistrer");
   }
