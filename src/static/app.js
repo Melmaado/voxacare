@@ -391,7 +391,10 @@ $("#extract-btn").addEventListener("click", async () => {
   setLoading(btn, true, "Analyse…");
   notice(status, "", "");
   try {
-    state.events = await api(`/patients/${encodeURIComponent(state.patientId)}/extract`, { dictation });
+    const patientId = state.patientId;
+    const events = await api(`/patients/${encodeURIComponent(patientId)}/extract`, { dictation });
+    if (state.patientId !== patientId) return;  // another patient was opened meanwhile: drop this analysis
+    state.events = events;
     if (!state.events.length) {
       notice(status, "warning", "Aucune information de soin trouvée dans cette dictée.");
       $("#review").classList.add("hidden");
@@ -430,6 +433,7 @@ $("#mic-btn").addEventListener("click", async () => {
   recorder = new MediaRecorder(stream);
   recorder.addEventListener("dataavailable", (e) => chunks.push(e.data));
   recorder.addEventListener("stop", async () => {
+    const patientId = state.patientId;
     stream.getTracks().forEach((t) => t.stop());
     btn.classList.remove("recording");
     setLoading(btn, true, "Transcription…");
@@ -439,6 +443,7 @@ $("#mic-btn").addEventListener("click", async () => {
       const response = await fetch("/transcribe", { method: "POST", body: form });
       const data = await response.json().catch(() => null);
       if (!response.ok) throw new Error((data && data.detail) || `Erreur ${response.status}`);
+      if (state.patientId !== patientId) return;  // another patient was opened meanwhile: drop this transcription
       const box = $("#dictation");
       box.value = [box.value.trim(), data.text].filter(Boolean).join(" ");
       notice(status, "success", `Transcrit en ${data.latency_s} s. Relisez le texte avant d'analyser.`);
