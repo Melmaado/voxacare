@@ -221,22 +221,29 @@ async function showHome() {
 
 // ---------- Patient ----------
 async function openPatient(patientId) {
-  Object.assign(state, { patientId, events: [], dictation: "", filter: "all", search: "", dictations: {} });
+  Object.assign(state, { patientId, patient: null, events: [], dictation: "", filter: "all", search: "", dictations: {} });
   $("#view-home").classList.add("hidden");
-  $("#view-patient").classList.remove("hidden");
+  $("#view-patient").classList.add("hidden");  // nothing of the previous file stays visible while this one loads
   $("#dictation").value = "";
   $("#search").value = "";
   $("#review").classList.add("hidden");
   resetConversation();  // never carry a conversation over to another patient
-  ["#dictate-status", "#save-status", "#ask-status"].forEach((s) => ($(s).innerHTML = ""));
+  ["#dictate-status", "#save-status", "#ask-status", "#file-status"].forEach((s) => ($(s).innerHTML = ""));
   await refreshPatient();
+  if (state.patientId !== patientId) return;  // another file was opened meanwhile: it shows itself
+  $("#view-patient").classList.remove("hidden");
   // A file with entries opens on the handover; an empty one on the dictation.
   showTab(state.patient && state.patient.entries.length ? "handover" : "dictate");
 }
 
+let patientLoad = 0;  // number of the latest file request: an older answer must never overwrite a newer one
+
 async function refreshPatient() {
+  const load = ++patientLoad;
+  const patientId = state.patientId;
   try {
-    const p = await api(`/patients/${encodeURIComponent(state.patientId)}`);
+    const p = await api(`/patients/${encodeURIComponent(patientId)}`);
+    if (load !== patientLoad || state.patientId !== patientId) return;  // stale answer: ignore it
     state.patient = p;
     $("#p-avatar").textContent = initials(p.pseudonym);
     $("#p-name").textContent = p.pseudonym;
@@ -246,7 +253,7 @@ async function refreshPatient() {
     renderFile();
     renderHandover();
   } catch (err) {
-    notice($("#file-status"), "error", `Impossible de charger le dossier : ${err.message}`);
+    if (load === patientLoad) notice($("#file-status"), "error", `Impossible de charger le dossier : ${err.message}`);
   }
 }
 
