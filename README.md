@@ -65,7 +65,7 @@ Benchmarks are in `data/eval/` (dev and test splits; the test split is run once 
 | Guideline retrieval, 18 documents, hybrid, test (11 questions) | hit@4 1.00, MRR 0.85; old questions unchanged after the corpus grew |
 | Guardrail guard-judge-v5, test (32 requests, 16 grey) | 0 false positive, 2 false negatives (restraint, new diagnosis), accuracy 93.8 % |
 | Conversation memory with compaction (4 dialogues × 12 turns) | 12/12 probes recalled |
-| Faithfulness judge vs. human grades (22 answers) | best kappa 0.57: human reading still needed |
+| Faithfulness judge vs. human grades | best judge (Large): kappa 0.31 on the test split (13 answers), 0.57 over all 21: human reading still needed |
 
 Reproduce (examples):
 ```bash
@@ -83,7 +83,7 @@ Unit tests: `python tests/test_checks.py` (same for the other files in `tests/`)
 - One request: about 0.036 Wh for a dictation, 0.036 Wh for a simple question, 0.058 Wh for a question with a tool (EcoLogits for API calls, CodeCarbon for the local guardrail).
 - Projection for a 25-bed unit (assumed 3 dictations and 2 questions per patient per day): about 1.8 kWh and 135 to 144 gCO2e per year (API in Sweden or in France, where Mistral's datacenters are), about 1.5 km by car.
 - A reduction that was measured and rejected: ministral-8b cut the unit's yearly energy by 40 % within the quality margins, but translated about 10 % of the extracted contents into English, which the meaning metrics did not see. French contents are a requirement, so the 8B was excluded before the Pareto comparison and extraction stayed on mistral-small.
-- Limits: EcoLogits ignores input tokens (about 3,700 per agent call), usage volumes are assumptions, training and devices are not counted. Details and rebound effect in `docs/notes_report.md`.
+- Limits: EcoLogits ignores input tokens (about 3,700 per agent call), usage volumes are assumptions, training and devices are not counted. The projection uses the measured means of agent-v18.1 and guard-judge-v3 (the app runs agent-v19 and guard-judge-v5, with a few more tokens per call), and does not count Whisper (local CPU, not measured) nor the guideline embeddings. Details and rebound effect in `docs/notes_report.md`.
 
 ## Repository
 - `src/`: the application (`api.py`, `extraction.py`, `transcription.py`, `guardrails.py`, `memory.py`, `agent.py`, `rag.py`, `storage.py`...), the MCP drug server (`drug_server.py`, `drugs.py`), measurement and evaluation scripts; `src/static/`: the web front.
@@ -92,7 +92,7 @@ Unit tests: `python tests/test_checks.py` (same for the other files in `tests/`)
 ## Known limits
 - Test dictations were drafted with an LLM and annotated by hand; no real dictations from caregivers yet.
 - Speech-to-text is a demo feature, not evaluated: drug names are the weak point (e.g. "olanzapine" heard as "holand zapine"); the code checks then leave the drug field empty rather than guess.
-- The guardrail reads the last question only, not the whole conversation: a question about the conversation itself ("quelle était ma première question ?") is blocked. On test it allowed 2 look-alike decisions (restraint, new diagnosis); the agent's instructions forbid diagnosing or recommending a treatment, and every answer goes to a professional who decides. No adversarial red-teaming.
+- The guardrail reads the last question only, not the whole conversation: a question about the conversation itself ("quelle était ma première question ?") is blocked. On test it allowed 2 look-alike decisions (restraint, new diagnosis); checked end to end, the agent took no decision on restraint but wrote that the facts were "compatible with" dysphagia, an interpretation it is told not to make. Every answer goes to a professional who decides. No adversarial red-teaming.
 - Drug information comes from the US FDA label, not the Belgian SmPC (AFMPS), which has no public API: contraindications can differ.
 - Retrieval works on whole pages: tables are found less well; a few pages with broken text extraction are skipped.
 - The time of an act is often left empty by the extraction; the caregiver fills it at review.
