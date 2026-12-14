@@ -380,13 +380,15 @@ $("#dictation-dialog").addEventListener("click", (e) => { if (e.target.id === "d
 // ---------- Dictate: extract, review, save ----------
 $("#extract-btn").addEventListener("click", async () => {
   const dictation = $("#dictation").value.trim();
-  state.dictation = dictation;
   const status = $("#dictate-status");
   notice($("#save-status"), "", "");
   if (dictation.length < 10) {
     notice(status, "error", "La dictée est trop courte.");
     return;
   }
+  // A new analysis replaces the previous proposal: never leave old entries validable under a new dictation.
+  state.events = [];
+  $("#review").classList.add("hidden");
   const btn = $("#extract-btn");
   setLoading(btn, true, "Analyse…");
   notice(status, "", "");
@@ -394,6 +396,7 @@ $("#extract-btn").addEventListener("click", async () => {
     const patientId = state.patientId;
     const events = await api(`/patients/${encodeURIComponent(patientId)}/extract`, { dictation });
     if (state.patientId !== patientId) return;  // another patient was opened meanwhile: drop this analysis
+    state.dictation = dictation;
     state.events = events;
     if (!state.events.length) {
       notice(status, "warning", "Aucune information de soin trouvée dans cette dictée.");
