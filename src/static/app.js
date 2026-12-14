@@ -423,6 +423,7 @@ $("#mic-btn").addEventListener("click", async () => {
   const status = $("#dictate-status");
   if (recorder && recorder.state === "recording") { recorder.stop(); return; }
   let stream;
+  const patientId = state.patientId;
   try {
     stream = await navigator.mediaDevices.getUserMedia({ audio: true });
   } catch (err) {
@@ -433,7 +434,6 @@ $("#mic-btn").addEventListener("click", async () => {
   recorder = new MediaRecorder(stream);
   recorder.addEventListener("dataavailable", (e) => chunks.push(e.data));
   recorder.addEventListener("stop", async () => {
-    const patientId = state.patientId;
     stream.getTracks().forEach((t) => t.stop());
     btn.classList.remove("recording");
     setLoading(btn, true, "Transcription…");
