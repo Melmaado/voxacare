@@ -229,8 +229,14 @@ async function openPatient(patientId) {
   $("#review").classList.add("hidden");
   resetConversation();  // never carry a conversation over to another patient
   ["#dictate-status", "#save-status", "#ask-status", "#file-status"].forEach((s) => ($(s).innerHTML = ""));
-  await refreshPatient();
-  if (state.patientId !== patientId) return;  // another file was opened meanwhile: it shows itself
+  const result = await refreshPatient();
+  if (result === "stale" || state.patientId !== patientId) return;  // a newer opening shows itself
+  if (result === "error") {  // never show the panel: it may still hold the previous file
+    state.patientId = null;
+    $("#view-home").classList.remove("hidden");
+    notice($("#home-status"), "error", "Impossible d'ouvrir ce dossier : réessayez.");
+    return;
+  }
   $("#view-patient").classList.remove("hidden");
   // A file with entries opens on the handover; an empty one on the dictation.
   showTab(state.patient && state.patient.entries.length ? "handover" : "dictate");
@@ -243,7 +249,7 @@ async function refreshPatient() {
   const patientId = state.patientId;
   try {
     const p = await api(`/patients/${encodeURIComponent(patientId)}`);
-    if (load !== patientLoad || state.patientId !== patientId) return;  // stale answer: ignore it
+    if (load !== patientLoad || state.patientId !== patientId) return "stale";  // a newer load or another file came first
     state.patient = p;
     $("#p-avatar").textContent = initials(p.pseudonym);
     $("#p-name").textContent = p.pseudonym;
@@ -252,8 +258,11 @@ async function refreshPatient() {
       (p.allergies.length ? `<span class="chip red">Allergie : ${esc(p.allergies.join(", "))}</span>` : "") + alertBadges(p);
     renderFile();
     renderHandover();
+    return "ok";
   } catch (err) {
-    if (load === patientLoad) notice($("#file-status"), "error", `Impossible de charger le dossier : ${err.message}`);
+    if (load !== patientLoad) return "stale";
+    notice($("#file-status"), "error", `Impossible de charger le dossier : ${err.message}`);
+    return "error";
   }
 }
 
