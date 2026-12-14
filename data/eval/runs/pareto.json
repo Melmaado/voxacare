@@ -27,10 +27,12 @@
       ]
     },
     "front": [
-      "v3.2 + checks (3B)",
-      "v3.2 + checks (8B)"
+      "baseline (small)",
+      "v3 (small)",
+      "v3.1 + checks (small)",
+      "v3.2 + checks (3B)"
     ],
-    "chosen": "v3.2 + checks (8B)"
+    "chosen": "v3.2 + checks (small)"
   },
   "Guardrail (dev v2, 34 requests)": {
     "points": {

@@ -54,14 +54,16 @@ def judge_points() -> dict:
         points[name] = (sum(r["output_tokens"] for r in graded) / len(graded), kappa)
     return points
 
-def plot(points: dict, chosen: str, title: str, xlabel: str, ylabel: str, file: str, below: tuple = ()) -> list:
-    "Scatter plot: front in green joined by a dashed line, dominated points in red, chosen points circled."
-    front = pareto(points)
+def plot(points: dict, chosen: str, title: str, xlabel: str, ylabel: str, file: str, below: tuple = (),
+         excluded: tuple = ()) -> list:
+    """Scatter plot: front in green joined by a dashed line, dominated points in red, chosen points circled.
+    Excluded points (they break a requirement) are drawn in grey and left out of the front."""
+    front = pareto({n: p for n, p in points.items() if n not in excluded})
     fig, ax = plt.subplots(figsize=(6.5, 4.5))
     ax.plot(*zip(*sorted(points[n] for n in front)), "--", color="green", linewidth=1)
     for name, (x, y) in points.items():
-        ax.scatter(x, y, color="green" if name in front else "red", zorder=3)
-        label = f"{name} (chosen)" if name == chosen else name
+        ax.scatter(x, y, color="grey" if name in excluded else "green" if name in front else "red", zorder=3)
+        label = f"{name} (chosen)" if name == chosen else f"{name} (excluded)" if name in excluded else name
         ax.annotate(label, (x, y), textcoords="offset points", xytext=(6, -12 if name in below else 4), fontsize=8)
     ax.scatter(*points[chosen], s=250, facecolors="none", edgecolors="black", zorder=4)
     ax.set_xscale("log")
@@ -73,8 +75,9 @@ def plot(points: dict, chosen: str, title: str, xlabel: str, ylabel: str, file: 
 
 def main() -> None:
     charts = [
-        (extraction_points(), "v3.2 + checks (8B)", "Extraction (dev, 16 dictations)",
-         "gCO2e per dictation (Ecologits, log scale)", "F1 of the entries", "pareto_extraction.png"),
+        (extraction_points(), "v3.2 + checks (small)", "Extraction (dev, 16 dictations)",
+         "gCO2e per dictation (Ecologits, log scale)", "F1 of the entries", "pareto_extraction.png",
+         (), ("v3.2 + checks (8B)",)),
         (guardrail_points(), "local 3B", "Guardrail (dev v2, 34 requests)",
          "Wh per call (CodeCarbon local, Ecologits API; log scale)", "accuracy", "pareto_guardrail.png"),
         (judge_points(), "local 8B", "Faithfulness judge (22 answers)",
