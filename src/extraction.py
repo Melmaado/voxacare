@@ -188,7 +188,7 @@ PROMPTS = {
     ]),
 }
 
-CURRENT_MODEL = "ministral-8b-latest"
+CURRENT_MODEL = "mistral-small-latest"
 
 @lru_cache
 def make_chain(version: str, model: str):
